@@ -280,6 +280,7 @@ def render_keynote_html() -> str:
       <button class="pill" id="btn-lang">中文 / EN</button>
       <button class="pill" id="btn-sound">🔇 Sound Off</button>
       <button class="pill pill-gold" id="btn-cinema">▶ Play 60s Cinema</button>
+      <a class="pill" href="media/grh-atlas-cinema-1080p.mp4" download="grh-atlas-cinema-1080p.mp4" data-i18n="btn_dl_mp4">⬇ 1080p MP4</a>
       <a class="pill" href="observatory.html">Deep Observatory ↗</a>
     </div>
   </header>
@@ -505,6 +506,8 @@ def render_keynote_html() -> str:
           <div class="cta-row">
             <button class="cta-btn cta-primary" id="btn-replay">▶ Replay 60s Cinema</button>
             <a class="cta-btn cta-cyan" href="observatory.html">Launch Deep Observatory →</a>
+            <a class="cta-btn" href="media/grh-atlas-cinema-1080p.mp4" download="grh-atlas-cinema-1080p.mp4" data-i18n="cta_dl_mp4">⬇ Download 1080p MP4</a>
+            <a class="cta-btn" href="og-preview.png" download="grh-atlas-3d-nebula.png" data-i18n="cta_dl_png">⬇ Download 3D Poster PNG</a>
             <a class="cta-btn" href="BLUEPRINT.md" target="_blank" rel="noopener">Source-Pinned Blueprint</a>
             <a class="cta-btn" href="https://github.com/zhangcy122/grh-atlas" target="_blank" rel="noopener">★ Star on GitHub</a>
           </div>
@@ -598,7 +601,10 @@ def render_keynote_html() -> str:
         a9_p: 'Lean checks internal logic; humans audit two boundaries: the <strong>38-line TCB</strong> and the <strong>literature citations</strong> (66 of 228 checked entries in <code>REFERENCES.md</code> have exact theorem/page pins, plus 122 unchecked files).',
         a10_tag: 'ACT 10 · EXPLORE THE LIVING PROOF',
         a10_h1: 'Step Inside the 803-File Observatory.',
-        a10_p: 'Search all 803 Lean modules & 23,132 declarations, fire custom collapse cascades, audit all 228 citations, or read the source-pinned blueprint.'
+        a10_p: 'Search all 803 Lean modules & 23,132 declarations, fire custom collapse cascades, audit all 228 citations, or read the source-pinned blueprint.',
+        btn_dl_mp4: '⬇ 1080p MP4',
+        cta_dl_mp4: '⬇ Download 1080p MP4',
+        cta_dl_png: '⬇ Download 3D Poster PNG'
       },
       zh: {
         a1_tag: '第一幕 · 临界线苏醒',
@@ -636,7 +642,10 @@ def render_keynote_html() -> str:
         a9_p: '逻辑推演由 Lean 内核保证，人类专家只需审查两大边界：<strong>38 行 TCB 定义对齐</strong>与<strong>文献精核</strong>（<code>REFERENCES.md</code> 已查 228 条中仅 66 条精确到页码/定理号，另有 122 个文件未核查）。',
         a10_tag: '第十幕 · 踏入活态证明宇宙',
         a10_h1: '立即探索 803 文件深度观测站。',
-        a10_p: '自由检索全部 803 个模块与 23,132 条声明、任意触发崩塌模拟器、筛选 228 条文献核验台，或阅读源码行号锚定的架构蓝图。'
+        a10_p: '自由检索全部 803 个模块与 23,132 条声明、任意触发崩塌模拟器、筛选 228 条文献核验台，或阅读源码行号锚定的架构蓝图。',
+        btn_dl_mp4: '⬇ 下载 1080p 视频',
+        cta_dl_mp4: '⬇ 下载 1080p MP4 视频',
+        cta_dl_png: '⬇ 下载 3D 星云高清海报'
       }
     };
     let lang = 'en';

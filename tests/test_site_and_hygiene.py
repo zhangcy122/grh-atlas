@@ -40,6 +40,8 @@ def test_compile_static_site_and_cli(tmp_path: Path):
     assert 'rel="icon"' in keynote_html
     assert "window.GRH_KEYNOTE" in keynote_html
     assert 'data-act="9"' in keynote_html
+    assert 'href="media/grh-atlas-cinema-1080p.mp4"' in keynote_html
+    assert 'href="og-preview.png"' in keynote_html
 
     obs_html = (out_dir / "observatory.html").read_text(encoding="utf-8")
     assert "idToIdx.get('New.UpperBound.Objects.Rows')" in obs_html
@@ -60,6 +62,14 @@ def test_og_preview_asset_present():
     header = og_png.read_bytes()[:8]
     assert header == b"\x89PNG\r\n\x1a\n", "docs/og-preview.png must be a valid PNG image"
     assert og_png.stat().st_size > 10_000
+
+
+def test_published_video_asset_present():
+    mp4 = REPO_ROOT / "docs" / "media" / "grh-atlas-cinema-1080p.mp4"
+    assert mp4.is_file(), "docs/media/grh-atlas-cinema-1080p.mp4 must exist for GitHub Pages download"
+    header = mp4.read_bytes()[4:8]
+    assert header == b"ftyp", "Published video must be a valid ISO MP4 container"
+    assert mp4.stat().st_size > 500_000
 
 
 def test_public_repository_hygiene():

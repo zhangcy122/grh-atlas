@@ -4,7 +4,8 @@
 
 [![Watch 10-Act Keynote](https://img.shields.io/badge/Live%2010--Act%20Keynote-GitHub%20Pages-f5c451?style=for-the-badge)](https://zhangcy122.github.io/grh-atlas/)
 [![Deep Observatory](https://img.shields.io/badge/Deep%20Observatory-803%20Modules-38bdf8?style=for-the-badge)](https://zhangcy122.github.io/grh-atlas/observatory.html)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B%20stdlib%20only-34d399?style=for-the-badge)](pyproject.toml)
+[![Download 1080p MP4](https://img.shields.io/badge/Download-1080p%20MP4%20Video-fb7185?style=for-the-badge)](https://zhangcy122.github.io/grh-atlas/media/grh-atlas-cinema-1080p.mp4)
+[![Download 3D Poster PNG](https://img.shields.io/badge/Download-3D%20Poster%20PNG-34d399?style=for-the-badge)](https://zhangcy122.github.io/grh-atlas/og-preview.png)
 [![License: MIT](https://img.shields.io/badge/License-MIT-818cf8?style=for-the-badge)](LICENSE)
 
 [![GRH Atlas Live 3D Proof Nebula](docs/og-preview.png)](https://zhangcy122.github.io/grh-atlas/)
