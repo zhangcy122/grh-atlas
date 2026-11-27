@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "grh-atlas"
+version = "0.1.0"
+description = "Interactive 53-layer dependency observatory, collapse simulator, and source-pinned audit blueprint for the 477k-line Lean 4 proof of GRH."
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+dependencies = []
+
+[project.scripts]
+grh-atlas = "grh_atlas.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["grh_atlas*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
