@@ -6,6 +6,8 @@
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B%20stdlib%20only-f5c451?style=for-the-badge)](pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-34d399?style=for-the-badge)](LICENSE)
 
+[![GRH Atlas Interactive Observatory](docs/og-preview.png)](https://zhangcy122.github.io/grh-atlas/)
+
 ---
 
 ## Why GRH Atlas?

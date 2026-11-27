@@ -119,6 +119,18 @@ def render_observatory_html() -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>GRH Atlas — Interactive 53-Layer Observatory for the 477k-Line Lean 4 GRH Proof</title>
   <meta name="description" content="Explore all 803 modules, 23,009 formal declarations, and 53 dependency layers of the Lean 4 proof of the Generalized Riemann Hypothesis, with live dependency collapse simulation and source-pinned audit blueprint." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050811'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2338bdf8' stroke-width='2.5' opacity='0.5'/%3E%3Cpath d='M32 10l4.5 17.5L54 32l-17.5 4.5L32 54l-4.5-17.5L10 32l17.5-4.5z' fill='%23f5c451'/%3E%3C/svg%3E" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://zhangcy122.github.io/grh-atlas/" />
+  <meta property="og:title" content="GRH Atlas — Interactive 53-Layer Observatory for the 477k-Line Lean 4 GRH Proof" />
+  <meta property="og:description" content="Click any module across 803 Lean 4 files and 23,009 declarations to simulate live domino collapse up to Main.lean, inspect the 38-line TCB, and audit 228 literature citations." />
+  <meta property="og:image" content="https://zhangcy122.github.io/grh-atlas/og-preview.png" />
+  <meta property="og:image:width" content="1280" />
+  <meta property="og:image:height" content="640" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="GRH Atlas — 53-Layer Lean 4 GRH Proof Observatory" />
+  <meta name="twitter:description" content="Interactive dependency constellation, live domino collapse simulator, and source-pinned audit blueprint for the 477k-line Lean 4 proof of GRH." />
+  <meta name="twitter:image" content="https://zhangcy122.github.io/grh-atlas/og-preview.png" />
   <style>
     :root {
       --bg-0: #050811;
@@ -1099,8 +1111,8 @@ def render_observatory_html() -> str:
     `).join('');
 
     window.addEventListener('resize', resizeAndDraw);
-    // Start by highlighting `New.Reduction.MainInequality` so first impression is immediately alive!
-    const initIdx = idToIdx.get('New.Reduction.MainInequality');
+    // Start by highlighting `New.UpperBound.Objects.Rows` (83-node / 10.34% cascade) for immediate visual impact
+    const initIdx = idToIdx.get('New.UpperBound.Objects.Rows') ?? idToIdx.get('New.Reduction.MainInequality');
     if (initIdx !== undefined) {
       selectNode(initIdx, true);
     } else {

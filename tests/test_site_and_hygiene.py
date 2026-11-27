@@ -33,6 +33,20 @@ def test_compile_static_site_and_cli(tmp_path: Path):
     rc = cli_main(["collapse", "--source", str(REAL_GRH_ROOT), "New.Reduction.MainInequality"])
     assert rc == 0
 
+    html = (out_dir / "index.html").read_text(encoding="utf-8")
+    assert 'property="og:image"' in html
+    assert 'name="twitter:card"' in html
+    assert 'rel="icon"' in html
+    assert "idToIdx.get('New.UpperBound.Objects.Rows')" in html
+
+
+def test_og_preview_asset_present():
+    og_png = REPO_ROOT / "docs" / "og-preview.png"
+    assert og_png.is_file(), "docs/og-preview.png must exist for OpenGraph social previews"
+    header = og_png.read_bytes()[:8]
+    assert header == b"\x89PNG\r\n\x1a\n", "docs/og-preview.png must be a valid PNG image"
+    assert og_png.stat().st_size > 10_000
+
 
 def test_public_repository_hygiene():
     """Verify no internal workflow terms leak into public repository deliverables."""
