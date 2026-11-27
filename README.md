@@ -1,12 +1,13 @@
 # GRH Atlas
 
-**Interactive 53-layer dependency observatory, collapse simulator, and source-pinned audit blueprint for the 477k-line Lean 4 proof of the Generalized Riemann Hypothesis (`grh-lean`).**
+**10-Act 3Blue1Brown × Apple Keynote interactive visual guide, live 3D 803-module collapse nebula, 1080p cinema video renderer, and source-pinned audit blueprint for the 477k-line Lean 4 proof of the Generalized Riemann Hypothesis (`grh-lean`).**
 
-[![Live Observatory](https://img.shields.io/badge/Live%20Observatory-GitHub%20Pages-38bdf8?style=for-the-badge)](https://zhangcy122.github.io/grh-atlas/)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B%20stdlib%20only-f5c451?style=for-the-badge)](pyproject.toml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-34d399?style=for-the-badge)](LICENSE)
+[![Watch 10-Act Keynote](https://img.shields.io/badge/Live%2010--Act%20Keynote-GitHub%20Pages-f5c451?style=for-the-badge)](https://zhangcy122.github.io/grh-atlas/)
+[![Deep Observatory](https://img.shields.io/badge/Deep%20Observatory-803%20Modules-38bdf8?style=for-the-badge)](https://zhangcy122.github.io/grh-atlas/observatory.html)
+[![Python 3.10+](https://img.shields.io/badge/Python-3.10%2B%20stdlib%20only-34d399?style=for-the-badge)](pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-818cf8?style=for-the-badge)](LICENSE)
 
-[![GRH Atlas Interactive Observatory](docs/og-preview.png)](https://zhangcy122.github.io/grh-atlas/)
+[![GRH Atlas Live 3D Proof Nebula](docs/og-preview.png)](https://zhangcy122.github.io/grh-atlas/)
 
 ---
 
@@ -38,17 +39,14 @@ Reading **477,124 lines** across **803 Lean files** and **23,009 formal declarat
 
 ## Key Features
 
-1. **53-Layer Proof Constellation & Live Collapse Simulator** (`docs/index.html`)
-   - Plots all 803 Lean modules across layers `0..53` (`Main.lean` at the apex, `New/*` proof pillars in cyan, `Lib/*` foundations in indigo).
-   - Click any module (or hub preset such as `New.Reduction.MainInequality`, `New.UpperBound.Objects.Rows`, `New.Spanning.SecondMoment.SpanningTheorem`) to trigger an exact reverse-BFS **domino collapse cascade**, inspecting the shortest breakage chain to `riemannHypothesis` and `LFunction_eq_zero_re`.
-2. **4-Layer Proof Spine & Interactive `star_inequality` Scale Lab**
-   - Source-pinned walkthrough of the macroscopic architecture: **One-Sided Landau Criterion** ← **`star_inequality` (Twisted Lattice Covolume Squeeze)** ← **Theorems A, B, C**.
-   - Interactive sliders demonstrating why theta-lift chain length $m \asymp \sqrt{x}$ and Theorem B spanning density $n/d \ge 1/2$ are mathematically necessary to pierce the $-1/2 + \varepsilon$ critical barrier.
-3. **Human-Review Surface (38-Line TCB + Top 20 Hubs + 228-Citation Ledger)**
-   - Inspect `Statements.lean` (16 lines, imports only `Mathlib`) and `Main.lean` (22 lines) verbatim, rank the Top 20 load-bearing hubs in `New/*`, and filter/search all 228 literature citations parsed from `REFERENCES.md`.
-4. **Edition Anatomy (`grh` vs `grh-compact`)**
-   - Side-by-side breakdown of where **364,297 lines** were compressed between the readable and compact editions.
-5. **Source-Pinned Blueprint (`docs/BLUEPRINT.md`)**
+1. **10-Act Cinematic Interactive Keynote (`docs/index.html`)**
+   - Full-bleed 16:9 visual narrative with **EN / 中文 bilingual toggle**, keyboard/swipe navigation, **▶ Play 60s Cinema** auto-director mode, and optional Web Audio harmonic synth.
+   - Real-time 60fps Canvas animations across all 10 Acts: Critical Line & Zeta zeros, 12,556× Trust Pyramid, Landau's One-Sided Trap, `star_inequality` geometric covolume squeeze (`mainAmount` cancellation flash), $m \asymp \sqrt{x}$ theta-lift chain with live slider, Theorems A/B/C animated triptych, **True 3D Rotating 803-Module Proof Nebula** with live crimson collapse lightning, and 4.23× AI proof compression.
+2. **Deep Observatory Console (`docs/observatory.html`)**
+   - Full 803-module search, domain filtering, 53-layer dependency collapse simulator, verbatim 38-line TCB viewer, Top 20 load-bearing hubs, and filterable 228-citation ledger (`REFERENCES.md`).
+3. **1080p MP4 Cinema Video Renderer (`python3 -m grh_atlas render-video`)**
+   - Captures all 10 Acts at `1920×1080` and muxes a synthesized ambient stereo soundtrack into a broadcast-ready H.264 MP4 via `ffmpeg`.
+4. **Source-Pinned Blueprint (`docs/BLUEPRINT.md`)**
    - Deterministically generated Markdown guide with every architectural claim anchored to exact `grh/src/...#L...` line numbers.
 
 ---

@@ -10,6 +10,7 @@ from grh_atlas.audit import build_proof_spine, generate_blueprint_markdown, pars
 from grh_atlas.collapse import CollapseAnalyzer
 from grh_atlas.edition_diff import compare_editions
 from grh_atlas.indexer import index_lean_repo
+from grh_atlas.keynote_builder import render_keynote_html
 
 
 def build_atlas_payload(grh_lean_root: Path) -> tuple[dict[str, Any], str]:
@@ -87,7 +88,7 @@ def build_atlas_payload(grh_lean_root: Path) -> tuple[dict[str, Any], str]:
 
 
 def compile_static_site(grh_lean_root: Path, out_dir: Path) -> dict[str, Any]:
-    """Write `docs/data/atlas.json`, `docs/data/atlas.js`, `docs/BLUEPRINT.md`, and `docs/index.html`."""
+    """Write `docs/index.html` (10-Act Keynote), `docs/observatory.html` (Deep Observatory), `atlas.json`, `atlas.js`, and `BLUEPRINT.md`."""
     out_dir = Path(out_dir).resolve()
     data_dir = out_dir / "data"
     data_dir.mkdir(parents=True, exist_ok=True)
@@ -98,7 +99,8 @@ def compile_static_site(grh_lean_root: Path, out_dir: Path) -> dict[str, Any]:
     (data_dir / "atlas.json").write_text(json_str, encoding="utf-8")
     (data_dir / "atlas.js").write_text(f"window.GRH_ATLAS_DATA = {json_str};\n", encoding="utf-8")
     (out_dir / "BLUEPRINT.md").write_text(blueprint_md, encoding="utf-8")
-    (out_dir / "index.html").write_text(render_observatory_html(), encoding="utf-8")
+    (out_dir / "index.html").write_text(render_keynote_html(), encoding="utf-8")
+    (out_dir / "observatory.html").write_text(render_observatory_html(), encoding="utf-8")
 
     return {
         "out_dir": str(out_dir),
@@ -107,6 +109,7 @@ def compile_static_site(grh_lean_root: Path, out_dir: Path) -> dict[str, Any]:
         "atlas_json_bytes": (data_dir / "atlas.json").stat().st_size,
         "blueprint_bytes": (out_dir / "BLUEPRINT.md").stat().st_size,
         "index_html_bytes": (out_dir / "index.html").stat().st_size,
+        "observatory_html_bytes": (out_dir / "observatory.html").stat().st_size,
     }
 
 
@@ -392,7 +395,8 @@ def render_observatory_html() -> str:
         </p>
       </div>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="BLUEPRINT.md" target="_blank" rel="noopener">Read Source-Pinned Blueprint</a>
+        <a class="btn btn-primary" href="index.html">← Watch 10-Act Cinema Keynote</a>
+        <a class="btn" href="BLUEPRINT.md" target="_blank" rel="noopener">Read Source-Pinned Blueprint</a>
         <a class="btn" href="https://github.com/zhangcy122/grh-atlas" target="_blank" rel="noopener">GitHub Repository</a>
       </div>
     </header>

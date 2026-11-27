@@ -11,6 +11,7 @@ from grh_atlas.collapse import CollapseAnalyzer
 from grh_atlas.edition_diff import compare_editions
 from grh_atlas.indexer import index_lean_repo
 from grh_atlas.site_builder import compile_static_site
+from grh_atlas.video_renderer import render_keynote_video
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -34,7 +35,25 @@ def main(argv: list[str] | None = None) -> int:
     p_diff = sub.add_parser("diff", help="Compare grh vs grh-compact editions.")
     p_diff.add_argument("--source", required=True, help="Path to local grh-lean checkout.")
 
+    p_vid = sub.add_parser("render-video", help="Render 10-Act Keynote into a 1080p MP4 showcase video.")
+    p_vid.add_argument("--html", default="docs/index.html", help="Path to compiled Keynote HTML.")
+    p_vid.add_argument("--out", default="media/grh-atlas-cinema-1080p.mp4", help="Output MP4 path.")
+    p_vid.add_argument("--lang", default="en", choices=["en", "zh"], help="Subtitle/slide language.")
+    p_vid.add_argument("--fps", type=int, default=15, help="Capture FPS (encoded at 30fps).")
+    p_vid.add_argument("--sec-per-act", type=float, default=4.5, help="Seconds per act.")
+
     args = parser.parse_args(argv)
+    if args.command == "render-video":
+        receipt = render_keynote_video(
+            html_path=Path(args.html),
+            output_mp4=Path(args.out),
+            fps=args.fps,
+            sec_per_act=args.sec_per_act,
+            lang=args.lang,
+        )
+        print(json.dumps(receipt, indent=2))
+        return 0
+
     src_root = Path(args.source).resolve()
 
     if args.command == "build":

@@ -21,6 +21,7 @@ def test_compile_static_site_and_cli(tmp_path: Path):
     assert receipt["nodes"] == 803
     assert receipt["edges"] >= 1700
     assert (out_dir / "index.html").is_file()
+    assert (out_dir / "observatory.html").is_file()
     assert (out_dir / "BLUEPRINT.md").is_file()
     assert (out_dir / "data" / "atlas.json").is_file()
     assert (out_dir / "data" / "atlas.js").is_file()
@@ -33,11 +34,24 @@ def test_compile_static_site_and_cli(tmp_path: Path):
     rc = cli_main(["collapse", "--source", str(REAL_GRH_ROOT), "New.Reduction.MainInequality"])
     assert rc == 0
 
-    html = (out_dir / "index.html").read_text(encoding="utf-8")
-    assert 'property="og:image"' in html
-    assert 'name="twitter:card"' in html
-    assert 'rel="icon"' in html
-    assert "idToIdx.get('New.UpperBound.Objects.Rows')" in html
+    keynote_html = (out_dir / "index.html").read_text(encoding="utf-8")
+    assert 'property="og:image"' in keynote_html
+    assert 'name="twitter:card"' in keynote_html
+    assert 'rel="icon"' in keynote_html
+    assert "window.GRH_KEYNOTE" in keynote_html
+    assert 'data-act="9"' in keynote_html
+
+    obs_html = (out_dir / "observatory.html").read_text(encoding="utf-8")
+    assert "idToIdx.get('New.UpperBound.Objects.Rows')" in obs_html
+
+
+def test_ambient_wav_synthesis(tmp_path: Path):
+    from grh_atlas.video_renderer import synthesize_ambient_wav
+
+    wav = tmp_path / "pad.wav"
+    synthesize_ambient_wav(wav, duration_sec=0.5)
+    assert wav.is_file() and wav.stat().st_size > 40_000
+    assert wav.read_bytes()[:4] == b"RIFF"
 
 
 def test_og_preview_asset_present():
