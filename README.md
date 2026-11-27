@@ -2,9 +2,10 @@
 
 **10-Act 3Blue1Brown × Apple Keynote interactive visual guide, live 3D 803-module collapse nebula, 1080p cinema video renderer, and source-pinned audit blueprint for the 477k-line Lean 4 proof of the Generalized Riemann Hypothesis (`grh-lean`).**
 
-[![Watch 10-Act Keynote](https://img.shields.io/badge/Live%2010--Act%20Keynote-GitHub%20Pages-f5c451?style=for-the-badge)](https://zhangcy122.github.io/grh-atlas/)
+[![Watch 10-Act Keynote](https://img.shields.io/badge/Live%2010--Act%20Story-GitHub%20Pages-f5c451?style=for-the-badge)](https://zhangcy122.github.io/grh-atlas/)
 [![Deep Observatory](https://img.shields.io/badge/Deep%20Observatory-803%20Modules-38bdf8?style=for-the-badge)](https://zhangcy122.github.io/grh-atlas/observatory.html)
-[![Download 1080p MP4](https://img.shields.io/badge/Download-1080p%20MP4%20Video-fb7185?style=for-the-badge)](https://zhangcy122.github.io/grh-atlas/media/grh-atlas-cinema-1080p.mp4)
+[![Download Chinese 1080p MP4](https://img.shields.io/badge/Download-中文小白%201080p%20MP4-fb7185?style=for-the-badge)](https://zhangcy122.github.io/grh-atlas/media/grh-atlas-cinema-zh-1080p.mp4)
+[![Download English 1080p MP4](https://img.shields.io/badge/Download-English%201080p%20MP4-f97316?style=for-the-badge)](https://zhangcy122.github.io/grh-atlas/media/grh-atlas-cinema-1080p.mp4)
 [![Download 3D Poster PNG](https://img.shields.io/badge/Download-3D%20Poster%20PNG-34d399?style=for-the-badge)](https://zhangcy122.github.io/grh-atlas/og-preview.png)
 [![License: MIT](https://img.shields.io/badge/License-MIT-818cf8?style=for-the-badge)](LICENSE)
 
@@ -40,9 +41,9 @@ Reading **477,124 lines** across **803 Lean files** and **23,009 formal declarat
 
 ## Key Features
 
-1. **10-Act Cinematic Interactive Keynote (`docs/index.html`)**
-   - Full-bleed 16:9 visual narrative with **EN / 中文 bilingual toggle**, keyboard/swipe navigation, **▶ Play 60s Cinema** auto-director mode, and optional Web Audio harmonic synth.
-   - Real-time 60fps Canvas animations across all 10 Acts: Critical Line & Zeta zeros, 12,556× Trust Pyramid, Landau's One-Sided Trap, `star_inequality` geometric covolume squeeze (`mainAmount` cancellation flash), $m \asymp \sqrt{x}$ theta-lift chain with live slider, Theorems A/B/C animated triptych, **True 3D Rotating 803-Module Proof Nebula** with live crimson collapse lightning, and 4.23× AI proof compression.
+1. **10-Act Dual-Track Interactive Visual Story (`docs/index.html`)**
+   - **🌱 Layperson Intuitive Mode (default)** explains primes, the $1M Riemann Hypothesis, and the proof's core ideas using everyday physical metaphors (*Lock One Ceiling*, *Weighing an Invisible Ant Inside a 10-Ton Shipping Container*, *Stacked √x Amplifier Tower*, *3D Skyscraper Jenga*, *Robot Referee + 38-Line Contract*) plus a 1-sentence bottom cinema subtitle bar.
+   - **🎓 Expert Math Mode (one-click toggle)** switches seamlessly to full analytic number theory terminology (`star_inequality`, `mainAmount`, `Petersson`, `Selmer`, `p-adic Hodge`) with **EN / 中文 bilingual toggle**, **▶ Play 60s Cinema**, and optional Web Audio harmonic synth.
 2. **Deep Observatory Console (`docs/observatory.html`)**
    - Full 803-module search, domain filtering, 53-layer dependency collapse simulator, verbatim 38-line TCB viewer, Top 20 load-bearing hubs, and filterable 228-citation ledger (`REFERENCES.md`).
 3. **1080p MP4 Cinema Video Renderer (`python3 -m grh_atlas render-video`)**

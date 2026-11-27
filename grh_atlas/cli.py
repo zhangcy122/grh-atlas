@@ -39,6 +39,7 @@ def main(argv: list[str] | None = None) -> int:
     p_vid.add_argument("--html", default="docs/index.html", help="Path to compiled Keynote HTML.")
     p_vid.add_argument("--out", default="media/grh-atlas-cinema-1080p.mp4", help="Output MP4 path.")
     p_vid.add_argument("--lang", default="en", choices=["en", "zh"], help="Subtitle/slide language.")
+    p_vid.add_argument("--mode", default="layperson", choices=["layperson", "expert"], help="Audience narrative mode.")
     p_vid.add_argument("--fps", type=int, default=15, help="Capture FPS (encoded at 30fps).")
     p_vid.add_argument("--sec-per-act", type=float, default=4.5, help="Seconds per act.")
 
@@ -50,6 +51,7 @@ def main(argv: list[str] | None = None) -> int:
             fps=args.fps,
             sec_per_act=args.sec_per_act,
             lang=args.lang,
+            mode=args.mode,
         )
         print(json.dumps(receipt, indent=2))
         return 0

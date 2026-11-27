@@ -40,8 +40,24 @@ def test_compile_static_site_and_cli(tmp_path: Path):
     assert 'rel="icon"' in keynote_html
     assert "window.GRH_KEYNOTE" in keynote_html
     assert 'data-act="9"' in keynote_html
+    assert 'id="btn-mode"' in keynote_html
+    assert 'id="cinema-subtitle"' in keynote_html
+    assert "setMode:" in keynote_html
     assert 'href="media/grh-atlas-cinema-1080p.mp4"' in keynote_html
     assert 'href="og-preview.png"' in keynote_html
+
+    # Verify Layperson Chinese copy stays completely free of unexplained PhD jargon
+    lay_zh_match = re.search(r"layperson:\s*\{\s*zh:\s*\{(.*?)\n\s*\},\s*en:", keynote_html, re.S)
+    assert lay_zh_match is not None, "Expected layperson.zh dictionary in Keynote HTML"
+    lay_zh_block = lay_zh_match.group(1)
+    forbidden_layperson_jargon = [
+        "自守形式", "扭曲格", "Petersson", "Bessel", "Galois",
+        "Selmer", "p-进", "Hodge", "Hecke", "阿基米德",
+        "酉群", "同余分母", "Theta", "Landau", "二次扭曲",
+        "TCB", "BFS", "Mathlib", "Re(s)", "star_inequality", "mainAmount",
+    ]
+    leaked_jargon = [t for t in forbidden_layperson_jargon if t in lay_zh_block]
+    assert leaked_jargon == [], f"Layperson Chinese mode must avoid unexplained jargon: {leaked_jargon}"
 
     obs_html = (out_dir / "observatory.html").read_text(encoding="utf-8")
     assert "idToIdx.get('New.UpperBound.Objects.Rows')" in obs_html
@@ -65,11 +81,12 @@ def test_og_preview_asset_present():
 
 
 def test_published_video_asset_present():
-    mp4 = REPO_ROOT / "docs" / "media" / "grh-atlas-cinema-1080p.mp4"
-    assert mp4.is_file(), "docs/media/grh-atlas-cinema-1080p.mp4 must exist for GitHub Pages download"
-    header = mp4.read_bytes()[4:8]
-    assert header == b"ftyp", "Published video must be a valid ISO MP4 container"
-    assert mp4.stat().st_size > 500_000
+    for fname in ("grh-atlas-cinema-1080p.mp4", "grh-atlas-cinema-zh-1080p.mp4"):
+        mp4 = REPO_ROOT / "docs" / "media" / fname
+        assert mp4.is_file(), f"docs/media/{fname} must exist for GitHub Pages download"
+        header = mp4.read_bytes()[4:8]
+        assert header == b"ftyp", f"Published video {fname} must be a valid ISO MP4 container"
+        assert mp4.stat().st_size > 500_000
 
 
 def test_public_repository_hygiene():
