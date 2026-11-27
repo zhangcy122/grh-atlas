@@ -72,6 +72,7 @@ async def _capture_frames_async(
     fps: int = 15,
     sec_per_act: float = 4.5,
     lang: str = "en",
+    mode: str = "layperson",
     cdp_url: str | None = "http://127.0.0.1:9222",
 ) -> int:
     from playwright.async_api import async_playwright
@@ -96,9 +97,9 @@ async def _capture_frames_async(
         await page.set_viewport_size({"width": width, "height": height})
         await page.goto(html_path.resolve().as_uri(), wait_until="domcontentloaded", timeout=20000)
         await page.wait_for_timeout(1200)
-        if lang != "en":
-            await page.evaluate(f"window.GRH_KEYNOTE && window.GRH_KEYNOTE.setLang('{lang}')")
-            await page.wait_for_timeout(200)
+        await page.evaluate(f"window.GRH_KEYNOTE && window.GRH_KEYNOTE.setMode('{mode}')")
+        await page.evaluate(f"window.GRH_KEYNOTE && window.GRH_KEYNOTE.setLang('{lang}')")
+        await page.wait_for_timeout(200)
 
         # Hide hover cursor clutter / keep topbar sleek for cinema export
         act_count = await page.evaluate("window.GRH_KEYNOTE ? window.GRH_KEYNOTE.count : 10")
@@ -133,6 +134,7 @@ def render_keynote_video(
     fps: int = 15,
     sec_per_act: float = 4.5,
     lang: str = "en",
+    mode: str = "layperson",
 ) -> dict[str, Any]:
     """Render all 10 Acts of `docs/index.html` into a 1080p H.264 MP4 with ambient audio."""
     ffmpeg = shutil.which("ffmpeg")
@@ -160,6 +162,7 @@ def render_keynote_video(
                 fps=fps,
                 sec_per_act=sec_per_act,
                 lang=lang,
+                mode=mode,
             )
         )
         duration = total_frames / float(fps)
@@ -204,4 +207,5 @@ def render_keynote_video(
         "duration_sec": round(duration, 2),
         "resolution": f"{width}x{height}",
         "lang": lang,
+        "mode": mode,
     }
