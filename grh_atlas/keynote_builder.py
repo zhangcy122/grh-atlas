@@ -1,36 +1,39 @@
-"""Cinematic 10-Act 16:9 Interactive Keynote builder for GRH Atlas (`docs/index.html`).
+"""Cinematic 10-Act 16:9 Interactive Documentary Keynote builder for GRH Atlas (`docs/index.html`).
 
-Renders a full-bleed Apple Keynote x 3Blue1Brown visual storytelling experience with:
-- Dual-track audience modes: Layperson Intuitive Story Mode (default, zero PhD jargon,
-  everyday physical metaphors) and Expert Mathematical Mode (one-click toggle).
-- Bottom cinema subtitle bar with 1-sentence plain-language takeaways per Act.
-- Live 60fps Canvas animations, a true 3D rotating 803-node proof nebula,
-  EN/ZH bilingual toggle, Play 60s Cinema auto-director mode, and Web Audio synthesis.
+Renders an investigative documentary x 3Blue1Brown visual storytelling experience with:
+- Real historical & 2026 human-AI narrative arc (1859 Riemann's 8-page paper -> 2026 Levent Alpoge
+  + Anthropic/Claude 477,124-line Lean 4 proof with zero human readers -> $1M prize audit).
+- Forward-pulling documentary cliffhanger subtitles connecting every act causally.
+- Hands-on intuition labs: real Sieve of Eratosthenes prime-counting vs fair coin-flip sqrt(x)
+  corridor slider, concrete 10,000 sandwich-cancellation toggle, sqrt(x) paper-stacking slider,
+  true 3D rotating 803-node collapse nebula, interactive reviewer verdict, and 3 takeaway cards.
+- Dual-track audience modes: Layperson Documentary Mode (default, zero unexplained jargon)
+  and Expert Mathematical Mode (one-click toggle), fully bilingual (EN/ZH) and mobile-responsive.
 """
 
 from __future__ import annotations
 
 
 def render_keynote_html() -> str:
-    """Return the self-contained 10-Act Cinematic Keynote HTML (`docs/index.html`)."""
+    """Return the self-contained 10-Act Documentary Keynote HTML (`docs/index.html`)."""
     return """<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>GRH Atlas — 10-Act Visual Story for the 477k-Line Lean 4 Proof of GRH</title>
-  <meta name="description" content="A 10-act cinematic visual story & 3D proof observatory explaining the 477,124-line Lean 4 proof of the Generalized Riemann Hypothesis — in both plain-language Layperson Mode and full Expert Mode." />
+  <title>GRH Atlas — The 167-Year Prime Mystery &amp; the 477k-Line AI-Era Proof</title>
+  <meta name="description" content="A 10-act interactive documentary &amp; 3D proof observatory: from Riemann's 1859 8-page paper to the 2026 477,124-line machine-checked Lean 4 proof no human has read yet." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2303050c'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2338bdf8' stroke-width='2.5' opacity='0.55'/%3E%3Cpath d='M32 10l4.5 17.5L54 32l-17.5 4.5L32 54l-4.5-17.5L10 32l17.5-4.5z' fill='%23f5c451'/%3E%3C/svg%3E" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://zhangcy122.github.io/grh-atlas/" />
-  <meta property="og:title" content="GRH Atlas — Inside the 477k-Line Lean 4 Proof of the Generalized Riemann Hypothesis" />
-  <meta property="og:description" content="Understand the 477,124-line Lean 4 GRH proof in 60 seconds with Layperson Story Mode, physical metaphors, live 3D collapse nebula, and Expert Mode." />
+  <meta property="og:title" content="GRH Atlas — The 167-Year Prime Mystery &amp; the 477k-Line Lean 4 Proof" />
+  <meta property="og:description" content="Play with real primes inside the fair coin-flip sqrt(x) corridor, cancel a 10,000-ton sandwich squeeze live, collapse an 803-file 3D proof galaxy, and walk away with 3 lasting insights." />
   <meta property="og:image" content="https://zhangcy122.github.io/grh-atlas/og-preview.png" />
   <meta property="og:image:width" content="1280" />
   <meta property="og:image:height" content="640" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="GRH Atlas — 10-Act Visual Story for the 477k-Line Lean 4 GRH Proof" />
-  <meta name="twitter:description" content="Weighing an invisible ant inside a 10-ton shipping container: understand the 477,124-line Lean 4 GRH proof in 60 seconds, then collapse its 3D proof galaxy live." />
+  <meta name="twitter:title" content="GRH Atlas — 10-Act Interactive Documentary for the 477k-Line GRH Proof" />
+  <meta name="twitter:description" content="1859 Riemann's 8-page mystery meets a 2026 477,124-line machine-checked proof no human has read yet. Interactive prime sieve, live cancellation, and 3D collapse." />
   <meta name="twitter:image" content="https://zhangcy122.github.io/grh-atlas/og-preview.png" />
   <style>
     :root {
@@ -124,7 +127,7 @@ def render_keynote_html() -> str:
       display: grid; grid-template-columns: 1.02fr 1.18fr; gap: 38px; align-items: center;
     }
     .stage-grid > * { min-width: 0; }
-    .stage-grid-nebula { grid-template-columns: 0.88fr 1.32fr; }
+    .stage-grid-nebula { grid-template-columns: 0.92fr 1.28fr; }
     .stage-center {
       width: 100%; max-width: 1320px; height: 100%; max-height: 700px; min-width: 0;
       display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
@@ -137,56 +140,64 @@ def render_keynote_html() -> str:
     @media (max-height: 740px) and (min-width: 769px) {
       .topbar { padding: 10px 22px; }
       .slide { padding: 58px 4vw 104px; }
-      .stage-grid { gap: 24px; max-height: 490px; }
-      .headline { font-size: clamp(26px, 3.6vw, 46px); }
-      .headline-sm { font-size: clamp(22px, 2.5vw, 32px); }
-      .lead { font-size: 13.5px; line-height: 1.5; margin-top: 8px; }
+      .stage-grid { gap: 24px; max-height: 500px; }
+      .headline { font-size: clamp(24px, 3.3vw, 42px); }
+      .headline-sm { font-size: clamp(21px, 2.4vw, 31px); }
+      .lead { font-size: 13.5px; line-height: 1.52; margin-top: 8px; }
       .math-plaque { margin-top: 10px; padding: 9px 13px; font-size: 12px; }
       .preset-row { margin-top: 10px; gap: 6px; }
       .p-chip { padding: 4px 9px; font-size: 11px; }
-      .viz-frame { min-height: 280px; max-height: 450px; }
+      .viz-frame { min-height: 270px; max-height: 440px; }
       .cinema-subtitle { bottom: 48px; padding: 7px 16px; font-size: 12.5px; }
       .director-bar { padding: 6px 24px 10px; }
+      .takeaway-grid { gap: 10px; margin-top: 12px; }
+      .takeaway-card { padding: 11px 13px; }
     }
 
     /* Typography */
     .act-tag {
-      font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.18em; text-transform: uppercase;
+      font-family: var(--mono); font-size: 11.5px; letter-spacing: 0.16em; text-transform: uppercase;
       color: var(--gold); margin-bottom: 12px; display: inline-flex; align-items: center; gap: 8px;
     }
     .act-tag::before {
       content: ""; width: 22px; height: 1.5px; background: var(--gold); display: inline-block;
     }
     .headline {
-      font-size: clamp(30px, 4.1vw, 58px); font-weight: 800; line-height: 1.1;
+      font-size: clamp(28px, 3.9vw, 54px); font-weight: 800; line-height: 1.12;
       letter-spacing: -0.03em;
       background: linear-gradient(120deg, #ffffff 18%, #bae6fd 62%, #f5c451 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
     }
     .headline-sm {
-      font-size: clamp(24px, 3.0vw, 42px); font-weight: 800; line-height: 1.15;
+      font-size: clamp(23px, 2.85vw, 40px); font-weight: 800; line-height: 1.16;
       letter-spacing: -0.025em; color: #fff;
     }
     .lead {
-      font-size: clamp(14.5px, 1.32vw, 18px); color: var(--text-1); line-height: 1.68;
-      margin-top: 14px; max-width: 590px;
+      font-size: clamp(14px, 1.28vw, 17.5px); color: var(--text-1); line-height: 1.66;
+      margin-top: 13px; max-width: 600px;
     }
     .math-plaque {
-      margin-top: 18px; padding: 14px 18px; border-radius: 12px;
-      background: rgba(5, 10, 24, 0.86); border: 1px solid rgba(56,189,248,0.28);
-      font-family: var(--mono); font-size: clamp(12px, 1.08vw, 14px); color: #e0f2fe;
+      margin-top: 15px; padding: 13px 16px; border-radius: 12px;
+      background: rgba(5, 10, 24, 0.88); border: 1px solid rgba(56,189,248,0.28);
+      font-family: var(--mono); font-size: clamp(11.8px, 1.04vw, 13.5px); color: #e0f2fe;
       line-height: 1.6;
       box-shadow: 0 12px 32px rgba(0,0,0,0.42);
     }
     .math-plaque strong { color: var(--gold); }
     .cite-pin {
-      margin-top: 11px; font-family: var(--mono); font-size: 11.5px; color: var(--text-2);
+      margin-top: 10px; font-family: var(--mono); font-size: 11.5px; color: var(--text-2);
     }
     .cite-pin code { color: var(--cyan); }
+    .quote-callout {
+      margin-top: 14px; padding: 11px 15px; border-radius: 10px;
+      border-left: 3px solid var(--gold);
+      background: rgba(245, 196, 81, 0.08);
+      font-size: 13.5px; line-height: 1.55; color: #fef3c7;
+    }
 
     /* Visual Frames */
     .viz-frame {
-      position: relative; width: 100%; height: 100%; min-height: 340px; max-height: 560px;
+      position: relative; width: 100%; height: 100%; min-height: 330px; max-height: 550px;
       border-radius: 18px; overflow: hidden;
       background: radial-gradient(circle at 50% 35%, rgba(16, 28, 58, 0.68) 0%, rgba(4, 7, 16, 0.92) 78%);
       border: 1px solid rgba(148, 163, 184, 0.2);
@@ -199,7 +210,7 @@ def render_keynote_html() -> str:
       font-family: var(--mono); font-size: 11px; color: var(--text-2); pointer-events: none;
     }
 
-    /* Act 1 Hero Overlay */
+    /* Act 1 & Act 10 Hero Overlay */
     .hero-canvas-bg {
       position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; border-radius: 22px;
       overflow: hidden; border: 1px solid rgba(245,196,81,0.18);
@@ -207,38 +218,84 @@ def render_keynote_html() -> str:
     }
     .hero-canvas-bg canvas { width: 100%; height: 100%; display: block; }
     .hero-foreground {
-      position: relative; z-index: 2; padding: 26px 34px; border-radius: 20px;
-      background: radial-gradient(circle, rgba(3,5,12,0.78) 0%, rgba(3,5,12,0.34) 100%);
-      backdrop-filter: blur(4px); max-width: 980px;
+      position: relative; z-index: 2; padding: 24px 32px; border-radius: 20px;
+      background: radial-gradient(circle, rgba(3,5,12,0.82) 0%, rgba(3,5,12,0.44) 100%);
+      backdrop-filter: blur(5px); max-width: 1060px; width: 100%;
     }
     .hero-metrics {
-      display: flex; justify-content: center; flex-wrap: wrap; gap: 28px; margin-top: 24px;
+      display: flex; justify-content: center; flex-wrap: wrap; gap: 26px; margin-top: 22px;
     }
-    .hm-item .v { font-size: clamp(22px, 2.5vw, 34px); font-weight: 800; font-family: var(--mono); }
-    .hm-item .k { font-size: 11.5px; font-family: var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-2); margin-top: 2px; }
+    .hm-item .v { font-size: clamp(22px, 2.4vw, 33px); font-weight: 800; font-family: var(--mono); }
+    .hm-item .k { font-size: 11.5px; font-family: var(--mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-2); margin-top: 2px; }
 
-    /* Triptych (Act 6) */
+    /* Triptych (Act 7) */
     .triptych {
-      width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 18px;
+      width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 16px;
     }
     @media (max-width: 960px) { .triptych { grid-template-columns: 1fr; } }
     .titan-card {
       background: rgba(9, 14, 28, 0.86); border: 1px solid var(--border); border-radius: 16px;
       padding: 15px; display: flex; flex-direction: column; text-align: left; gap: 9px;
     }
-    .titan-viz { height: 200px; border-radius: 11px; overflow: hidden; background: #040712; border: 1px solid rgba(148,163,184,0.12); }
+    .titan-viz { height: 190px; border-radius: 11px; overflow: hidden; background: #040712; border: 1px solid rgba(148,163,184,0.12); }
     .titan-viz canvas { width: 100%; height: 100%; display: block; }
-    .titan-title { font-size: 16px; font-weight: 700; color: #fff; }
+    .titan-title { font-size: 15.5px; font-weight: 700; color: #fff; }
     .titan-sub { font-size: 13px; color: var(--text-1); line-height: 1.55; }
 
     /* Interactive Controls on Slides */
     .slider-panel {
-      margin-top: 16px; padding: 14px 16px; border-radius: 12px;
-      background: rgba(7, 12, 26, 0.86); border: 1px solid rgba(56,189,248,0.3);
+      margin-top: 14px; padding: 13px 15px; border-radius: 12px;
+      background: rgba(7, 12, 26, 0.88); border: 1px solid rgba(56,189,248,0.32);
     }
-    .slider-row { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12.5px; margin-bottom: 6px; }
+    .slider-row { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 12.2px; margin-bottom: 6px; gap: 8px; }
     input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
-    .preset-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 14px; }
+    .stat-mini-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px;
+    }
+    .stat-mini {
+      background: rgba(15, 23, 42, 0.82); border: 1px solid rgba(148,163,184,0.16);
+      border-radius: 9px; padding: 7px 9px; text-align: left;
+    }
+    .stat-mini .sm-k { font-size: 10.5px; color: var(--text-2); font-family: var(--mono); }
+    .stat-mini .sm-v { font-size: 14.5px; font-weight: 800; font-family: var(--mono); margin-top: 2px; }
+
+    /* Act 5 Cancellation Interactive Widget */
+    .cancel-box {
+      margin-top: 14px; padding: 14px 16px; border-radius: 13px;
+      background: rgba(5, 10, 24, 0.9); border: 1px solid rgba(245, 196, 81, 0.34);
+    }
+    .cancel-eq {
+      font-family: var(--mono); font-size: clamp(12.5px, 1.12vw, 15px);
+      line-height: 1.65; color: #e2e8f0;
+    }
+    .cancel-term {
+      display: inline-block; padding: 1px 6px; border-radius: 6px;
+      background: rgba(245, 196, 81, 0.16); color: #fde68a; font-weight: 800;
+      transition: all 0.25s ease;
+    }
+    .cancel-box.cancelled .cancel-term {
+      background: rgba(244, 63, 94, 0.2); color: #fda4af;
+      text-decoration: line-through; opacity: 0.55;
+    }
+    .cancel-result {
+      margin-top: 9px; padding: 8px 11px; border-radius: 9px;
+      font-family: var(--mono); font-size: 12.5px; font-weight: 700;
+      background: rgba(52, 211, 153, 0.12); border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #6ee7b7; display: none;
+    }
+    .cancel-box.cancelled .cancel-result { display: block; }
+    .action-btn {
+      margin-top: 10px; padding: 8px 15px; border-radius: 999px; cursor: pointer;
+      font-size: 12.5px; font-weight: 700; border: 1px solid rgba(245,196,81,0.6);
+      background: linear-gradient(135deg, rgba(245,196,81,0.24), rgba(56,189,248,0.18));
+      color: #fef08a; transition: all 0.18s ease;
+    }
+    .action-btn:hover { transform: translateY(-1px); filter: brightness(1.1); }
+    .action-btn.active {
+      background: rgba(52, 211, 153, 0.22); border-color: rgba(52, 211, 153, 0.65); color: #a7f3d0;
+    }
+
+    .preset-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
     .p-chip {
       font-family: var(--mono); font-size: 11.5px; padding: 6px 11px; border-radius: 999px;
       background: rgba(15, 23, 42, 0.85); border: 1px solid var(--border); color: var(--text-1);
@@ -248,25 +305,62 @@ def render_keynote_html() -> str:
       border-color: var(--crimson); background: rgba(244,63,94,0.22); color: #fff;
       box-shadow: 0 0 16px rgba(244,63,94,0.28);
     }
+    .compact-pill-strip {
+      margin-top: 10px; padding: 9px 12px; border-radius: 10px;
+      background: rgba(52, 211, 153, 0.08); border: 1px solid rgba(52, 211, 153, 0.28);
+      font-size: 12px; color: #a7f3d0; line-height: 1.5;
+    }
     .tcb-pre {
       background: rgba(4, 7, 16, 0.92); border: 1px solid rgba(52,211,153,0.32);
-      border-radius: 14px; padding: 14px; font-family: var(--mono); font-size: 11.8px;
-      line-height: 1.5; color: #e2e8f0; text-align: left; overflow-x: auto; max-height: 270px;
-      margin-top: 12px;
+      border-radius: 12px; padding: 11px 13px; font-family: var(--mono); font-size: 11.2px;
+      line-height: 1.48; color: #e2e8f0; text-align: left; overflow-x: auto; max-height: 175px;
+      margin-top: 10px;
     }
+    .judge-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+    .judge-btn {
+      padding: 7px 12px; border-radius: 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+      background: rgba(15, 23, 42, 0.88); border: 1px solid rgba(148,163,184,0.28); color: #e2e8f0;
+      transition: all 0.16s;
+    }
+    .judge-btn:hover, .judge-btn.picked {
+      border-color: var(--gold); background: rgba(245, 196, 81, 0.18); color: #fef08a;
+    }
+    .judge-feedback {
+      margin-top: 8px; padding: 8px 11px; border-radius: 9px; font-size: 12px; line-height: 1.5;
+      background: rgba(56, 189, 248, 0.10); border: 1px solid rgba(56, 189, 248, 0.28);
+      color: #bae6fd; display: none;
+    }
+    .judge-feedback.show { display: block; }
+
+    /* Act 10 Takeaway Cards */
+    .takeaway-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+      margin-top: 16px; width: 100%; text-align: left;
+    }
+    .takeaway-card {
+      background: rgba(8, 14, 30, 0.88); border: 1px solid rgba(245, 196, 81, 0.26);
+      border-radius: 14px; padding: 14px 16px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .tk-num {
+      font-family: var(--mono); font-size: 11px; font-weight: 800; letter-spacing: 0.12em;
+      color: var(--gold); text-transform: uppercase;
+    }
+    .tk-title { font-size: 15px; font-weight: 800; color: #fff; line-height: 1.3; }
+    .tk-body { font-size: 12.8px; color: var(--text-1); line-height: 1.55; }
+    @media (max-width: 900px) { .takeaway-grid { grid-template-columns: 1fr; } }
 
     /* Act 10 CTA */
-    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 26px; }
+    .cta-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 18px; }
     .cta-btn {
-      padding: 13px 20px; border-radius: 12px; font-size: 14px; font-weight: 700;
+      padding: 10px 16px; border-radius: 11px; font-size: 13px; font-weight: 700;
       text-decoration: none; cursor: pointer; border: 1px solid var(--border);
       background: rgba(15, 23, 42, 0.86); color: #fff; transition: all 0.18s;
-      display: inline-flex; align-items: center; gap: 8px;
+      display: inline-flex; align-items: center; gap: 7px;
     }
     .cta-btn:hover { transform: translateY(-2px); border-color: var(--cyan); }
     .cta-primary {
       background: linear-gradient(135deg, #f5c451, #fb923c); color: #050811; border: none;
-      box-shadow: 0 10px 34px rgba(245,196,81,0.32);
+      box-shadow: 0 10px 30px rgba(245,196,81,0.3);
     }
     .cta-primary:hover { filter: brightness(1.08); }
     .cta-cyan {
@@ -274,18 +368,18 @@ def render_keynote_html() -> str:
       border-color: rgba(56,189,248,0.65); color: #e0f2fe;
     }
 
-    /* Cinema Bottom Subtitle Bar */
+    /* Cinema Bottom Subtitle Bar (Documentary Narrator Bridge) */
     .cinema-subtitle {
       position: fixed; bottom: 58px; left: 50%; transform: translateX(-50%); z-index: 38;
       width: min(1040px, 92vw);
       padding: 10px 20px; border-radius: 12px;
-      background: rgba(4, 8, 20, 0.86);
-      border: 1px solid rgba(245, 196, 81, 0.34);
+      background: rgba(4, 8, 20, 0.88);
+      border: 1px solid rgba(245, 196, 81, 0.36);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
       backdrop-filter: blur(14px);
       display: flex; align-items: center; justify-content: center; gap: 10px;
       text-align: center;
-      font-size: clamp(13px, 1.2vw, 15.5px); font-weight: 600; color: #fef9c3;
+      font-size: clamp(13px, 1.18vw, 15.2px); font-weight: 600; color: #fef9c3;
       line-height: 1.45;
     }
     .sub-dot {
@@ -321,7 +415,7 @@ def render_keynote_html() -> str:
       font-family: var(--mono); font-size: 12px; color: var(--text-2); min-width: 58px; text-align: right;
     }
 
-    /* Mobile Responsive Shell (placed last so media rules override desktop chrome cleanly) */
+    /* Mobile Responsive Shell */
     @media (max-width: 768px) {
       html, body { height: 100dvh; overflow: hidden; }
       body { display: flex; flex-direction: column; }
@@ -385,40 +479,38 @@ def render_keynote_html() -> str:
       .stage-grid, .stage-grid-nebula {
         grid-template-columns: 1fr; gap: 14px;
       }
-      .stage-center {
-        justify-content: flex-start;
-      }
-      .act-tag { font-size: 10.5px; letter-spacing: 0.12em; margin-bottom: 8px; }
+      .stage-center { justify-content: flex-start; }
+      .act-tag { font-size: 10.5px; letter-spacing: 0.11em; margin-bottom: 8px; }
       .act-tag::before { width: 14px; }
-      .headline { font-size: clamp(24px, 6.8vw, 34px); line-height: 1.18; }
-      .headline-sm { font-size: clamp(21px, 6vw, 29px); line-height: 1.22; }
-      .lead { font-size: 13.8px; line-height: 1.62; margin-top: 10px; max-width: 100%; }
-      .math-plaque {
-        margin-top: 12px; padding: 10px 12px; font-size: 12px; line-height: 1.55;
+      .headline { font-size: clamp(23px, 6.4vw, 32px); line-height: 1.18; }
+      .headline-sm { font-size: clamp(20px, 5.7vw, 28px); line-height: 1.22; }
+      .lead { font-size: 13.6px; line-height: 1.6; margin-top: 9px; max-width: 100%; }
+      .math-plaque, .quote-callout, .cancel-box {
+        margin-top: 11px; padding: 10px 12px; font-size: 12px; line-height: 1.52;
         overflow-wrap: anywhere;
       }
       .cite-pin { margin-top: 8px; font-size: 11px; overflow-wrap: anywhere; }
 
       .hero-canvas-bg { border-radius: 16px; }
       .hero-foreground {
-        margin-top: 26px; padding: 18px 14px 16px; border-radius: 16px; width: 100%;
+        margin-top: 22px; padding: 16px 13px 15px; border-radius: 16px; width: 100%;
       }
       .hero-metrics {
-        display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
-        margin-top: 16px; width: 100%;
+        display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px;
+        margin-top: 15px; width: 100%;
       }
       .hm-item {
         background: rgba(8, 14, 30, 0.72);
         border: 1px solid rgba(148, 163, 184, 0.16);
-        border-radius: 12px; padding: 10px 8px;
+        border-radius: 11px; padding: 9px 8px;
       }
-      .hm-item .v { font-size: 22px; }
-      .hm-item .k { font-size: 10.5px; letter-spacing: 0.05em; }
+      .hm-item .v { font-size: 20px; }
+      .hm-item .k { font-size: 10px; letter-spacing: 0.04em; }
 
       .viz-frame {
-        min-height: 240px; height: 260px; max-height: 300px; border-radius: 14px;
+        min-height: 235px; height: 255px; max-height: 290px; border-radius: 14px;
       }
-      .viz-frame-nebula { min-height: 280px; height: 310px; max-height: 340px; }
+      .viz-frame-nebula { min-height: 270px; height: 300px; max-height: 330px; }
       .viz-caption {
         bottom: 8px; left: 8px; right: 8px;
         flex-direction: column; align-items: flex-start; gap: 2px;
@@ -426,25 +518,34 @@ def render_keynote_html() -> str:
         background: rgba(3, 5, 12, 0.72); padding: 5px 8px; border-radius: 8px;
       }
 
-      .slider-panel { margin-top: 12px; padding: 11px 12px; }
-      .slider-row { font-size: 11.5px; gap: 8px; flex-wrap: wrap; }
-      .preset-row { margin-top: 10px; gap: 6px; }
-      .p-chip { font-size: 11px; padding: 6px 10px; }
-      .tcb-pre { max-height: 180px; font-size: 11px; padding: 10px; max-width: 100%; }
+      .slider-panel { margin-top: 11px; padding: 10px 11px; }
+      .slider-row { font-size: 11.2px; gap: 6px; flex-wrap: wrap; }
+      .stat-mini-grid { gap: 6px; }
+      .stat-mini { padding: 6px 7px; }
+      .stat-mini .sm-k { font-size: 9.5px; }
+      .stat-mini .sm-v { font-size: 12.5px; }
+      .preset-row { margin-top: 9px; gap: 6px; }
+      .p-chip { font-size: 11px; padding: 6px 9px; }
+      .tcb-pre { max-height: 150px; font-size: 10.6px; padding: 9px; max-width: 100%; }
 
-      .triptych { gap: 12px; margin-top: 12px; }
-      .titan-card { padding: 12px; border-radius: 14px; }
-      .titan-viz { height: 155px; }
-      .titan-title { font-size: 14.5px; }
-      .titan-sub { font-size: 12.5px; }
+      .triptych { gap: 11px; margin-top: 11px; }
+      .titan-card { padding: 11px; border-radius: 13px; }
+      .titan-viz { height: 145px; }
+      .titan-title { font-size: 14.2px; }
+      .titan-sub { font-size: 12.2px; }
+
+      .takeaway-grid { gap: 9px; margin-top: 12px; }
+      .takeaway-card { padding: 11px 12px; border-radius: 12px; }
+      .tk-title { font-size: 14px; }
+      .tk-body { font-size: 12px; }
 
       .cta-row {
         display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
-        margin-top: 16px; width: 100%;
+        margin-top: 14px; width: 100%;
       }
       .cta-btn {
-        justify-content: center; text-align: center; padding: 10px 10px;
-        font-size: 12.5px; border-radius: 10px; width: 100%;
+        justify-content: center; text-align: center; padding: 9px 9px;
+        font-size: 12px; border-radius: 10px; width: 100%;
       }
       .cta-primary, .cta-cyan { grid-column: 1 / -1; }
 
@@ -459,7 +560,7 @@ def render_keynote_html() -> str:
       .cinema-subtitle {
         position: static; transform: none; width: 100%;
         padding: 7px 10px; border-radius: 10px; gap: 8px;
-        font-size: 11.8px; line-height: 1.4;
+        font-size: 11.6px; line-height: 1.4;
         text-align: left; justify-content: flex-start;
         box-shadow: none;
       }
@@ -480,12 +581,12 @@ def render_keynote_html() -> str:
   <header class="topbar">
     <div class="brand">
       <span class="brand-orb"></span>
-      <span class="brand-full" data-i18n="brand">GRH ATLAS · VISUAL STORY</span>
+      <span class="brand-full" data-i18n="brand">GRH ATLAS · DOCUMENTARY STORY</span>
       <span class="brand-short">GRH ATLAS</span>
     </div>
     <div class="top-controls">
       <div class="primary-controls">
-        <button class="pill pill-mode" id="btn-mode">🌱 Layperson Mode</button>
+        <button class="pill pill-mode" id="btn-mode">🎬 Story Mode</button>
         <button class="pill" id="btn-lang">切换中文</button>
         <button class="pill mobile-more-btn" id="btn-more-mobile" aria-expanded="false" aria-controls="top-more-drawer" aria-label="More options">⋯</button>
       </div>
@@ -499,230 +600,263 @@ def render_keynote_html() -> str:
   </header>
 
   <main class="deck" id="deck">
-    <!-- ACT 1: PRIMES & THE $1M MYSTERY -->
+    <!-- ACT 1: 1859 BERLIN 8-PAGE MANUSCRIPT -->
     <section class="slide active" data-act="0">
       <div class="stage-center">
         <div class="hero-canvas-bg"><canvas id="c-act0"></canvas></div>
         <div class="hero-foreground">
-          <div class="act-tag" data-i18n="a1_tag">ACT 01 · THE $1M PRIME MYSTERY</div>
-          <h1 class="headline" data-i18n="a1_h1">Primes Seem Random.<br/>A 477,124-Line Proof Says No.</h1>
-          <p class="lead" style="margin:14px auto 0;" data-i18n="a1_p">
-            Prime numbers (2, 3, 5, 7, 11…) are the atoms of math and power modern banking encryption. The 167-year-old $1M Riemann Hypothesis bets their wobble stays locked inside a razor-thin cage. Someone just wrote 477,124 lines of code verified by an incorruptible robot referee — yet no human has read it.
+          <div class="act-tag" data-i18n="a1_tag">ACT 01 · 1859 BERLIN · AN 8-PAGE MYSTERY</div>
+          <h1 class="headline" data-i18n="a1_h1">An 8-Page Paper from 1859<br/>Stumped Humanity for 167 Years.</h1>
+          <p class="lead" style="margin:13px auto 0;" data-i18n="a1_p">
+            In 1859, 33-year-old Bernhard Riemann submitted an 8-page paper in Berlin and casually left one conjecture “set aside for now.” Every credit-card payment you make relies on prime numbers (2, 3, 5, 7, 11…) — yet primes appear as chaotic as static. Solving their secret carries a $1,000,000 prize.
           </p>
           <div class="hero-metrics">
-            <div class="hm-item"><div class="v" style="color:var(--gold)">803</div><div class="k" data-i18n="m_files">CODE FILES</div></div>
-            <div class="hm-item"><div class="v" style="color:var(--cyan)" id="hm-decls">23,132</div><div class="k" data-i18n="m_decls">VERIFIED STEPS</div></div>
-            <div class="hm-item"><div class="v" style="color:var(--emerald)">0</div><div class="k" data-i18n="m_sorry">LOGIC GAPS</div></div>
-            <div class="hm-item"><div class="v" style="color:var(--indigo)">53</div><div class="k" data-i18n="m_depth">TOWER FLOORS</div></div>
+            <div class="hm-item"><div class="v" style="color:var(--gold)" id="hm-v1">1859</div><div class="k" data-i18n="m_1">8-PAGE PAPER</div></div>
+            <div class="hm-item"><div class="v" style="color:var(--cyan)" id="hm-decls">167 yrs</div><div class="k" data-i18n="m_2">UNSOLVED MYSTERY</div></div>
+            <div class="hm-item"><div class="v" style="color:var(--emerald)" id="hm-v3">$1M</div><div class="k" data-i18n="m_3">MILLENNIUM PRIZE</div></div>
+            <div class="hm-item"><div class="v" style="color:var(--indigo)" id="hm-v4">477k</div><div class="k" data-i18n="m_4">2026 PROOF LINES</div></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ACT 2: ROBOT REFEREE & 38-LINE CONTRACT -->
+    <!-- ACT 2: PRIME FAIR COIN-FLIP LAW (INTERACTIVE SIEVE LAB) -->
     <section class="slide" data-act="1">
       <div class="stage-grid">
         <div>
-          <div class="act-tag" data-i18n="a2_tag">ACT 02 · THE 38-LINE CONTRACT</div>
-          <h2 class="headline-sm" data-i18n="a2_h1">38 Lines You Check.<br/>477,124 Lines Checked by Robot.</h2>
+          <div class="act-tag" data-i18n="a2_tag">ACT 02 · INSIGHT #1 · THE COIN-FLIP LAW</div>
+          <h2 class="headline-sm" data-i18n="a2_h1">Do Primes Obey a<br/>Cosmic Coin-Flip Law?</h2>
           <p class="lead" data-i18n="a2_p">
-            Think of Lean 4 as an incorruptible robot referee that verified every logical step from bottom to top. Humans only need to inspect the top <strong>38-line contract</strong> (did the author write the true math question?), while 803 strictly layered code blocks hold up the pyramid below.
-          </p>
-          <div class="math-plaque" data-i18n="a2_plaque">
-            <strong>Trust Leverage:</strong> 38-line top contract → 477,124 lines verified (<strong>12,556×</strong>)<br/>
-            <strong>Circular Cheating:</strong> 0 · <strong>Skipped Steps:</strong> 0
-          </div>
-          <div class="cite-pin" data-i18n="a2_cite">Top contract files: <code>Statements.lean (16 lines)</code> · <code>Main.lean (22 lines)</code></div>
-        </div>
-        <div class="viz-frame">
-          <canvas id="c-act1"></canvas>
-          <div class="viz-caption"><span data-i18n="a2_cap_l">803-BLOCK PYRAMID · TOP TO BASE</span><span data-i18n="a2_cap_r">GOLD: 38-LINE CONTRACT · CYAN: NEW PROOF · INDIGO: BASE</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ACT 3: LOCK ONE DOOR, VANISH EVERY GHOST -->
-    <section class="slide" data-act="2">
-      <div class="stage-grid">
-        <div>
-          <div class="act-tag" data-i18n="a3_tag">ACT 03 · THE CLEVER FLIP</div>
-          <h2 class="headline-sm" data-i18n="a3_h1">Don't Hunt Ghosts.<br/>Lock One Ceiling Instead.</h2>
-          <p class="lead" data-i18n="a3_p">
-            For 167 years, mathematicians hunted counterexample “ghosts” one by one across an infinite ocean. This proof flips the board: prove prime fluctuations <strong>never break through one upper ceiling</strong> — and a classic math rule automatically vaporizes every counterexample ghost on the forbidden side.
-          </p>
-          <div class="math-plaque" data-i18n="a3_plaque">
-            <strong>Strategy Flip:</strong> Prime wobble never exceeds ceiling &nbsp;⟹&nbsp; <strong>All counterexample ghosts vanish!</strong>
-          </div>
-          <div class="cite-pin" data-i18n="a3_cite">Key pivot files: <code>OneSidedBound.lean</code> · <code>Criterion.lean</code></div>
-        </div>
-        <div class="viz-frame">
-          <canvas id="c-act2"></canvas>
-          <div class="viz-caption"><span data-i18n="a3_cap_l">PRIME WOBBLE TRAPPED BELOW CEILING</span><span data-i18n="a3_cap_r">FORBIDDEN ZONE CLEARED AUTOMATICALLY</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ACT 4: WEIGHING AN ANT INSIDE A 10-TON CONTAINER -->
-    <section class="slide" data-act="3">
-      <div class="stage-grid">
-        <div>
-          <div class="act-tag" data-i18n="a4_tag">ACT 04 · THE HEART OF THE PROOF</div>
-          <h2 class="headline-sm" data-i18n="a4_h1">Weigh an Invisible Ant<br/>Inside a 10-Ton Container.</h2>
-          <p class="lead" data-i18n="a4_p">
-            Prime errors are too elusive to weigh directly. So the proof hides the “ant” inside a giant <strong>10-ton shipping container</strong>: a hydraulic jack pushes up from below, a steel press pushes down from above — then the identical <strong>10-ton container cancels out in a flash</strong>, exposing the ant’s exact upper limit!
-          </p>
-          <div class="math-plaque" data-i18n="a4_plaque">
-            <span style="color:var(--gold)">10-Ton Container − Loss</span> ≤ Box ≤ <span style="color:var(--cyan)">10-Ton Container − Ant Weight</span><br/>
-            ⟹ &nbsp;<strong>Subtract the 10-Ton Container → Ant Error is Trapped!</strong>
-          </div>
-          <div class="cite-pin" data-i18n="a4_cite">Heart of the proof: <code>New/Reduction/MainInequality.lean#L87</code></div>
-        </div>
-        <div class="viz-frame">
-          <canvas id="c-act3"></canvas>
-          <div class="viz-caption"><span data-i18n="a4_cap_l">TWO-SIDED CONTAINER SQUEEZE</span><span data-i18n="a4_cap_r">10-TON MAIN TERM CANCELS OUT</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ACT 5: HUMAN-PYRAMID AMPLIFIER -->
-    <section class="slide" data-act="4">
-      <div class="stage-grid">
-        <div>
-          <div class="act-tag" data-i18n="a5_tag">ACT 05 · THE AMPLIFIER TRICK</div>
-          <h2 class="headline-sm" data-i18n="a5_h1">Stack √x Copies Tall<br/>to Sharpen the Scale.</h2>
-          <p class="lead" data-i18n="a5_p">
-            Weighing one ant once has too much scale noise. So the proof clones the ant into a tall tower of <strong>√x floors</strong>, weighs the whole tower together, and divides by the floor count — shrinking the error right inside the Riemann Hypothesis golden line. Drag the slider below to test!
+            Flip a fair coin 100 times and heads deviate from 50 by roughly <strong>±√100 = ±10</strong>; flip 10,000 times and the drift stays near <strong>±√10,000 = ±100</strong>. The Riemann Hypothesis bets prime counts behave just like nature’s fairest coin: up to any <em>x</em>, the prime wobble never escapes the golden <strong>±√x</strong> corridor.
           </p>
           <div class="slider-panel">
             <div class="slider-row">
-              <span data-i18n="a5_slider_lbl">Tower Height Exponent: <strong>floors = x<sup>α</sup></strong></span>
+              <span data-i18n="a2_slider_lbl">Test Real Primes up to <strong>x</strong>:</span>
+              <span id="prime-x-val" style="color:var(--gold);font-weight:800;">x = 10,000</span>
+            </div>
+            <input type="range" id="prime-coin-slider" min="0" max="5" step="1" value="3" />
+            <div class="stat-mini-grid">
+              <div class="stat-mini"><div class="sm-k" data-i18n="pm_actual">REAL PRIMES</div><div class="sm-v" id="pm-v-real" style="color:var(--cyan);">1,229</div></div>
+              <div class="stat-mini"><div class="sm-k" data-i18n="pm_err">ACTUAL WOBBLE</div><div class="sm-v" id="pm-v-err" style="color:var(--emerald);">17</div></div>
+              <div class="stat-mini"><div class="sm-k" data-i18n="pm_limit">COIN CORRIDOR √x</div><div class="sm-v" id="pm-v-sqrt" style="color:var(--gold);">±100</div></div>
+            </div>
+          </div>
+        </div>
+        <div class="viz-frame">
+          <canvas id="c-act1"></canvas>
+          <div class="viz-caption"><span data-i18n="a2_cap_l">REAL PRIME ERROR (LIVE SIEVE)</span><span data-i18n="a2_cap_r">GOLD CORRIDOR = FAIR COIN ±√x</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 3: 2026 HUMAN + AI SHOCKWAVE -->
+    <section class="slide" data-act="2">
+      <div class="stage-grid">
+        <div>
+          <div class="act-tag" data-i18n="a3_tag">ACT 03 · 2026 · THE UNREAD MONOLITH</div>
+          <h2 class="headline-sm" data-i18n="a3_h1">477,124 Lines of Code.<br/>Zero Human Readers.</h2>
+          <p class="lead" data-i18n="a3_p">
+            In 2026, mathematician <strong>Levent Alpöge</strong> and colleagues at <strong>Anthropic</strong>, working with <strong>Claude</strong>, released a 477,124-line Lean 4 proof verified by computer with zero errors. Its README delivered a chilling historic note:
+          </p>
+          <div class="quote-callout" data-i18n="a3_quote">
+            “The proof has passed machine checks only. No mathematician has read it through, and no paper comes with it.”
+          </div>
+          <div class="math-plaque" data-i18n="a3_plaque">
+            <strong>Scale:</strong> 803 code files · 53 acyclic layers · <strong>23,132</strong> machine-verified steps · <strong>0</strong> logic gaps
+          </div>
+        </div>
+        <div class="viz-frame">
+          <canvas id="c-act2"></canvas>
+          <div class="viz-caption"><span data-i18n="a3_cap_l">803-FILE 53-LAYER PROOF PYRAMID</span><span data-i18n="a3_cap_r">GOLD: TOP 38 LINES · CYAN: NEW PROOF · INDIGO: BASE</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 4: REVERSAL #1 - LOCK ONE CEILING -->
+    <section class="slide" data-act="3">
+      <div class="stage-grid">
+        <div>
+          <div class="act-tag" data-i18n="a4_tag">ACT 04 · REVERSAL #1 · CHANGE THE BATTLEFIELD</div>
+          <h2 class="headline-sm" data-i18n="a4_h1">Don't Hunt Infinite Ghosts.<br/>Lock One Ceiling Instead.</h2>
+          <p class="lead" data-i18n="a4_p">
+            For 167 years, mathematicians tried to prove zero counterexample “ghosts” lurked anywhere in an infinite ocean — a brutal frontal assault. This proof flips the board: prove prime fluctuations <strong>never break through one upper ceiling</strong>, and a century-old math law automatically wipes every ghost off the forbidden zone!
+          </p>
+          <div class="math-plaque" data-i18n="a4_plaque">
+            <strong>Reusable Playbook #1:</strong> Can't chase infinitely many failures? Lock one directional ceiling &nbsp;⟹&nbsp; <strong>All counterexamples vanish!</strong>
+          </div>
+          <div class="cite-pin" data-i18n="a4_cite">Pivot files: <code>OneSidedBound.lean</code> · <code>Criterion.lean</code></div>
+        </div>
+        <div class="viz-frame">
+          <canvas id="c-act3"></canvas>
+          <div class="viz-caption"><span data-i18n="a4_cap_l">PRIME WOBBLE TRAPPED BELOW CEILING</span><span data-i18n="a4_cap_r">FORBIDDEN ZONE CLEARED AUTOMATICALLY</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 5: REVERSAL #2 - CONCRETE CANCELLATION SQUEEZE -->
+    <section class="slide" data-act="4">
+      <div class="stage-grid">
+        <div>
+          <div class="act-tag" data-i18n="a5_tag">ACT 05 · REVERSAL #2 · SANDWICH &amp; CANCEL</div>
+          <h2 class="headline-sm" data-i18n="a5_h1">Weigh an Invisible Ant<br/>by Cancelling 10,000 Tons.</h2>
+          <p class="lead" data-i18n="a5_p">
+            Prime errors are too faint to weigh directly. So the proof embeds the tiny “ant” inside a <strong>10,000-ton giant</strong> measured from both below and above — then cancels the identical <strong>10,000</strong> from both sides in one stroke! Click below to execute the cancellation yourself:
+          </p>
+          <div class="cancel-box" id="cancel-box">
+            <div class="cancel-eq" id="cancel-eq"></div>
+            <div class="cancel-result" id="cancel-result"></div>
+            <button class="action-btn" id="btn-cancel-squeeze" data-i18n="btn_cancel">⚡ Cancel 10,000 from Both Sides</button>
+          </div>
+          <div class="cite-pin" data-i18n="a5_cite">Core cancellation engine: <code>New/Reduction/MainInequality.lean#L87</code></div>
+        </div>
+        <div class="viz-frame">
+          <canvas id="c-act4"></canvas>
+          <div class="viz-caption"><span data-i18n="a5_cap_l">TWO-SIDED SANDWICH SQUEEZE</span><span data-i18n="a5_cap_r">SHARED 10,000 MAIN TERM EVAPORATES</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT 6: REVERSAL #3 - PAPER STACKING AMPLIFIER -->
+    <section class="slide" data-act="5">
+      <div class="stage-grid">
+        <div>
+          <div class="act-tag" data-i18n="a6_tag">ACT 06 · REVERSAL #3 · STACKING TO BEAT NOISE</div>
+          <h2 class="headline-sm" data-i18n="a6_h1">Measure One Sheet of Paper?<br/>Stack √x Sheets First!</h2>
+          <p class="lead" data-i18n="a6_p">
+            How do you measure a 0.1 mm sheet of paper with a clunky 1 mm ruler? Stack <strong>100 sheets</strong>, measure the stack, and divide by 100 — shrinking error 100×! The proof clones the ant into a <strong>√x-story tower</strong> and divides by √x, locking the error straight inside Act 2’s coin-flip golden line.
+          </p>
+          <div class="slider-panel">
+            <div class="slider-row">
+              <span data-i18n="a6_slider_lbl">Stack Height Exponent: <strong>layers = x<sup>α</sup></strong></span>
               <span id="k-alpha-val" style="color:var(--gold);font-weight:700;">α = 0.50 (√x)</span>
             </div>
             <input type="range" id="k-alpha-slider" min="0.00" max="0.60" step="0.01" value="0.50" />
             <div id="k-alpha-verdict" style="font-family:var(--mono);font-size:12px;margin-top:8px;color:var(--emerald);"></div>
           </div>
-          <div class="cite-pin" data-i18n="a5_cite">Chain scaling: <code>New/Reduction/OneSidedBound.lean#L33</code></div>
+          <div class="cite-pin" data-i18n="a6_cite">Tower scaling: <code>New/Reduction/OneSidedBound.lean#L33</code></div>
         </div>
         <div class="viz-frame">
-          <canvas id="c-act4"></canvas>
-          <div class="viz-caption"><span data-i18n="a5_cap_l">STACKED AMPLIFIER TOWER</span><span data-i18n="a5_cap_r">DIVIDING BY HEIGHT SHRINKS ERROR</span></div>
+          <canvas id="c-act5"></canvas>
+          <div class="viz-caption"><span data-i18n="a6_cap_l">STACKED AMPLIFIER TOWER</span><span data-i18n="a6_cap_r">DIVIDING BY √x LOCKS THE GOLDEN LINE</span></div>
         </div>
       </div>
     </section>
 
-    <!-- ACT 6: THE THREE ENGINEERING CREWS -->
-    <section class="slide" data-act="5">
+    <!-- ACT 7: BEHIND THE SCENES - THREE HEAVY ENGINES -->
+    <section class="slide" data-act="6">
       <div class="stage-center" style="align-items:stretch;text-align:left;">
         <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:12px;">
           <div>
-            <div class="act-tag" data-i18n="a6_tag">ACT 06 · THE THREE CREWS</div>
-            <h2 class="headline-sm" data-i18n="a6_h1">Three Giant Engineering Crews Building One Squeeze.</h2>
+            <div class="act-tag" data-i18n="a7_tag">ACT 07 · BEHIND THE SCENES · 180K CORE LINES</div>
+            <h2 class="headline-sm" data-i18n="a7_h1">Three Heavy Engines Forged to Hold That One Squeeze.</h2>
           </div>
-          <div class="cite-pin" style="margin:0;" data-i18n="a6_cite"><code>Team A (47.7k lines)</code> · <code>Team B (59.2k lines)</code> · <code>Team C (73.8k lines)</code></div>
+          <div class="cite-pin" style="margin:0;" data-i18n="a7_cite"><code>Engine A (47.7k)</code> · <code>Engine B (59.2k)</code> · <code>Engine C (73.8k)</code></div>
         </div>
         <div class="triptych">
           <div class="titan-card">
-            <div class="titan-viz"><canvas id="c-act5a"></canvas></div>
-            <div class="titan-title" style="color:var(--cyan)" data-i18n="tA_title">Crew A · The Top Steel Press (47.7k lines)</div>
-            <div class="titan-sub" data-i18n="tA_sub">Pushes the upper ceiling down as tight as possible while planting the prime-error “ant” inside the top deduction.</div>
+            <div class="titan-viz"><canvas id="c-act6a"></canvas></div>
+            <div class="titan-title" style="color:var(--cyan)" data-i18n="tA_title">Engine A · The Top Press (47.7k lines)</div>
+            <div class="titan-sub" data-i18n="tA_sub">Pushes the upper ceiling down while planting the prime-error “ant” cleanly inside the top deduction.</div>
           </div>
           <div class="titan-card">
-            <div class="titan-viz"><canvas id="c-act5b"></canvas></div>
-            <div class="titan-title" style="color:var(--emerald)" data-i18n="tB_title">Crew B · The Brick Suppliers (59.2k lines)</div>
-            <div class="titan-sub" data-i18n="tB_sub">Largest folder in the repo: guarantees there are enough valid building blocks to cover 99.9% of the roof with no leaks.</div>
+            <div class="titan-viz"><canvas id="c-act6b"></canvas></div>
+            <div class="titan-title" style="color:var(--emerald)" data-i18n="tB_title">Engine B · Leak-Proof Coverage (59.2k lines)</div>
+            <div class="titan-sub" data-i18n="tB_sub">Largest folder in the repo: proves the toolkit covers 99.9% of the space so no loophole can slip through.</div>
           </div>
           <div class="titan-card">
-            <div class="titan-viz"><canvas id="c-act5c"></canvas></div>
-            <div class="titan-title" style="color:var(--gold)" data-i18n="tC_title">Crew C · The Hydraulic Jack (73.8k lines)</div>
-            <div class="titan-sub" data-i18n="tC_sub">Splits the heavy base into tiny squares and props up every single one from underneath so the container floor never collapses.</div>
+            <div class="titan-viz"><canvas id="c-act6c"></canvas></div>
+            <div class="titan-title" style="color:var(--gold)" data-i18n="tC_title">Engine C · The Grid Jack (73.8k lines)</div>
+            <div class="titan-sub" data-i18n="tC_sub">Toughest lift: slices the massive floor into tiny squares and props every single one up from underneath.</div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ACT 7: 3D SKYSCRAPER JENGA TEST -->
-    <section class="slide" data-act="6">
+    <!-- ACT 8: 3D ZERO-TOLERANCE DOMINO STRESS TEST + 4.23x COMPACT BONUS -->
+    <section class="slide" data-act="7">
       <div class="stage-grid stage-grid-nebula">
         <div>
-          <div class="act-tag" data-i18n="a7_tag">ACT 07 · 3D SKYSCRAPER JENGA</div>
-          <h2 class="headline-sm" data-i18n="a7_h1">Pull One Pillar.<br/>Watch the 3D Tower Collapse.</h2>
-          <p class="lead" data-i18n="a7_p">
-            Every glowing star in this rotating 3D galaxy is one of the 803 real code files. Click any load-bearing pillar below to pull it out and watch the red domino shockwave race up to the roof!
+          <div class="act-tag" data-i18n="a8_tag">ACT 08 · ZERO-TOLERANCE 3D STRESS TEST</div>
+          <h2 class="headline-sm" data-i18n="a8_h1">Pull One Brick.<br/>Watch the 53-Floor Proof Shatter.</h2>
+          <p class="lead" data-i18n="a8_p">
+            In prose, a typo barely matters. In mathematics, one cracked lemma topples everything above it. Pull any real module below to watch red domino shockwaves race up the 803-file 3D tower!
           </p>
           <div class="preset-row" id="nebula-presets">
-            <button class="p-chip active" data-mod="New.UpperBound.Objects.Rows" data-i18n="chip_rows">Top Press Hub</button>
-            <button class="p-chip" data-mod="New.Reduction.MainInequality" data-i18n="chip_star">Container Squeeze</button>
-            <button class="p-chip" data-mod="New.Spanning.SecondMoment.SpanningTheorem" data-i18n="chip_b">Crew B Bricks</button>
-            <button class="p-chip" data-mod="New.Determinant.Twist.LongForms" data-i18n="chip_c">Crew C Jack</button>
-            <button class="p-chip" data-mod="Lib.Base" data-i18n="chip_base">Ground Foundation</button>
+            <button class="p-chip active" data-mod="New.UpperBound.Objects.Rows" data-i18n="chip_rows">Pull: Top Press Hub</button>
+            <button class="p-chip" data-mod="New.Reduction.MainInequality" data-i18n="chip_star">Pull: Cancellation Core</button>
+            <button class="p-chip" data-mod="New.Spanning.SecondMoment.SpanningTheorem" data-i18n="chip_b">Pull: Engine B Coverage</button>
+            <button class="p-chip" data-mod="New.Determinant.Twist.LongForms" data-i18n="chip_c">Pull: Engine C Jack</button>
+            <button class="p-chip" data-mod="Lib.Base" data-i18n="chip_base">Pull: Ground Base</button>
           </div>
           <div class="math-plaque" id="nebula-readout" style="border-color:rgba(244,63,94,0.45);">
             Loading 3D collapse telemetry...
           </div>
-        </div>
-        <div class="viz-frame viz-frame-nebula" style="max-height:580px;">
-          <canvas id="c-act6"></canvas>
-          <div class="viz-caption"><span data-i18n="a7_cap_l">3D ROTATING TOWER · 803 REAL FILES · 1,733 LINKS</span><span data-i18n="a7_cap_r">GOLD BOLT = FASTEST CRACK TO THE ROOF</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ACT 8: 4.23x CODE SLIM-DOWN -->
-    <section class="slide" data-act="7">
-      <div class="stage-grid">
-        <div>
-          <div class="act-tag" data-i18n="a8_tag">ACT 08 · 4.23× CODE SLIM-DOWN</div>
-          <h2 class="headline-sm" data-i18n="a8_h1">Same 5 Theorems.<br/>Shrunk 4.23× Smaller.</h2>
-          <p class="lead" data-i18n="a8_p">
-            The repo ships two complete robot-verified editions: the readable novel (477,124 lines) and a razor-compact script (112,827 lines) — cutting <strong>364,297 lines</strong> while proving the exact same 5 headline theorems with zero errors.
-          </p>
-          <div class="math-plaque" data-i18n="a8_plaque">
-            Readable Edition (<code>grh/</code>): 803 files · <strong>477,124 lines</strong><br/>
-            Compact Edition (<code>grh-compact/</code>): 794 files · <strong style="color:var(--emerald)">112,827 lines (4.23× smaller)</strong>
+          <div class="compact-pill-strip" data-i18n="a8_compact_bonus">
+            <strong>Bonus Twist:</strong> The team also compressed all 477,124 lines by <strong>4.23×</strong> into a <strong>112,827-line</strong> compact edition — cutting 364,297 lines with the exact same 5 theorems intact.
           </div>
         </div>
-        <div class="viz-frame">
+        <div class="viz-frame viz-frame-nebula" style="max-height:580px;">
           <canvas id="c-act7"></canvas>
-          <div class="viz-caption"><span data-i18n="a8_cap_l">LIVE 4.23× COMPRESSION ANIMATION</span><span data-i18n="a8_cap_r">364,297 LINES TRIMMED · 5 THEOREMS INTACT</span></div>
+          <div class="viz-caption"><span data-i18n="a8_cap_l">3D ROTATING TOWER · 803 REAL FILES · 1,733 LINKS</span><span data-i18n="a8_cap_r">GOLD BOLT = FASTEST CRACK TO THE ROOF</span></div>
         </div>
       </div>
     </section>
 
-    <!-- ACT 9: THE ONLY TWO THINGS HUMANS MUST AUDIT -->
+    <!-- ACT 9: THE FINAL CLIFFHANGER - WHY HASN'T THE $1M PRIZE BEEN AWARDED? -->
     <section class="slide" data-act="8">
       <div class="stage-grid">
         <div>
-          <div class="act-tag" data-i18n="a9_tag">ACT 09 · WHAT HUMANS MUST CHECK</div>
-          <h2 class="headline-sm" data-i18n="a9_h1">No Need to Read 477k Lines.<br/>Check Just Two Things.</h2>
+          <div class="act-tag" data-i18n="a9_tag">ACT 09 · THE TWIST · WHY NO $1M PRIZE YET?</div>
+          <h2 class="headline-sm" data-i18n="a9_h1">The Robot Signed Off.<br/>Why Are Humans Still Judging?</h2>
           <p class="lead" data-i18n="a9_p">
-            Because the robot referee already checked every logical step, mathematicians only need to audit two doors: (1) does the <strong>38-line top contract</strong> define the true Riemann problem? (2) are the <strong>228 textbook citations</strong> pinned to real pages (only 66 verified so far, plus 122 unchecked files)?
+            Lean 4 guarantees zero arithmetic slips across all 477,124 lines — but a robot referee cannot answer two human gates: (1) does the top <strong>38-line contract</strong> state Riemann’s genuine 1859 problem? (2) are all <strong>228 textbook references</strong> pinned cleanly (66 exact pages verified, 122 files still open)?
           </p>
           <pre class="tcb-pre" id="k-tcb-code"></pre>
+          <div class="judge-row" id="judge-btns">
+            <button class="judge-btn" data-judge="pass" data-i18n="j_pass">🏆 Pass: 38 lines match, breakthrough!</button>
+            <button class="judge-btn" data-judge="wait" data-i18n="j_wait">🔍 Hold Prize: Finish human audit first</button>
+          </div>
+          <div class="judge-feedback" id="judge-feedback"></div>
         </div>
         <div class="viz-frame">
           <canvas id="c-act8"></canvas>
-          <div class="viz-caption"><span data-i18n="a9_cap_l">TEXTBOOK CITATION AUDIT (228 CHECKED + 122 UNCHECKED)</span><span data-i18n="a9_cap_r">66 EXACT PAGES CONFIRMED · 162 STILL OPEN</span></div>
+          <div class="viz-caption"><span data-i18n="a9_cap_l">HUMAN AUDIT SURFACE (38-LINE CONTRACT + 228 CITATIONS)</span><span data-i18n="a9_cap_r">66 EXACT PAGES CONFIRMED · 162 OPEN · 122 UNCHECKED</span></div>
         </div>
       </div>
     </section>
 
-    <!-- ACT 10: EXPLORE OR SWITCH TO EXPERT MODE -->
+    <!-- ACT 10: YOUR 3 TAKEAWAY CARDS -->
     <section class="slide" data-act="9">
       <div class="stage-center">
         <div class="hero-canvas-bg"><canvas id="c-act9"></canvas></div>
         <div class="hero-foreground">
-          <div class="act-tag" data-i18n="a10_tag">ACT 10 · YOUR TURN TO EXPLORE</div>
-          <h2 class="headline" data-i18n="a10_h1">Now You Get the Big Picture.<br/>Ready to Dive Deeper?</h2>
-          <p class="lead" style="margin:14px auto 0;" data-i18n="a10_p">
-            Switch to Expert Mode anytime for exact mathematical formulas, step into the 803-file Deep Observatory to test collapses yourself, or download the 1080p subtitled video and 3D poster.
-          </p>
+          <div class="act-tag" data-i18n="a10_tag">ACT 10 · WHAT YOU WALK AWAY WITH</div>
+          <h2 class="headline" data-i18n="a10_h1">3 Lasting Insights You Can<br/>Explain at Dinner Tonight.</h2>
+          <div class="takeaway-grid">
+            <div class="takeaway-card">
+              <div class="tk-num" data-i18n="tk1_num">TAKEAWAY 01 · THE MYSTERY</div>
+              <div class="tk-title" data-i18n="tk1_title">Primes &amp; the Fair Coin ±√x Law</div>
+              <div class="tk-body" data-i18n="tk1_body">The Riemann Hypothesis asks whether prime counts wobble like nature’s fairest coin — never drifting beyond ±√x from their smooth curve.</div>
+            </div>
+            <div class="takeaway-card">
+              <div class="tk-num" data-i18n="tk2_num">TAKEAWAY 02 · THE PLAYBOOK</div>
+              <div class="tk-title" data-i18n="tk2_title">Flip, Cancel, and Stack</div>
+              <div class="tk-body" data-i18n="tk2_body">Stuck on a 167-year frontal assault? Lock one ceiling, embed the tiny signal in a 10,000-ton sandwich to cancel background, then stack √x copies to crush noise.</div>
+            </div>
+            <div class="takeaway-card">
+              <div class="tk-num" data-i18n="tk3_num">TAKEAWAY 03 · THE AI ERA</div>
+              <div class="tk-title" data-i18n="tk3_title">Trust Compression (38 vs 477k)</div>
+              <div class="tk-body" data-i18n="tk3_body">When human-AI proofs grow longer than any human can read, trust shifts from reading every line to verifying the 38-line top contract while machines guarantee the 477k steps below.</div>
+            </div>
+          </div>
           <div class="cta-row">
-            <button class="cta-btn cta-primary" id="btn-replay" data-i18n="cta_replay">▶ Replay 60s Cinema</button>
+            <button class="cta-btn cta-primary" id="btn-copy-takeaways" data-i18n="cta_copy">📋 Copy 3 Takeaways</button>
             <button class="cta-btn cta-cyan" id="btn-cta-mode" data-i18n="cta_mode">🎓 Switch to Expert Math Mode</button>
+            <button class="cta-btn" id="btn-replay" data-i18n="cta_replay">▶ Replay 60s Cinema</button>
             <a class="cta-btn" href="observatory.html" data-i18n="cta_obs">Launch Deep Observatory →</a>
-            <a class="cta-btn" id="btn-cta-mp4" href="media/grh-atlas-cinema-1080p.mp4" download="grh-atlas-cinema-1080p.mp4" data-i18n="cta_dl_mp4">⬇ Download 1080p MP4</a>
-            <a class="cta-btn" href="og-preview.png" download="grh-atlas-3d-nebula.png" data-i18n="cta_dl_png">⬇ Download 3D Poster PNG</a>
-            <a class="cta-btn" href="https://github.com/zhangcy122/grh-atlas" target="_blank" rel="noopener" data-i18n="cta_star">★ Star on GitHub</a>
+            <a class="cta-btn" id="btn-cta-mp4" href="media/grh-atlas-cinema-1080p.mp4" download="grh-atlas-cinema-1080p.mp4" data-i18n="cta_dl_mp4">⬇ 1080p MP4</a>
+            <a class="cta-btn" href="og-preview.png" download="grh-atlas-3d-nebula.png" data-i18n="cta_dl_png">⬇ 3D Poster PNG</a>
+            <a class="cta-btn" href="https://github.com/zhangcy122/grh-atlas" target="_blank" rel="noopener" data-i18n="cta_star">★ GitHub</a>
           </div>
         </div>
       </div>
@@ -780,162 +914,209 @@ def render_keynote_html() -> str:
       return { dist, count: q.length, pct: (100 * q.length / nodes.length).toFixed(2), maxW, path };
     }
 
-    document.getElementById('hm-decls').textContent = meta.total_declarations.toLocaleString();
     document.getElementById('k-tcb-code').textContent = (meta.tcb_snippets['Statements.lean'] || '').trim();
 
+    // Deterministic Sieve of Eratosthenes up to 100,000 for Act 2 Live Prime Coin-Flip Lab
+    const MAX_PRIME_N = 100000;
+    const isComposite = new Uint8Array(MAX_PRIME_N + 1);
+    for (let i = 2; i * i <= MAX_PRIME_N; i++) {
+      if (!isComposite[i]) {
+        for (let j = i * i; j <= MAX_PRIME_N; j += i) isComposite[j] = 1;
+      }
+    }
+    const piTable = new Int32Array(MAX_PRIME_N + 1);
+    const liTable = new Float64Array(MAX_PRIME_N + 1);
+    let pCount = 0;
+    let liAcc = 1.0451637801; // Li(2)
+    for (let n = 2; n <= MAX_PRIME_N; n++) {
+      if (!isComposite[n]) pCount++;
+      piTable[n] = pCount;
+      if (n > 2) {
+        liAcc += 0.5 * (1 / Math.log(n - 1) + 1 / Math.log(n));
+      }
+      liTable[n] = liAcc;
+    }
+    const PRIME_STOPS = [100, 500, 2000, 10000, 50000, 100000];
+
     // 2x2 Content Matrix: COPY[mode][lang]
-    // Layperson Chinese strictly avoids unexplained graduate-level jargon.
+    // Layperson Chinese strictly avoids unexplained PhD jargon and hollow clichés.
     const COPY = {
       layperson: {
         zh: {
-          brand: 'GRH ATLAS · 小白图解版',
+          brand: 'GRH ATLAS · 世纪悬案纪录片',
           btn_dl_mp4: '⬇ 下载中文 1080p 视频',
           btn_obs: '深度观测站 ↗',
-          a1_tag: '第一幕 · 悬赏百万美元的素数谜题',
-          a1_h1: '素数看似杂乱无章。<br/>47.7 万行代码却说：它有铁律。',
-          a1_p: '素数（2、3、5、7、11……只能被 1 和自己整除）是数字世界的原子，现代银行密码全靠它。167 年前的<strong>黎曼猜想</strong>（悬赏 100 万美元）赌的就是：素数的分布绝不是瞎乱跳，它的偏差被锁在极窄的铁笼里。有人写出了 47.7 万行代码并让机器人裁判逐行验完零报错，但至今没有人类通读过。',
-          m_files: '代码文件数', m_decls: '机器人已验步骤', m_sorry: '逻辑漏洞', m_depth: '大厦总层数',
-          a2_tag: '第二幕 · 机器人裁判与 38 行合同',
-          a2_h1: '只需检查 38 行合同。<br/>底下 47 万行由电脑担保。',
-          a2_p: '你可以把 Lean 4 想象成一台<strong>绝不算错账的铁面机器人裁判</strong>，它已经把 47.7 万行推演的每一步都盖了章。人类根本不用逐行通读，只需检查最顶上 <strong>38 行合同</strong>（题目有没有写歪），下面 803 块代码积木像金字塔一样层层托起最终结论。',
-          a2_plaque: '<strong>信任杠杆：</strong>顶层 38 行合同 → 撬动 477,124 行零报错证明（<strong>12,556 倍</strong>）<br/><strong>循环作弊：</strong>0 处 · <strong>跳步留白：</strong>0 处',
-          a2_cite: '顶层合同文件：<code>Statements.lean（16 行）</code> · <code>Main.lean（22 行）</code>',
-          a2_cap_l: '803 块积木搭成的 53 层金字塔', a2_cap_r: '金色：38行合同 · 青色：核心证明 · 紫色：地基库',
-          a3_tag: '第三幕 · 颠覆性的神来之笔',
-          a3_h1: '不直接去大海捞鬼。<br/>改用“关门打狗”封死一侧。',
-          a3_p: '167 年来，传统做法像在大海里一个一个抓“反例幽灵”。这份证明反其道而行之：只要证明素数的波动<strong>绝不会突破一侧的天花板铁笼</strong>，自然法则就会像拉闸断电一样，把禁区里所有反例幽灵瞬间清零！',
-          a3_plaque: '<strong>破局思路：</strong>死死压住素数波动不超上限 &nbsp;⟹&nbsp; <strong>禁区反例幽灵全部自动消失！</strong>',
-          a3_cite: '核心转折文件：<code>OneSidedBound.lean</code> · <code>Criterion.lean</code>',
-          a3_cap_l: '左侧：素数波动被金色天花板压住', a3_cap_r: '右侧：反例幽灵全部湮灭清零',
-          a4_tag: '第四幕 · 整座大厦最惊艳的一招',
-          a4_h1: '怎么称一只看不见的蚂蚁？<br/>把它装进 10 吨集装箱！',
-          a4_p: '素数误差太隐蔽，直接称不出来。作者把它悄悄塞进一个巨大的<strong>10 吨集装箱</strong>里：下面用千斤顶托出下限，上面用铁板压出上限——然后把两边一模一样的 <strong>10 吨集装箱精准抵消</strong>，藏在里面的“蚂蚁误差”上限瞬间赤裸暴露！',
-          a4_plaque: '<span style="color:var(--gold)">10 吨箱子 − 少量损耗</span> ≤ 体积 ≤ <span style="color:var(--cyan)">10 吨箱子 − 蚂蚁重量</span><br/>⟹ &nbsp;<strong>两边减掉 10 吨箱子 → 素数误差上限直接锁死！</strong>',
-          a4_cite: '核心机关所在文件：<code>MainInequality.lean 第 87 行</code>',
-          a4_cap_l: '上下夹逼“10 吨集装箱 + 蚂蚁”', a4_cap_r: '金光闪爆：10 吨箱子精准抵消',
-          a5_tag: '第五幕 · 叠罗汉放大器',
-          a5_h1: '称一次误差太大？<br/>叠成 √x 层高塔一起称！',
-          a5_p: '单称一只蚂蚁，秤的底噪会把结果淹没。于是证明把蚂蚁复制成一座 <strong>√x 层高塔</strong>一起称重，最后再按层数平均分摊——刚好把误差压缩到黎曼猜想梦寐以求的黄金生死线。拖动下面滑块，把高塔变矮试试看！',
-          a5_slider_lbl: '高塔叠层高度指数：<strong>层数 = x<sup>α</sup></strong>',
-          a5_cite: '高塔尺度设定：<code>OneSidedBound.lean 第 33 行</code>',
-          a5_cap_l: '左右双塔协同叠罗汉放大信号', a5_cap_r: '除以塔高，把误差压进生死线',
-          a6_tag: '第六幕 · 三支王牌工程队',
-          a6_h1: '三支重型工程队，联手完成这次双边夹逼。',
-          a6_cite: '<code>A 队（4.77 万行）</code> · <code>B 队（5.92 万行）</code> · <code>C 队（7.38 万行）</code>',
-          tA_title: 'A 队 · 压顶铁板（4.77 万行）',
-          tA_sub: '负责从上方把天花板压到最低，同时把想测量的“素数误差蚂蚁”精准塞进上界扣分项里。',
-          tB_title: 'B 队 · 砖块补给（5.92 万行）',
-          tB_sub: '全仓规模最大的工程队：负责证明手里合规砖块足够多，铺满 99.9% 的顶面绝不漏风。',
-          tC_title: 'C 队 · 托底千斤顶（7.38 万行）',
-          tC_sub: '把沉重的底座拆成密密麻麻的小方格逐块托住，保证 10 吨集装箱底板绝不塌陷。',
-          a7_tag: '第七幕 · 3D 摩天大楼“抽积木”',
-          a7_h1: '抽掉一根承重柱。<br/>看 3D 证明星系瞬间坍塌。',
-          a7_p: '右边旋转的 3D 星云里，每一颗亮点都是真实的 1 个代码文件（共 803 个）。点击下面任意承重柱把它抽掉，观察红色多米诺骨牌如何一路震塌到楼顶！',
-          chip_rows: '抽掉：压顶枢纽', chip_star: '抽掉：集装箱夹逼', chip_b: '抽掉：B队砖块', chip_c: '抽掉：C队千斤顶', chip_base: '抽掉：底层地基',
-          a7_cap_l: '真 3D 旋转大楼 · 803 个真实文件 · 1,733 条连线', a7_cap_r: '金色闪电 = 直击楼顶的最短断裂链',
-          a8_tag: '第八幕 · 从长篇小说到精炼剧本',
-          a8_h1: '同样的 5 大结论。<br/>代码硬生生瘦身 4.23 倍。',
-          a8_p: '仓库附带两份都能通过机器人校验的完整版本：详细版像长篇小说（477,124 行），精简版像紧凑剧本（112,827 行）——净删 <strong>364,297 行</strong>，但顶层结论一字不差、依然零漏洞。',
-          a8_plaque: '详细可读版（<code>grh/</code>）：803 个文件 · <strong>477,124 行</strong><br/>极限精简版（<code>grh-compact/</code>）：794 个文件 · <strong style="color:var(--emerald)">112,827 行（瘦身 4.23 倍）</strong>',
-          a8_cap_l: '实时 4.23 倍瘦身对比动画', a8_cap_r: '净省 364,297 行 · 5 大结论纹丝不动',
-          a9_tag: '第九幕 · 人类专家只需查两件事',
-          a9_h1: '不用读完 47 万行。<br/>重点只核查两道大门。',
-          a9_p: '既然机器人裁判已经担保中间 47.7 万行没算错一步，人类数学家只需要像律师审合同一样核查两处：① 最顶上 <strong>38 行合同</strong>有没有写错题目；② 引用的 <strong>228 处参考书</strong>有没有抄错页码（目前仅 66 处核实了精确页码，另有 122 个文件未查）。',
-          a9_cap_l: '参考书引文核查进度环（228 已查 + 122 未查）', a9_cap_r: '66 处页码精核 · 162 处待补页码',
-          a10_tag: '第十幕 · 恭喜！你已经看懂了全貌',
-          a10_h1: '大局已在胸中。<br/>想看专业公式或亲自拆大楼？',
-          a10_p: '你随时可以一键切到「数学专家版」看硬核原始公式，或者进入 803 文件深度观测站自由搜索、拆积木，也可以直接下载带字幕的 1080p 视频和高清海报分享给朋友。',
-          cta_replay: '▶ 重播 60 秒电影',
+          a1_tag: '第一幕 · 1859 年的 8 页手稿',
+          a1_h1: '一篇 1859 年的 8 页论文，<br/>困住了全人类 167 年。',
+          a1_p: '1859 年，33 岁的德国数学家黎曼在柏林交出一篇仅 <strong>8 页</strong> 的手稿，顺手留下一句“暂时搁置”的猜想。你每次手机支付、刷银行卡，背后都靠素数（2、3、5、7、11……）当锁芯——可素数表面上像乱码一样毫无规律。破解它的秘密，悬赏 <strong>100 万美元</strong>。',
+          m_1: '柏林 8 页手稿', m_2: '困住全人类', m_3: '世纪悬赏', m_4: '2026 机器代码',
+          a2_tag: '第二幕 · 顿悟① · 素数的抛硬币法则',
+          a2_h1: '素数的出现，<br/>竟然像宇宙最公平的硬币？',
+          a2_p: '抛 100 次公平硬币，正面次数会围绕 50 上下晃动，偏差大致在 <strong>±√100 = ±10</strong> 以内；抛 10,000 次，偏差在 <strong>±√10,000 = ±100</strong> 以内。<strong>黎曼猜想赌的就是</strong>：前 x 个数里的素数个数，误差永远乖乖待在 <strong>±√x</strong> 黄金轨道里！拖动下面滑块亲眼验证：',
+          a2_slider_lbl: '拖动范围，实测前 <strong>x</strong> 个数里的真实素数：',
+          pm_actual: '真实素数个数', pm_err: '实际误差', pm_limit: '硬币轨道 √x',
+          a2_cap_l: '浏览器实时筛出的真实素数误差波', a2_cap_r: '金色喇叭口 = 公平硬币 ±√x 生死轨道',
+          a3_tag: '第三幕 · 2026 惊雷 · 无人通读的巨著',
+          a3_h1: '47.7 万行代码通过机器校验。<br/>却没有一位人类通读过。',
+          a3_p: '2026 年，数学家 <strong>Levent Alpöge</strong> 与 <strong>Anthropic</strong> 团队借助 <strong>Claude</strong>，公开了一份 477,124 行 Lean 4 证明代码，电脑从头到尾校验零报错。但仓库说明里冷冷写下两句震撼历史的话：',
+          a3_quote: '“这份证明仅通过了机器校验。没有任何一位数学家通读过，也没有配套论文。”',
+          a3_plaque: '<strong>工程体量：</strong>803 个文件 · 53 层大厦 · <strong>23,132</strong> 个电脑验完的步骤 · <strong>0</strong> 处逻辑漏洞',
+          a3_cap_l: '803 个真实文件堆起的 53 层大厦', a3_cap_r: '金：顶层 38 行 · 青：新证明 · 紫：底座库',
+          a4_tag: '第四幕 · 破局反转一 · 换战场',
+          a4_h1: '别在大海里逐个抓反例。<br/>把天花板锁死就行！',
+          a4_p: '前人卡死 167 年，是因为总想在无穷大的数字海洋里把每个“反例幽灵”逐个抓出来消灭——大海无边，正面死路一条！这份证明干脆<strong>掀翻棋盘</strong>：不抓幽灵了！只要单边证明素数波动<strong>永远冲不破一道上限天花板</strong>，一条百年数学铁律就会像拉闸断电一样，把禁区反例瞬间清零！',
+          a4_plaque: '<strong>可迁移心法①：</strong>无穷多坏情况堵不完？找一条单向铁律封死上限 &nbsp;⟹&nbsp; <strong>禁区反例自动清零！</strong>',
+          a4_cite: '核心转折文件：<code>OneSidedBound.lean</code> · <code>Criterion.lean</code>',
+          a4_cap_l: '左侧：素数波动被金色天花板压死', a4_cap_r: '右侧：禁区反例自动湮灭清零',
+          a5_tag: '第五幕 · 破局反转二 · 借巨物称微尘',
+          a5_h1: '怎么称一只看不见的蚂蚁？<br/>让 10,000 吨自己抵消！',
+          a5_p: '素数误差太微弱，直接称全被噪音淹没。证明使出从古希腊算圆周率到现代物理最狠的一招——<strong>夹逼对消</strong>：故意把蚂蚁塞进 <strong>10,000 吨</strong>巨箱，下界顶出底线、上界压出顶线，再把两边一模一样的 <strong>10,000</strong> 同时划掉！点下面按钮亲手对消：',
+          btn_cancel: '⚡ 一键划掉两边的 10,000！',
+          a5_cite: '对消核心机关：<code>New/Reduction/MainInequality.lean 第 87 行</code>',
+          a5_cap_l: '上下夹逼“10,000 吨巨箱 + 蚂蚁”', a5_cap_r: '点击按钮触发 10,000 主项瞬间蒸发',
+          a6_tag: '第六幕 · 破局反转三 · 叠纸测厚度',
+          a6_h1: '用普通尺子量一张纸的厚度？<br/>先叠 √x 张再除以 √x！',
+          a6_p: '拿一把最小刻度 1 毫米的尺子，怎么量出 0.1 毫米纸的厚度？把 <strong>100 张纸</strong>叠在一起量再除以 100，误差瞬间缩小 100 倍！证明把蚂蚁叠成一座 <strong>√x 层高塔</strong>一起夹逼再除以 √x，刚好压进第二幕的抛硬币黄金线。拖滑块把塔变矮试试！',
+          a6_slider_lbl: '叠层高度指数：<strong>层数 = x<sup>α</sup></strong>',
+          a6_cite: '高塔尺度设定：<code>OneSidedBound.lean 第 33 行</code>',
+          a6_cap_l: '左右双塔叠层放大微弱信号', a6_cap_r: '除以 √x 刚好卡进抛硬币黄金线',
+          a7_tag: '第七幕 · 幕后三军会战 · 18 万行核心代码',
+          a7_h1: '蓝图三招说完，幕后三支重型引擎撑起整次夹逼。',
+          a7_cite: '<code>A 军（4.77 万行）</code> · <code>B 军（5.92 万行）</code> · <code>C 军（7.38 万行）</code>',
+          tA_title: 'A 军 · 压顶引擎（4.77 万行）',
+          tA_sub: '从上方死压天花板，同时把想测量的“素数误差蚂蚁”精准刻进上界扣分项。',
+          tB_title: 'B 军 · 补漏引擎（5.92 万行，最重一仗）',
+          tB_sub: '全仓最庞大的模块：证明手里的数学工具足够铺满 99.9% 的空间，不留任何钻空子的缝隙。',
+          tC_title: 'C 军 · 托底引擎（7.38 万行，最苦一仗）',
+          tC_sub: '把沉重的 10,000 吨底座拆成密密麻麻的小方格逐格顶住，确保底板绝不塌陷。',
+          a8_tag: '第八幕 · 零容错 3D 压力测试',
+          a8_h1: '抽掉一块砖。<br/>看 53 层百年证明瞬间雪崩。',
+          a8_p: '写文章错一个字无伤大雅，但数学证明是 100% 零容错的连锁塔。点击下面任意承重模块把它抽掉，亲眼看红色裂纹如何一路冲上 53 层楼顶、当场击碎最终结论！',
+          chip_rows: '抽掉：A军压顶枢纽', chip_star: '抽掉：对消核心', chip_b: '抽掉：B军补漏引擎', chip_c: '抽掉：C军托底引擎', chip_base: '抽掉：底层地基',
+          a8_compact_bonus: '<strong>顺带彩蛋：</strong>作者团队还把 477,124 行原版极限压缩 <strong>4.23 倍</strong>成 <strong>112,827 行</strong>精简版（净省 364,297 行），5 大顶层结论一字不差。',
+          a8_cap_l: '真 3D 旋转大楼 · 803 个真实文件 · 1,733 条连线', a8_cap_r: '金色闪电 = 直击楼顶的最短断裂链',
+          a9_tag: '第九幕 · 终极悬念 · 为什么百万美元还没发？',
+          a9_h1: '机器人验完零报错。<br/>为什么 100 万美元还没发？',
+          a9_p: '电脑能 100% 担保中间 47.7 万行绝不算错一步，却管不了两道大门：① 最顶上 <strong>38 行合同</strong>写的是不是 1859 年的真·黎曼猜想？② 引用的 <strong>228 处参考书</strong>（目前仅 66 处核实页码，另有 122 文件未查）有没有抄错？全世界的数学家正在终审这 38 行！',
+          j_pass: '🏆 给通过：38行定义对得上就是真突破',
+          j_wait: '🔍 暂缓发奖：必须等人类查完最后两道门',
+          a9_cap_l: '人类最小终审面：38 行顶层合同 + 228 条文献', a9_cap_r: '66 处精确页码已核 · 162 待定 · 122 未查',
+          a10_tag: '第十幕 · 看完这 2 分钟，你带走的 3 张知识底牌',
+          a10_h1: '今晚餐桌上，你能用 60 秒<br/>给朋友讲透这 3 件事。',
+          tk1_num: '底牌 01 · 看懂百年悬案',
+          tk1_title: '素数遵守“公平硬币 ±√x 律”',
+          tk1_body: '黎曼猜想不是玄学——它赌的是宇宙造素数像抛最公平的硬币，前 x 个数里的误差永远被锁在 ±√x 黄金轨道内。',
+          tk2_num: '底牌 02 · 学会破局三连击',
+          tk2_title: '换战场 → 夹逼对消 → 叠纸缩误差',
+          tk2_body: '正面硬刚 167 年碰壁？改用单侧封顶清反例，借 10,000 吨巨箱对消露蚂蚁，再叠 √x 层取平均直接压进生死线。',
+          tk3_num: '底牌 03 · 看清 AI 时代新规则',
+          tk3_title: '信任压缩：38 行管住 47 万行',
+          tk3_body: '当 AI 证明长到人类读不完，真理不再靠通读全文，而靠“机器人验 47 万行过程 + 人类终审 38 行顶层合同”——百万美元终局待揭晓。',
+          cta_copy: '📋 复制 3 张底牌（聊资/分享）',
           cta_mode: '🎓 切换「数学专家版」看原公式',
+          cta_replay: '▶ 重播 60 秒纪录片',
           cta_obs: '进入 803 文件深度观测站 →',
-          cta_dl_mp4: '⬇ 下载中文小白 1080p 视频',
-          cta_dl_png: '⬇ 下载 3D 星云高清海报',
-          cta_star: '★ GitHub 点赞收藏',
-          sub0: '一句话秒懂：素数是数字世界的原子，167 年的黎曼猜想赌它的分布有铁律——有人写了 47.7 万行代码让电脑验完零报错，但人类还没读完。',
-          sub1: '一句话秒懂：机器人裁判已经担保了底下 47 万行绝无算错，人类只需要检查最顶上 38 行“合同题目”有没有写歪。',
-          sub2: '一句话秒懂：与其大海捞针抓反例幽灵，不如一侧封顶关门打狗——素数只要不超上限，所有反例幽灵就会自动清零。',
-          sub3: '一句话秒懂：想称看不见的蚂蚁？把它装进 10 吨集装箱上下夹逼，把两边相同的 10 吨箱子一减，蚂蚁误差上限瞬间露馅！',
-          sub4: '一句话秒懂：单称一次底噪太大，就把蚂蚁复制成 √x 层高塔一起称再平摊，刚好把精度压进黎曼猜想的黄金生死线。',
-          sub5: '一句话秒懂：三支工程队各司其职——A 队铁板压顶、B 队凑齐砖块不漏风、C 队千斤顶死死托住底板。',
-          sub6: '一句话秒懂：803 个代码文件构成一座 3D 摩天大楼，抽掉任何一根承重柱，红浪多米诺都会瞬间传导并震塌楼顶。',
-          sub7: '一句话秒懂：同样的 5 个数学结论，精简版把 47.7 万行代码瘦身 4.23 倍缩到 11.2 万行，逻辑依然滴水不漏。',
-          sub8: '一句话秒懂：人类数学家不用硬啃 47 万行，只需要像律师审合同一样盯紧两处：38 行顶层定义 + 228 条参考书页码。',
-          sub9: '一句话秒懂：现在你已经比 99% 的人更懂这份 47 万行证明的骨架了——点右上角随时切专家版，或进观测站亲自拆积木！'
+          cta_dl_mp4: '⬇ 中文 1080p MP4',
+          cta_dl_png: '⬇ 3D 星云海报',
+          cta_star: '★ GitHub',
+          sub0: '167 年来，人类想弄明白的其实只有一个极简单的问题：素数到底是瞎乱跳，还是藏着规律？点下一页亲眼看穿它 →',
+          sub1: '超级计算机验算了前十万亿个点全都没超标——可验算一亿亿次也不算证明。直到 2026 年，一件破天荒的事发生了…… →',
+          sub2: '47.7 万行相当于 60 本长篇小说！别急着硬啃代码——先看他们怎么绕开困住人类 167 年的死胡同…… →',
+          sub3: '可迁移心法①：抓不完无穷多坏情况，就锁死一侧天花板！可新难题立刻砸脸：素数误差太微弱，根本没秤能直接称，怎么办？ →',
+          sub4: '可迁移心法②：测不准小信号，就包进大系统双边夹逼再消掉主项！但只称一次误差还是远远超过 √x，怎么把精度拉满？ →',
+          sub5: '可迁移心法③：叠 √x 张纸一起量再除以 √x，刚好卡进抛硬币生死线！但真要在数学世界撑起这次夹逼，背后动用了多少工程？ →',
+          sub6: '三军加上底座，堆出 803 个文件、53 层摩天大厦——这么庞大，如果其中哪怕一块砖裂了，整座证明会不会瞬间雪崩？ →',
+          sub7: '到这里，你一定想问那个最刺激的问题：既然电脑从第一行到最后一行验完零报错，为什么 100 万美元大奖至今还没发出去？ →',
+          sub8: '人类历史上第一次，AI 与数学家交出了一份长到没人读完的世纪证明——临走前，把这 3 张真正属于你的认知底牌带走 →',
+          sub9: '点上方按钮可一键复制 3 张底牌发给朋友，或切「数学专家版」看硬核原始公式、进 803 文件深度观测站亲自拆积木！'
         },
         en: {
-          brand: 'GRH ATLAS · VISUAL STORY',
+          brand: 'GRH ATLAS · DOCUMENTARY STORY',
           btn_dl_mp4: '⬇ 1080p MP4',
           btn_obs: 'Deep Observatory ↗',
-          a1_tag: 'ACT 01 · THE $1M PRIME MYSTERY',
-          a1_h1: 'Primes Seem Random.<br/>477,124 Lines Say They Obey Law.',
-          a1_p: 'Prime numbers (2, 3, 5, 7, 11…) are the atoms of math and secure modern banking. The 167-year-old $1M Riemann Hypothesis bets their wobble stays locked inside a razor-thin cage. Someone just wrote 477,124 lines of code verified with zero errors by a robot referee — yet no human has read it.',
-          m_files: 'CODE FILES', m_decls: 'VERIFIED STEPS', m_sorry: 'LOGIC GAPS', m_depth: 'TOWER FLOORS',
-          a2_tag: 'ACT 02 · THE 38-LINE CONTRACT',
-          a2_h1: 'Check 38 Lines Yourself.<br/>A Robot Checked the Other 477k.',
-          a2_p: 'Think of Lean 4 as an incorruptible robot referee that verified every single logical step. Humans only need to inspect the top <strong>38-line contract</strong> (did it ask the right math question?), while 803 strictly layered blocks hold up the pyramid below.',
-          a2_plaque: '<strong>Trust Leverage:</strong> 38-line top contract → 477,124 lines verified (<strong>12,556×</strong>)<br/><strong>Circular Cheating:</strong> 0 · <strong>Skipped Steps:</strong> 0',
-          a2_cite: 'Top contract files: <code>Statements.lean (16 lines)</code> · <code>Main.lean (22 lines)</code>',
-          a2_cap_l: '803-BLOCK PYRAMID · TOP TO BASE', a2_cap_r: 'GOLD: 38-LINE CONTRACT · CYAN: NEW PROOF · INDIGO: BASE',
-          a3_tag: 'ACT 03 · THE CLEVER FLIP',
-          a3_h1: "Don't Hunt Ghosts.<br/>Lock One Ceiling Instead.",
-          a3_p: 'For 167 years, mathematicians hunted counterexample “ghosts” one by one in an infinite ocean. This proof flips the board: prove prime fluctuations <strong>never break through one upper ceiling</strong> — and nature’s law automatically vaporizes every ghost on the forbidden side.',
-          a3_plaque: '<strong>Strategy Flip:</strong> Prime wobble stays below ceiling &nbsp;⟹&nbsp; <strong>All counterexample ghosts vanish!</strong>',
-          a3_cite: 'Pivot files: <code>OneSidedBound.lean</code> · <code>Criterion.lean</code>',
-          a3_cap_l: 'PRIME WOBBLE TRAPPED BELOW CEILING', a3_cap_r: 'FORBIDDEN ZONE CLEARED AUTOMATICALLY',
-          a4_tag: 'ACT 04 · THE HEART OF THE PROOF',
-          a4_h1: 'Weigh an Invisible Ant<br/>Inside a 10-Ton Container.',
-          a4_p: 'Prime errors are too elusive to weigh directly. So the proof hides the “ant” inside a giant <strong>10-ton shipping container</strong>: a hydraulic jack pushes up from below, a steel press pushes down from above — then the identical <strong>10-ton container cancels out in a flash</strong>, exposing the ant’s upper limit!',
-          a4_plaque: '<span style="color:var(--gold)">10-Ton Container − Loss</span> ≤ Box ≤ <span style="color:var(--cyan)">10-Ton Container − Ant Weight</span><br/>⟹ &nbsp;<strong>Subtract the 10-Ton Container → Ant Error is Trapped!</strong>',
-          a4_cite: 'Heart of the proof: <code>MainInequality.lean#L87</code>',
-          a4_cap_l: 'TWO-SIDED CONTAINER SQUEEZE', a4_cap_r: '10-TON MAIN TERM CANCELS OUT',
-          a5_tag: 'ACT 05 · THE AMPLIFIER TRICK',
-          a5_h1: 'Stack √x Copies Tall<br/>to Sharpen the Scale.',
-          a5_p: 'Weighing one ant once has too much scale noise. So the proof clones the ant into a tall tower of <strong>√x floors</strong>, weighs the whole tower together, and divides by the floor count — shrinking the error right inside the Riemann golden line. Drag the slider below to test!',
-          a5_slider_lbl: 'Tower Height Exponent: <strong>floors = x<sup>α</sup></strong>',
-          a5_cite: 'Chain scaling: <code>OneSidedBound.lean#L33</code>',
-          a5_cap_l: 'STACKED AMPLIFIER TOWER', a5_cap_r: 'DIVIDING BY HEIGHT SHRINKS ERROR',
-          a6_tag: 'ACT 06 · THE THREE CREWS',
-          a6_h1: 'Three Giant Engineering Crews Building One Squeeze.',
-          a6_cite: '<code>Crew A (47.7k lines)</code> · <code>Crew B (59.2k lines)</code> · <code>Crew C (73.8k lines)</code>',
-          tA_title: 'Crew A · Top Steel Press (47.7k lines)',
-          tA_sub: 'Pushes the upper ceiling down as tight as possible while planting the prime-error “ant” inside the top deduction.',
-          tB_title: 'Crew B · Brick Suppliers (59.2k lines)',
-          tB_sub: 'Largest folder in the repo: guarantees enough valid building blocks to cover 99.9% of the roof with zero leaks.',
-          tC_title: 'Crew C · Hydraulic Jack (73.8k lines)',
-          tC_sub: 'Splits the heavy base into tiny squares and props up every single one from underneath so the container floor never collapses.',
-          a7_tag: 'ACT 07 · 3D SKYSCRAPER JENGA',
-          a7_h1: 'Pull One Pillar.<br/>Watch the 3D Tower Collapse.',
-          a7_p: 'Every glowing star in this rotating 3D galaxy is one of the 803 real code files. Click any load-bearing pillar below to pull it out and watch the red domino shockwave race straight up to the roof!',
-          chip_rows: 'Pull: Top Press Hub', chip_star: 'Pull: Container Squeeze', chip_b: 'Pull: Crew B Bricks', chip_c: 'Pull: Crew C Jack', chip_base: 'Pull: Ground Base',
-          a7_cap_l: '3D ROTATING TOWER · 803 REAL FILES · 1,733 LINKS', a7_cap_r: 'GOLD BOLT = FASTEST CRACK TO THE ROOF',
-          a8_tag: 'ACT 08 · 4.23× CODE SLIM-DOWN',
-          a8_h1: 'Same 5 Theorems.<br/>Shrunk 4.23× Smaller.',
-          a8_p: 'The repo ships two complete robot-verified editions: the readable novel (477,124 lines) and a compact script (112,827 lines) — cutting <strong>364,297 lines</strong> while proving the exact same 5 headline theorems with zero errors.',
-          a8_plaque: 'Readable Edition (<code>grh/</code>): 803 files · <strong>477,124 lines</strong><br/>Compact Edition (<code>grh-compact/</code>): 794 files · <strong style="color:var(--emerald)">112,827 lines (4.23× smaller)</strong>',
-          a8_cap_l: 'LIVE 4.23× COMPRESSION ANIMATION', a8_cap_r: '364,297 LINES TRIMMED · 5 THEOREMS INTACT',
-          a9_tag: 'ACT 09 · WHAT HUMANS MUST CHECK',
-          a9_h1: 'No Need to Read 477k Lines.<br/>Check Just Two Doors.',
-          a9_p: 'Because the robot referee already checked every logical step, mathematicians only need to audit two things: (1) does the <strong>38-line top contract</strong> define the true Riemann problem? (2) are all <strong>228 textbook citations</strong> pinned to real pages (only 66 verified so far)?',
-          a9_cap_l: 'TEXTBOOK CITATION AUDIT (228 CHECKED + 122 UNCHECKED)', a9_cap_r: '66 EXACT PAGES CONFIRMED · 162 STILL OPEN',
-          a10_tag: 'ACT 10 · YOUR TURN TO EXPLORE',
-          a10_h1: 'Now You Get the Big Picture.<br/>Ready to Dive Deeper?',
-          a10_p: 'Switch to Expert Mode anytime for exact formulas, step into the 803-file Deep Observatory to test collapses yourself, or download the 1080p subtitled video and 3D poster.',
-          cta_replay: '▶ Replay 60s Cinema',
+          a1_tag: 'ACT 01 · 1859 BERLIN · AN 8-PAGE MYSTERY',
+          a1_h1: 'An 8-Page Paper from 1859<br/>Stumped Humanity for 167 Years.',
+          a1_p: 'In 1859, 33-year-old Bernhard Riemann submitted an 8-page paper in Berlin and left one conjecture “set aside for now.” Every card payment you make leans on prime numbers (2, 3, 5, 7, 11…) — yet primes look as chaotic as static. Cracking their rhythm carries a <strong>$1,000,000</strong> prize.',
+          m_1: '8-PAGE PAPER', m_2: 'UNSOLVED MYSTERY', m_3: 'MILLENNIUM PRIZE', m_4: '2026 PROOF LINES',
+          a2_tag: 'ACT 02 · INSIGHT #1 · THE COIN-FLIP LAW',
+          a2_h1: 'Do Primes Obey a<br/>Cosmic Coin-Flip Law?',
+          a2_p: 'Flip a fair coin 100 times and heads drift from 50 by roughly <strong>±√100 = ±10</strong>; flip 10,000 times and drift stays near <strong>±√10,000 = ±100</strong>. The Riemann Hypothesis bets prime counts act like nature’s fairest coin: up to any <em>x</em>, the prime wobble never leaves the golden <strong>±√x</strong> corridor. Drag below to test real primes!',
+          a2_slider_lbl: 'Test real primes up to <strong>x</strong>:',
+          pm_actual: 'REAL PRIMES', pm_err: 'ACTUAL WOBBLE', pm_limit: 'COIN CORRIDOR √x',
+          a2_cap_l: 'LIVE PRIME ERROR WAVE (IN-BROWSER SIEVE)', a2_cap_r: 'GOLD CORRIDOR = FAIR COIN ±√x',
+          a3_tag: 'ACT 03 · 2026 · THE UNREAD MONOLITH',
+          a3_h1: '477,124 Lines of Code.<br/>Zero Human Readers.',
+          a3_p: 'In 2026, mathematician <strong>Levent Alpöge</strong> and colleagues at <strong>Anthropic</strong>, with <strong>Claude</strong>, released a 477,124-line Lean 4 proof verified by computer with zero errors. Its README delivered a chilling historic note:',
+          a3_quote: '“The proof has passed machine checks only. No mathematician has read it through, and no paper comes with it.”',
+          a3_plaque: '<strong>Scale:</strong> 803 files · 53 layers · <strong>23,132</strong> machine-verified steps · <strong>0</strong> logic gaps',
+          a3_cap_l: '803-FILE 53-LAYER PROOF PYRAMID', a3_cap_r: 'GOLD: TOP 38 LINES · CYAN: NEW PROOF · INDIGO: BASE',
+          a4_tag: 'ACT 04 · REVERSAL #1 · CHANGE THE BATTLEFIELD',
+          a4_h1: "Don't Hunt Infinite Ghosts.<br/>Lock One Ceiling Instead.",
+          a4_p: 'For 167 years, mathematicians tried to hunt counterexample “ghosts” one by one in an infinite ocean. This proof flips the board: prove prime fluctuations <strong>never break through one upper ceiling</strong> — and a classic math law automatically vaporizes every ghost on the forbidden side!',
+          a4_plaque: '<strong>Playbook #1:</strong> Too many failure cases to chase? Lock one directional ceiling &nbsp;⟹&nbsp; <strong>All counterexamples vanish!</strong>',
+          a4_cite: 'Pivot files: <code>OneSidedBound.lean</code> · <code>Criterion.lean</code>',
+          a4_cap_l: 'PRIME WOBBLE TRAPPED BELOW CEILING', a4_cap_r: 'FORBIDDEN ZONE CLEARED AUTOMATICALLY',
+          a5_tag: 'ACT 05 · REVERSAL #2 · SANDWICH &amp; CANCEL',
+          a5_h1: 'Weigh an Invisible Ant<br/>by Cancelling 10,000 Tons.',
+          a5_p: 'Prime errors are too faint to weigh directly. So the proof embeds the “ant” inside a <strong>10,000-ton giant</strong> bounded from below and above — then strikes out the shared <strong>10,000</strong> from both sides! Click below to fire the cancellation yourself:',
+          btn_cancel: '⚡ Cancel 10,000 from Both Sides!',
+          a5_cite: 'Cancellation core: <code>New/Reduction/MainInequality.lean#L87</code>',
+          a5_cap_l: 'TWO-SIDED SANDWICH SQUEEZE', a5_cap_r: 'CLICK TO EVAPORATE THE 10,000 MAIN TERM',
+          a6_tag: 'ACT 06 · REVERSAL #3 · STACKING TO BEAT NOISE',
+          a6_h1: 'Measure One Sheet of Paper?<br/>Stack √x Sheets First!',
+          a6_p: 'How do you measure a 0.1 mm sheet of paper with a 1 mm ruler? Stack <strong>100 sheets</strong>, measure the stack, and divide by 100 — cutting error 100×! The proof clones the ant into a <strong>√x-story tower</strong> and divides by √x, locking error right inside Act 2’s coin-flip line. Drag α down to test!',
+          a6_slider_lbl: 'Stack Height Exponent: <strong>layers = x<sup>α</sup></strong>',
+          a6_cite: 'Tower scaling: <code>New/Reduction/OneSidedBound.lean#L33</code>',
+          a6_cap_l: 'STACKED AMPLIFIER TOWER', a6_cap_r: 'DIVIDING BY √x LOCKS THE GOLDEN LINE',
+          a7_tag: 'ACT 07 · BEHIND THE SCENES · 180K CORE LINES',
+          a7_h1: 'Three Heavy Engines Forged to Hold That One Squeeze.',
+          a7_cite: '<code>Engine A (47.7k)</code> · <code>Engine B (59.2k)</code> · <code>Engine C (73.8k)</code>',
+          tA_title: 'Engine A · The Top Press (47.7k lines)',
+          tA_sub: 'Pushes the ceiling as tight as possible while planting the prime-error “ant” cleanly inside the top deduction.',
+          tB_title: 'Engine B · Leak-Proof Coverage (59.2k lines)',
+          tB_sub: 'Largest folder in the repo: guarantees enough valid tools to cover 99.9% of the space with zero leaks.',
+          tC_title: 'Engine C · The Grid Jack (73.8k lines)',
+          tC_sub: 'Toughest lift: slices the massive floor into tiny squares and props every single one up from underneath.',
+          a8_tag: 'ACT 08 · ZERO-TOLERANCE 3D STRESS TEST',
+          a8_h1: 'Pull One Brick.<br/>Watch the 53-Floor Proof Shatter.',
+          a8_p: 'In prose, a typo barely matters. In math, one cracked lemma topples everything above it. Pull any real module below to watch red domino shockwaves race up the 803-file 3D tower!',
+          chip_rows: 'Pull: Top Press Hub', chip_star: 'Pull: Cancellation Core', chip_b: 'Pull: Engine B Coverage', chip_c: 'Pull: Engine C Jack', chip_base: 'Pull: Ground Base',
+          a8_compact_bonus: '<strong>Bonus Twist:</strong> The team also compressed all 477,124 lines by <strong>4.23×</strong> into a <strong>112,827-line</strong> compact edition — trimming 364,297 lines with the exact same 5 theorems intact.',
+          a8_cap_l: '3D ROTATING TOWER · 803 REAL FILES · 1,733 LINKS', a8_cap_r: 'GOLD BOLT = FASTEST CRACK TO THE ROOF',
+          a9_tag: 'ACT 09 · THE TWIST · WHY NO $1M PRIZE YET?',
+          a9_h1: 'The Robot Signed Off.<br/>Why Are Humans Still Judging?',
+          a9_p: 'Lean 4 guarantees zero logical slips across 477,124 lines — but cannot judge two human gates: (1) does the top <strong>38-line contract</strong> state Riemann’s genuine 1859 problem? (2) are all <strong>228 textbook citations</strong> pinned cleanly (66 exact pages confirmed, 122 files unchecked)?',
+          j_pass: '🏆 Pass: 38 lines match, breakthrough!',
+          j_wait: '🔍 Hold Prize: Finish human audit first',
+          a9_cap_l: 'HUMAN AUDIT SURFACE (38-LINE CONTRACT + 228 CITATIONS)', a9_cap_r: '66 EXACT PAGES CONFIRMED · 162 OPEN · 122 UNCHECKED',
+          a10_tag: 'ACT 10 · WHAT YOU WALK AWAY WITH',
+          a10_h1: '3 Lasting Insights You Can<br/>Explain at Dinner Tonight.',
+          tk1_num: 'TAKEAWAY 01 · THE MYSTERY',
+          tk1_title: 'Primes &amp; the Fair Coin ±√x Law',
+          tk1_body: 'The Riemann Hypothesis asks whether prime counts wobble like nature’s fairest coin — never drifting beyond ±√x from their smooth curve.',
+          tk2_num: 'TAKEAWAY 02 · THE PLAYBOOK',
+          tk2_title: 'Flip, Cancel, and Stack',
+          tk2_body: 'Stuck on a 167-year frontal assault? Lock one ceiling, embed the tiny signal in a 10,000-ton sandwich to cancel background, then stack √x copies to crush noise.',
+          tk3_num: 'TAKEAWAY 03 · THE AI ERA',
+          tk3_title: 'Trust Compression (38 vs 477k)',
+          tk3_body: 'When human-AI proofs outgrow human reading speed, trust shifts to auditing a 38-line top contract while proof checkers guarantee the 477k steps below.',
+          cta_copy: '📋 Copy 3 Takeaways',
           cta_mode: '🎓 Switch to Expert Math Mode',
+          cta_replay: '▶ Replay 60s Cinema',
           cta_obs: 'Launch Deep Observatory →',
-          cta_dl_mp4: '⬇ Download 1080p MP4',
-          cta_dl_png: '⬇ Download 3D Poster PNG',
-          cta_star: '★ Star on GitHub',
-          sub0: 'Takeaway: Primes are the atoms of numbers. The $1M Riemann Hypothesis bets they obey a tight cage — now backed by 477k robot-checked lines.',
-          sub1: 'Takeaway: An incorruptible robot referee checked all 477k lines; humans only need to audit the 38-line contract on top.',
-          sub2: 'Takeaway: Instead of hunting counterexample ghosts one by one, lock prime wobble below one ceiling and every ghost vanishes automatically.',
-          sub3: 'Takeaway: Hide the prime-error “ant” inside a 10-ton shipping container, squeeze from both sides, cancel the container, and trap the ant!',
-          sub4: 'Takeaway: Clone the ant into a √x-story tower to drown out scale noise, then divide by the height to hit the golden Riemann line.',
-          sub5: 'Takeaway: Three massive crews power the squeeze — Crew A presses the ceiling, Crew B supplies leak-proof bricks, Crew C jacks up the floor.',
-          sub6: 'Takeaway: All 803 files form a 3D skyscraper — pull any load-bearing pillar and watch red domino waves shatter the roof.',
-          sub7: 'Takeaway: The compact edition trims 364,297 lines (4.23× smaller) while keeping the exact same 5 machine-verified theorems.',
-          sub8: 'Takeaway: Humans don’t need to read 477k lines — just verify the 38-line top contract and pin the remaining textbook page numbers.',
-          sub9: 'Takeaway: You now understand the architecture of the 477k-line proof — flip to Expert Mode anytime or explore all 803 files live!'
+          cta_dl_mp4: '⬇ 1080p MP4',
+          cta_dl_png: '⬇ 3D Poster PNG',
+          cta_star: '★ GitHub',
+          sub0: 'For 167 years, humanity asked one deceptively simple question: are primes truly random, or do they obey a hidden law? See for yourself →',
+          sub1: 'Supercomputers checked trillions of points — all inside the corridor — yet checking is never proving. Then, in 2026, something unprecedented landed… →',
+          sub2: '477k lines is 60 novels long. Forget reading it line by line — first see the three reversals that bypassed a 167-year brick wall… →',
+          sub3: 'Playbook #1: lock one directional ceiling instead of chasing infinite failures! New problem: prime wobble is too faint to weigh directly. How? →',
+          sub4: 'Playbook #2: hide a tiny signal inside a 10,000-ton sandwich and cancel the giant! Yet one squeeze is still far noisier than √x — what now? →',
+          sub5: 'Playbook #3: stack √x copies and divide to crush noise into the golden line! What heavy mathematical engines hold this tower upright? →',
+          sub6: 'Three engines atop a base form an 803-file, 53-story tower — what happens if even a single brick inside it cracks? →',
+          sub7: 'Now the million-dollar question: if the computer verified every step with zero errors, why hasn’t the $1,000,000 prize been awarded yet? →',
+          sub8: 'For the first time in history, humans and AI wrote a proof too vast to read straight through — take its 3 lasting insights with you →',
+          sub9: 'Copy the 3 takeaways above, flip to Expert Mode for exact formulas, or launch the 803-file Deep Observatory!'
         }
       },
       expert: {
@@ -943,151 +1124,177 @@ def render_keynote_html() -> str:
           brand: 'GRH ATLAS · 数学专家版',
           btn_dl_mp4: '⬇ 下载中文 1080p 视频',
           btn_obs: '深度审计台 ↗',
-          a1_tag: '第一幕 · 临界线苏醒',
-          a1_h1: '47.7 万行代码。<br/>零位人类通读。',
-          a1_p: '一份通过 Lean 4 内核校验的广义黎曼猜想形式化证明——横跨 803 个文件、53 层 DAG、23,132 条形式化声明，仅依赖 3 条标准公理（propext / Classical.choice / Quot.sound）。',
-          m_files: 'LEAN 4 文件', m_decls: '形式化声明', m_sorry: 'SORRY / 公理', m_depth: 'DAG 层深',
-          a2_tag: '第二幕 · 12,556 倍信任金字塔',
-          a2_h1: '只需信任 38 行。<br/>托起 47.7 万行大厦。',
-          a2_p: '顶层 <code>Statements.lean</code>（16 行，仅导入 Mathlib）与 <code>Main.lean</code>（22 行）构成 TCB。下方是严格无环金字塔：306 个核心证明文件（<code>New/*</code>）稳立于 495 个底座库文件（<code>Lib/*</code>）之上，<strong>Lib → New 反向依赖严格为 0</strong>。',
-          a2_plaque: '<strong>TCB 放大比：</strong>38 行 → 477,124 行（<strong>12,556×</strong>）<br/><strong>公理集：</strong>[propext, Classical.choice, Quot.sound] · <strong>Lib → New：</strong>0',
-          a2_cite: '源码锚点：<code>grh/src/Statements.lean#L1-L16</code> · <code>grh/src/Main.lean#L1-L22</code>',
-          a2_cap_l: '803 模块 DAG 金字塔 · LAYER 0 → 53', a2_cap_r: '金：TCB · 青：New/* · 紫：Lib/*',
-          a3_tag: '第三幕 · 颠覆性的神来之笔',
-          a3_h1: '不直接追捕零点。<br/>从单侧压死素数余项。',
-          a3_p: '传统解析数论正面硬刚零点无区；这份证明另辟蹊径：只需证明加权素数余项满足<strong>单侧上界</strong> <code>R_{q₀}(x) ≤ x^(-1/2 + ε)</code>，选出合适的二次扭曲素数 <code>d</code>，<strong>Landau 引理</strong>瞬间清扫整个 <code>Re(s) &gt; 1/2</code> 半平面！',
-          a3_plaque: 'R<sub>q₀</sub>(x) ≤ x<sup>−1/2 + ε</sup> &nbsp;⟹&nbsp; <strong>∀ χ, ∀ Re(ρ) &gt; 1/2: L(ρ, χ) ≠ 0</strong>',
-          a3_cite: '源码锚点：<code>New/Reduction/OneSidedBound.lean#L239</code> · <code>New/Reduction/Zeros/Criterion.lean#L37</code>',
-          a3_cap_l: '单侧包络 R(x) ≤ x^(-1/2+ε)', a3_cap_r: 'LANDAU 引理清除 Re(s) > 1/2 零点',
-          a4_tag: '第四幕 · 证明的心脏',
-          a4_h1: '双边夹逼扭曲格体积。<br/>巨大主项瞬间湮灭。',
-          a4_p: '在核心主不等式 <code>star_inequality</code> 中，素数余项被编码进酉群自守形式的<strong>扭曲格</strong>里。定理 C 从下方顶起下界，定理 A+B 从上方压低上界——两边巨大的 <code>mainAmount</code> 精确抵消，素数余项被死死锁住！',
-          a4_plaque: '<span style="color:var(--gold)">mainAmount − 3·loss</span> ≤ (V + 2δ)/d ≤ <span style="color:var(--cyan)">mainAmount − (n/d)·m·rem</span><br/>⟹ &nbsp;<strong>m · totalRemainder ≤ f · a · log⁵ b</strong>',
-          a4_cite: '源码锚点：<code>New/Reduction/MainInequality.lean#L87</code>',
-          a4_cap_l: 'TWISTED LATTICE COVOLUME SQUEEZE', a4_cap_r: 'MAINAMOUNT 精确抵消闪爆',
-          a5_tag: '第五幕 · -1/2 临界指数的由来',
-          a5_h1: 'm ≈ √x 步 Theta 提升链<br/>一举击穿临界屏障。',
-          a5_p: '把 <code>m · rem ≤ f · a · log⁵ b</code> 两边同除以链长 <code>m ≈ √x</code>，分母天然送出黎曼猜想的黄金指数 <code>x^(-1/2 + 6ε)</code>。拖动下方滑块亲自验证链长缩短时防线如何碎裂！',
-          a5_slider_lbl: 'Theta 提升链长度：<strong>m = x<sup>α</sup></strong>',
-          a5_cite: '源码锚点：<code>New/Reduction/OneSidedBound.lean#L33</code> · <code>SeesawIdentity.lean</code>',
-          a5_cap_l: '酉群提升链 U(Y₀) → ... → U(Yₘ)', a5_cap_r: '迭代跷跷板对偶 (ITERATED SEESAW)',
-          a6_tag: '第六幕 · 三大支柱定理',
-          a6_h1: '三座数论重型引擎，驱动同一条不等式。',
-          a6_cite: '<code>New/UpperBound</code> · <code>New/Spanning</code> · <code>New/Determinant + Congruences</code>',
+          a1_tag: '第一幕 · 1859 临界线与形式化里程碑',
+          a1_h1: '从 1859 年黎曼 8 页论文<br/>到 47.7 万行 Lean 4 证明。',
+          a1_p: '一份基于 Levent Alpöge 与 Claude 路线、由 Anthropic 协同完成的广义黎曼猜想 Lean 4 形式化证明：横跨 803 文件、53 层无环 DAG、23,132 条形式化声明，仅依赖 3 条标准公理（propext / Classical.choice / Quot.sound）。',
+          m_1: 'LEAN 4 文件', m_2: '形式化声明', m_3: 'SORRY / 漏洞', m_4: 'DAG 层深',
+          a2_tag: '第二幕 · 素数计数误差的平方根律',
+          a2_h1: 'RH ⟺ |π(x) − Li(x)| ≪ √x log x',
+          a2_p: '黎曼猜想等价于素数计数函数 <code>π(x)</code> 与对数积分 <code>Li(x)</code> 的误差满足平方根级相消。拖动滑块实时运行埃氏筛，观察真实 <code>π(x) − Li(x)</code> 曲线在 <code>±√x</code> 包络内的振荡。',
+          a2_slider_lbl: '埃氏筛实测上界 <strong>x</strong>：',
+          pm_actual: 'π(x) 真实素数', pm_err: '|π(x) − Li(x)|', pm_limit: '√x 临界标度',
+          a2_cap_l: '实时埃氏筛：π(x) − Li(x) 误差波', a2_cap_r: '黄金包络 = ±√x 临界标度',
+          a3_tag: '第三幕 · 2026 机器校验金字塔与 0 反向导入',
+          a3_h1: '803 文件 · 53 层严格无环 DAG。<br/>Lib → New 反向依赖为 0。',
+          a3_p: '仓库分层严密：306 个核心新证明模块（<code>New/*</code>）稳立于 495 个背景理论库模块（<code>Lib/*</code>）之上，顶层仅由 16 行 <code>Statements.lean</code>（仅导入 Mathlib）与 22 行 <code>Main.lean</code> 收口。',
+          a3_quote: '“The proof has passed machine checks only. No mathematician has read it through, and no paper comes with it.”',
+          a3_plaque: '<strong>TCB 放大比：</strong>38 行 → 477,124 行（<strong>12,556×</strong>） · <strong>公理集：</strong>[propext, Classical.choice, Quot.sound]',
+          a3_cap_l: '803 模块 DAG 金字塔 · LAYER 0 → 53', a3_cap_r: '金：TCB · 青：New/* · 紫：Lib/*',
+          a4_tag: '第四幕 · 范式转折 · 单侧加权余项界',
+          a4_h1: '不直接构造零点无区。<br/>单侧压死 R_{q₀}(x) + Landau 引理。',
+          a4_p: '证明绕开传统零点无区：只需建立单侧上界 <code>R_{q₀}(x) ≤ x^(-1/2 + ε)</code>，选取合适二次扭曲素数 <code>d</code>，<strong>Landau 引理</strong>直接排除整个 <code>Re(s) &gt; 1/2</code> 半平面零点。',
+          a4_plaque: 'R<sub>q₀</sub>(x) ≤ x<sup>−1/2 + ε</sup> &nbsp;⟹&nbsp; <strong>∀ χ, ∀ Re(ρ) &gt; 1/2: L(ρ, χ) ≠ 0</strong>',
+          a4_cite: '源码锚点：<code>New/Reduction/OneSidedBound.lean#L239</code> · <code>Zeros/Criterion.lean#L37</code>',
+          a4_cap_l: '单侧包络 R(x) ≤ x^(-1/2+ε)', a4_cap_r: 'LANDAU 引理清除 Re(s) > 1/2 零点',
+          a5_tag: '第五幕 · 证明的心脏 · star_inequality',
+          a5_h1: '双边夹逼扭曲格余体积。<br/>mainAmount 精确抵消。',
+          a5_p: '在 <code>star_inequality</code> 中，素数余项被编码进酉群自守形式的<strong>扭曲格</strong>：定理 C 给出下界，定理 A+B 给出上界，两边巨大的 <code>mainAmount</code> 精确对消。点击按钮演练对消！',
+          btn_cancel: '⚡ 抵消两边 mainAmount 主项',
+          a5_cite: '源码锚点：<code>New/Reduction/MainInequality.lean#L87</code>',
+          a5_cap_l: 'TWISTED LATTICE COVOLUME SQUEEZE', a5_cap_r: 'MAINAMOUNT 精确抵消闪爆',
+          a6_tag: '第六幕 · -1/2 临界指数的由来',
+          a6_h1: 'm ≈ √x 步酉群 Theta 提升链<br/>一举击穿临界屏障。',
+          a6_p: '将 <code>m · rem ≤ f · a · log⁵ b</code> 两边同除以链长 <code>m ≈ √x</code>，分母直接送出黎曼临界指数 <code>x^(-1/2 + 6ε)</code>。拖动滑块检验链长缩短时防线如何崩溃！',
+          a6_slider_lbl: 'Theta 提升链长度：<strong>m = x<sup>α</sup></strong>',
+          a6_cite: '源码锚点：<code>New/Reduction/OneSidedBound.lean#L33</code> · <code>SeesawIdentity.lean</code>',
+          a6_cap_l: '酉群提升链 U(Y₀) → ... → U(Yₘ)', a6_cap_r: '迭代跷跷板对偶 (ITERATED SEESAW)',
+          a7_tag: '第七幕 · 三大支柱定理（18.1 万行）',
+          a7_h1: '三座数论重型引擎，驱动同一条 star_inequality。',
+          a7_cite: '<code>New/UpperBound</code> · <code>New/Spanning</code> · <code>New/Determinant + Congruences</code>',
           tA_title: '定理 A · 短形式 (4.77 万行)',
-          tA_sub: '迭代跷跷板恒等式 + 高阶 Theta 导数：阿基米德体积上界扣除 p-进素数整除增益，将 <code>−m·rem</code> 精准注入上界。',
+          tA_sub: '迭代跷跷板恒等式 + 高阶 Theta 导数：阿基米德体积上界扣除 p-进整除增益，将 <code>−m·rem</code> 注入上界。',
           tB_title: '定理 B · 够多形式 (5.92 万行)',
-          tB_sub: '全仓最大核心模块：Petersson 二阶矩与 Bessel 展开证明少量平移即可张成至少 (1 − 4/b²)d 维目标空间。',
+          tB_sub: '全仓最大核心目录：Petersson 二阶矩与 Bessel 展开证明少量平移即可张成至少 (1 − 4/b²)d 维空间。',
           tC_title: '定理 C · 整形式必长 (7.38 万行)',
-          tC_sub: 'm² 方格交换拆解出单步 Hecke L-值，动用自守 Galois 表示、Selmer 群上界与 p-进 Hodge 理论压住同余分母。',
-          a7_tag: '第七幕 · 真 3D 证明星云与实时崩塌',
-          a7_h1: '抽掉一根承重柱。<br/>看 3D 证明星系瞬间坍塌。',
-          a7_p: '每一颗星都是 <code>grh/src</code> 的真实 Lean 4 文件，按 53 层依赖在 3D 空间旋转。点击下方任意咽喉枢纽，实时引爆反向 BFS 猩红崩塌波纹与金色闪电直穿 <code>Main.lean</code>。',
+          tC_sub: 'm² 方格交换拆解单步 Hecke L-值，动用自守 Galois 表示、Selmer 群上界与 p-进 Hodge 压住同余分母。',
+          a8_tag: '第八幕 · 真 3D 依赖崩塌与 4.23× 压缩',
+          a8_h1: '抽掉任一咽喉枢纽。<br/>实时反向 BFS 击穿 Main.lean。',
+          a8_p: '每一颗星都是 <code>grh/src</code> 的真实 Lean 4 文件。点击下方枢纽触发反向 BFS 崩塌波纹与直达 <code>Main.lean</code> 的最短断裂链。',
           chip_rows: 'UpperBound.Rows', chip_star: 'star_inequality', chip_b: 'Theorem B', chip_c: 'Theorem C', chip_base: 'Lib.Base',
-          a7_cap_l: 'TRUE 3D PERSPECTIVE · 803 MODULES · 1,733 EDGES', a7_cap_r: '金色闪电 = 到 MAIN.LEAN 最短断裂链',
-          a8_tag: '第八幕 · AI 证明的 4.23 倍极限压缩',
-          a8_h1: '同一套 5 大定理。<br/>体积坍缩 4.23 倍。',
-          a8_p: '仓库附带两套完整证明：可读版 <code>grh/</code>（477,124 行）与精简版 <code>grh-compact/</code>（112,827 行）——净省 <strong>364,297 行</strong>，却保持 0 <code>sorry</code> 与完全一致的顶层定理。',
-          a8_plaque: '<code>grh/</code>: 803 文件 · <strong>477,124 行</strong><br/><code>grh-compact/</code>: 794 文件 · <strong style="color:var(--emerald)">112,827 行（4.23× 压缩）</strong>',
-          a8_cap_l: '双版本粒子压缩演进动画', a8_cap_r: '净省 364,297 行 · 5 定理不变量',
-          a9_tag: '第九幕 · 给全球数学家的审稿挑战书',
-          a9_h1: '无需通读 47 万行，聚焦最小审查面。',
-          a9_p: '逻辑推演由 Lean 内核保证，人类专家只需审查两大边界：<strong>38 行 TCB 定义对齐</strong>与<strong>文献精核</strong>（<code>REFERENCES.md</code> 已查 228 条中仅 66 条精确到页码/定理号，另有 122 个文件未核查）。',
-          a9_cap_l: 'REFERENCES.MD 审计环 (228 已查 + 122 未查)', a9_cap_r: '66 精核 · 162 待定位置',
-          a10_tag: '第十幕 · 踏入活态证明宇宙',
-          a10_h1: '立即探索 803 文件深度观测站。',
-          a10_p: '自由检索全部 803 个模块与 23,132 条声明、任意触发崩塌模拟器、筛选 228 条文献核验台，或阅读源码行号锚定的架构蓝图。',
+          a8_compact_bonus: '<strong>双版本压缩不变量：</strong><code>grh/</code>（477,124 行）→ <code>grh-compact/</code>（112,827 行，<strong>4.23× 压缩</strong>，净省 364,297 行），0 sorry 与 5 大顶层定理完全一致。',
+          a8_cap_l: 'TRUE 3D PERSPECTIVE · 803 MODULES · 1,733 EDGES', a8_cap_r: '金色闪电 = 到 MAIN.LEAN 最短断裂链',
+          a9_tag: '第九幕 · 最小人工审计面与学界终审',
+          a9_h1: '内核担保 47.7 万行推理。<br/>人类专家只需聚焦两大边界。',
+          a9_p: '人类审稿聚焦：① <strong>38 行 TCB 定义对齐</strong>（<code>Statements.lean</code> 与 Mathlib 语义核对）；② <strong><code>REFERENCES.md</code> 文献核查</strong>（228 条已查中仅 66 条精核页码/定理号，另有 122 文件未核查）。',
+          j_pass: '🏆 认可：TCB 语义无误即完成形式化证明',
+          j_wait: '🔍 审慎：仍需补齐文献溯源与可读论文',
+          a9_cap_l: 'REFERENCES.MD 审计环 (228 已查 + 122 未查)', a9_cap_r: '66 精核 · 162 待定位置 · 122 未查文件',
+          a10_tag: '第十幕 · 核心架构三要点与深度审计入口',
+          a10_h1: '三大形式化架构总结。',
+          tk1_num: '要点 01 · 等价转化',
+          tk1_title: '单侧余项界 + 二次扭曲 + Landau',
+          tk1_body: '将 Re(s) > 1/2 零点排除转化为单侧加权素数余项界 R_{q₀}(x) ≤ x^(-1/2 + 6ε)。',
+          tk2_num: '要点 02 · 核心机关',
+          tk2_title: 'star_inequality + √x Theta 链',
+          tk2_body: '定理 C 下界与定理 A+B 上界双边夹逼扭曲格余体积，抵消 mainAmount 后除以 m ≈ √x 击穿 -1/2。',
+          tk3_num: '要点 03 · 最小 TCB',
+          tk3_title: '38 行 TCB 锚定 47.7 万行（12,556×）',
+          tk3_body: '仅依赖 3 条 Lean 标准公理，最小人工审计面收敛至 Statements.lean + Main.lean 与 228 条文献溯源。',
+          cta_copy: '📋 复制专家架构摘要',
+          cta_mode: '🎬 切回「纪录片故事版」',
           cta_replay: '▶ 重播 60 秒电影',
-          cta_mode: '🌱 切回「小白直觉版」看大白话',
           cta_obs: '进入深度观测站 →',
-          cta_dl_mp4: '⬇ 下载中文 1080p 视频',
-          cta_dl_png: '⬇ 下载 3D 星云海报 PNG',
-          cta_star: '★ Star on GitHub',
-          sub0: '专家锚点：grh-lean 包含 803 文件、53 层无环 DAG、23,132 条声明与 0 sorry，仅依赖 3 条 Lean 标准公理。',
-          sub1: '专家锚点：Statements.lean (16行) + Main.lean (22行) = 38 行 TCB（12,556× 放大），Lib → New 反向依赖为 0。',
-          sub2: '专家锚点：通过单侧加权余项界 R_{q₀}(x) ≤ x^(-1/2+ε) + 二次扭曲 d + Landau 引理排除 Re(s) > 1/2 全部零点。',
-          sub3: '专家锚点：star_inequality 用定理 C 下界与定理 A+B 上界双边夹逼扭曲格余体积，精确抵消 mainAmount。',
-          sub4: '专家锚点：长度为 m ≈ √x 的酉群 Theta 提升链将 m·rem ≤ f·a·log⁵b 除以 √x，直接导出临界指数 -1/2 + 6ε。',
-          sub5: '专家锚点：定理 A（跷跷板+p进增益）、定理 B（Petersson二阶矩+Bessel展开）、定理 C（m²交换+Galois/Selmer/p进Hodge）。',
-          sub6: '专家锚点：点击任一枢纽运行精确反向 BFS 依赖崩塌并高亮直达 Main.lean 的最短断裂链。',
-          sub7: '专家锚点：grh (477,124 行) vs grh-compact (112,827 行) 实现 4.23× 证明压缩，净省 364,297 行。',
-          sub8: '专家锚点：最小人工审计面 = 38 行 TCB 定义语义核对 + REFERENCES.md 剩余 162 条待定位置与 122 未查文件。',
-          sub9: '专家锚点：进入 Deep Observatory 检索全量 23,132 声明、查看源码行号锚定 BLUEPRINT.md 与 228 条文献台账。'
+          cta_dl_mp4: '⬇ 中文 1080p MP4',
+          cta_dl_png: '⬇ 3D 星云海报',
+          cta_star: '★ GitHub',
+          sub0: '专家锚点：803 Lean 4 文件、53 层无环 DAG、23,132 声明、0 sorry，仅用 3 条标准公理 →',
+          sub1: '专家锚点：实测埃氏筛验证 |π(x) − Li(x)| 紧贴 √x 标度，进入 2026 机器校验金字塔 →',
+          sub2: '专家锚点：38 行 TCB 撬动 477,124 行（12,556×），306 New/* 稳立于 495 Lib/* 之上 →',
+          sub3: '专家锚点：单侧余项界 R_{q₀}(x) ≤ x^(-1/2+ε) + 二次扭曲 + Landau 引理清空 Re(s) > 1/2 →',
+          sub4: '专家锚点：star_inequality 双边夹逼扭曲格余体积并精确抵消 mainAmount →',
+          sub5: '专家锚点：m ≈ √x 酉群 Theta 提升链将 m·rem 除以 √x 直接导出临界指数 -1/2 + 6ε →',
+          sub6: '专家锚点：定理 A（跷跷板+p进增益）、定理 B（Petersson+Bessel）、定理 C（m²交换+Galois/Selmer/p进Hodge）→',
+          sub7: '专家锚点：3D 反向 BFS 崩塌模拟 + grh/ vs grh-compact/ 4.23× 压缩不变量 →',
+          sub8: '专家锚点：最小人工审计面 = 38 行 TCB 语义核对 + REFERENCES.md 剩余 162 待定与 122 未查文件 →',
+          sub9: '进入 Deep Observatory 检索 23,132 条声明、源码行号锚定 BLUEPRINT.md 与 228 条文献台账。'
         },
         en: {
           brand: 'GRH ATLAS · EXPERT KEYNOTE',
           btn_dl_mp4: '⬇ 1080p MP4',
           btn_obs: 'Deep Observatory ↗',
-          a1_tag: 'ACT 01 · THE CRITICAL LINE',
-          a1_h1: '477,124 Lines.<br/>Zero Human Readers.',
-          a1_p: "A machine-checked Lean 4 proof of the Generalized Riemann Hypothesis — 803 files, 53 layers, 23,132 declarations, using only 3 standard axioms. Let's fly inside it in 60 seconds.",
-          m_files: 'LEAN 4 FILES', m_decls: 'DECLARATIONS', m_sorry: 'SORRY / AXIOMS', m_depth: 'DAG LAYERS',
-          a2_tag: 'ACT 02 · THE 12,556× TRUST PYRAMID',
-          a2_h1: '38 Lines You Trust.<br/>477,124 Lines Underneath.',
-          a2_p: '<code>Statements.lean</code> (16 lines, importing <em>only</em> Mathlib) and <code>Main.lean</code> (22 lines) sit at Layer 0. Beneath them lies a strictly acyclic pyramid: 306 files of the new proof (<code>New/*</code>) atop 495 background files (<code>Lib/*</code>) with <strong>zero reverse imports</strong>.',
-          a2_plaque: '<strong>TCB Amplification:</strong> 38 lines → 477,124 lines (<strong>12,556×</strong>)<br/><strong>Axioms:</strong> [propext, Classical.choice, Quot.sound] · <strong>Lib → New:</strong> 0',
-          a2_cite: 'Source anchor: <code>grh/src/Statements.lean#L1-L16</code> · <code>grh/src/Main.lean#L1-L22</code>',
-          a2_cap_l: 'LIVE 803-MODULE PYRAMID · LAYER 0 → 53', a2_cap_r: 'GOLD: TCB · CYAN: NEW · INDIGO: LIB',
-          a3_tag: 'ACT 03 · THE PARADIGM TWIST',
-          a3_h1: "Don't Chase Zeros.<br/>Crush One Side of Primes.",
-          a3_p: 'Classical analytic number theory battles zero-free regions directly. This proof flips the board: establish a <strong>one-sided upper bound</strong> <code>R_{q₀}(x) ≤ x^(-1/2 + ε)</code>, choose a quadratic twist <code>d</code>, and <strong>Landau’s lemma</strong> eliminates every zero in <code>Re(s) &gt; 1/2</code>.',
-          a3_plaque: 'R<sub>q₀</sub>(x) ≤ x<sup>−1/2 + ε</sup> &nbsp;⟹&nbsp; <strong>∀ χ, ∀ Re(ρ) &gt; 1/2: L(ρ, χ) ≠ 0</strong>',
-          a3_cite: 'Source anchor: <code>New/Reduction/OneSidedBound.lean#L239</code> · <code>New/Reduction/Zeros/Criterion.lean#L37</code>',
-          a3_cap_l: 'ONE-SIDED ENVELOPE R(x) ≤ x^(-1/2+ε)', a3_cap_r: 'LANDAU ZERO REPULSION IN Re(s) > 1/2',
-          a4_tag: 'ACT 04 · THE HEART OF THE PROOF',
-          a4_h1: 'Squeeze a Lattice Volume.<br/>Watch the Main Term Vanish.',
-          a4_p: 'Inside <code>star_inequality</code>, the prime remainder is encoded into a <strong>twisted lattice</strong> of unitary automorphic forms. Theorem C pushes the covolume <em>up</em>; Theorems A + B press it <em>down</em>. The giant <code>mainAmount</code> cancels identically in a flash.',
-          a4_plaque: '<span style="color:var(--gold)">mainAmount − 3·loss</span> ≤ (V + 2δ)/d ≤ <span style="color:var(--cyan)">mainAmount − (n/d)·m·rem</span><br/>⟹ &nbsp;<strong>m · totalRemainder ≤ f · a · log⁵ b</strong>',
-          a4_cite: 'Source anchor: <code>New/Reduction/MainInequality.lean#L87</code>',
-          a4_cap_l: 'TWISTED LATTICE COVOLUME SQUEEZE', a4_cap_r: 'MAINAMOUNT CANCELLATION FLASH',
-          a5_tag: 'ACT 05 · WHY THE EXPONENT IS -1/2',
-          a5_h1: 'A Chain of m ≈ √x<br/>Theta Lifts Pierces the Barrier.',
-          a5_p: 'Dividing <code>m · rem ≤ f · a · log⁵ b</code> by <code>m</code> puts <code>√x</code> straight into the denominator — yielding the exact Riemann Hypothesis exponent <code>x^(-1/2 + 6ε)</code>. Drag α below to break or hold the barrier.',
-          a5_slider_lbl: 'Theta-Lift Chain Length: <strong>m = x<sup>α</sup></strong>',
-          a5_cite: 'Source anchor: <code>New/Reduction/OneSidedBound.lean#L33</code> · <code>SeesawIdentity.lean</code>',
-          a5_cap_l: 'UNITARY LIFT CHAIN Y₀ → Y₁ → ... → Yₘ', a5_cap_r: 'ITERATED SEESAW DUALITY',
-          a6_tag: 'ACT 06 · THE THREE PILLARS',
-          a6_h1: 'Three Massive Engines Powering One Inequality.',
-          a6_cite: '<code>New/UpperBound</code> · <code>New/Spanning</code> · <code>New/Determinant + Congruences</code>',
+          a1_tag: 'ACT 01 · FROM 1859 TO FORMAL VERIFICATION',
+          a1_h1: 'From Riemann’s 1859 Paper<br/>to a 477k-Line Lean 4 Proof.',
+          a1_p: 'A machine-checked Lean 4 proof of GRH for Dirichlet L-functions (based on Levent Alpöge’s approach with Claude &amp; Anthropic): 803 files, 53-layer DAG, 23,132 declarations, and only 3 standard axioms.',
+          m_1: 'LEAN 4 FILES', m_2: 'DECLARATIONS', m_3: 'SORRY / GAPS', m_4: 'DAG LAYERS',
+          a2_tag: 'ACT 02 · SQUARE-ROOT PRIME CANCELLATION',
+          a2_h1: 'RH ⟺ |π(x) − Li(x)| ≪ √x log x',
+          a2_p: 'The Riemann Hypothesis is equivalent to square-root cancellation in the prime counting error <code>π(x) − Li(x)</code>. Drag the live in-browser sieve below to inspect actual deviations against the <code>±√x</code> scale.',
+          a2_slider_lbl: 'Live Sieve Upper Bound <strong>x</strong>:',
+          pm_actual: 'π(x) PRIMES', pm_err: '|π(x) − Li(x)|', pm_limit: '√x SCALE',
+          a2_cap_l: 'LIVE SIEVE: π(x) − Li(x) ERROR WAVE', a2_cap_r: 'GOLD ENVELOPE = ±√x CRITICAL SCALE',
+          a3_tag: 'ACT 03 · 803-FILE DAG &amp; ZERO REVERSE IMPORTS',
+          a3_h1: '803 Files · 53 Acyclic Layers.<br/>Zero Lib → New Imports.',
+          a3_p: '306 new proof modules (<code>New/*</code>) sit cleanly atop 495 background library files (<code>Lib/*</code>), capped by a 38-line TCB: <code>Statements.lean</code> (16 lines, Mathlib-only) and <code>Main.lean</code> (22 lines).',
+          a3_quote: '“The proof has passed machine checks only. No mathematician has read it through, and no paper comes with it.”',
+          a3_plaque: '<strong>TCB Amplification:</strong> 38 lines → 477,124 LOC (<strong>12,556×</strong>) · <strong>Axioms:</strong> [propext, Classical.choice, Quot.sound]',
+          a3_cap_l: 'LIVE 803-MODULE PYRAMID · LAYER 0 → 53', a3_cap_r: 'GOLD: TCB · CYAN: NEW · INDIGO: LIB',
+          a4_tag: 'ACT 04 · THE PARADIGM TWIST',
+          a4_h1: "Don't Chase Zeros.<br/>Crush One Side of Primes.",
+          a4_p: 'Bypassing direct zero-free regions, the proof proves a <strong>one-sided upper bound</strong> <code>R_{q₀}(x) ≤ x^(-1/2 + ε)</code>, chooses a quadratic twist <code>d</code>, and invokes <strong>Landau’s lemma</strong> to clear <code>Re(s) &gt; 1/2</code>.',
+          a4_plaque: 'R<sub>q₀</sub>(x) ≤ x<sup>−1/2 + ε</sup> &nbsp;⟹&nbsp; <strong>∀ χ, ∀ Re(ρ) &gt; 1/2: L(ρ, χ) ≠ 0</strong>',
+          a4_cite: 'Source anchor: <code>New/Reduction/OneSidedBound.lean#L239</code> · <code>Zeros/Criterion.lean#L37</code>',
+          a4_cap_l: 'ONE-SIDED ENVELOPE R(x) ≤ x^(-1/2+ε)', a4_cap_r: 'LANDAU ZERO REPULSION IN Re(s) > 1/2',
+          a5_tag: 'ACT 05 · THE HEART · star_inequality',
+          a5_h1: 'Squeeze a Twisted Lattice.<br/>Cancel mainAmount Identically.',
+          a5_p: 'Inside <code>star_inequality</code>, Theorem C pushes the twisted lattice covolume up while Theorems A + B press it down. Click below to cancel the shared <code>mainAmount</code> identically.',
+          btn_cancel: '⚡ Cancel Shared mainAmount',
+          a5_cite: 'Source anchor: <code>New/Reduction/MainInequality.lean#L87</code>',
+          a5_cap_l: 'TWISTED LATTICE COVOLUME SQUEEZE', a5_cap_r: 'MAINAMOUNT CANCELLATION FLASH',
+          a6_tag: 'ACT 06 · WHY THE EXPONENT IS -1/2',
+          a6_h1: 'A Chain of m ≈ √x<br/>Theta Lifts Pierces the Barrier.',
+          a6_p: 'Dividing <code>m · rem ≤ f · a · log⁵ b</code> by <code>m ≈ √x</code> places <code>√x</code> straight into the denominator, yielding <code>x^(-1/2 + 6ε)</code>. Drag α below to test the barrier.',
+          a6_slider_lbl: 'Theta-Lift Chain Length: <strong>m = x<sup>α</sup></strong>',
+          a6_cite: 'Source anchor: <code>New/Reduction/OneSidedBound.lean#L33</code> · <code>SeesawIdentity.lean</code>',
+          a6_cap_l: 'UNITARY LIFT CHAIN U(Y₀) → ... → U(Yₘ)', a6_cap_r: 'ITERATED SEESAW DUALITY',
+          a7_tag: 'ACT 07 · THE THREE PILLARS (180.7K LOC)',
+          a7_h1: 'Three Heavy Engines Powering One Inequality.',
+          a7_cite: '<code>New/UpperBound</code> · <code>New/Spanning</code> · <code>New/Determinant + Congruences</code>',
           tA_title: 'Theorem A · Short Forms (47.7k LOC)',
-          tA_sub: 'Iterated seesaw identity + high-order theta derivatives: archimedean bounds minus p-adic divisibility gains inject <code>−m·rem</code> into the upper bound.',
+          tA_sub: 'Iterated seesaw identity + high-order theta derivatives: archimedean bounds minus p-adic gains inject <code>−m·rem</code>.',
           tB_title: 'Theorem B · Enough Forms (59.2k LOC)',
-          tB_sub: 'Largest proof folder: Petersson second-moment Bessel unfolding proves few Poincaré translates span ≥ (1 − 4/b²)d of target forms.',
+          tB_sub: 'Largest proof folder: Petersson second-moment Bessel unfolding proves Poincaré translates span ≥ (1 − 4/b²)d.',
           tC_title: 'Theorem C · Long Forms (73.8k LOC)',
-          tC_sub: 'm² exchange squares decompose the determinant into Hecke L-values, with Galois reps, Selmer bounds & p-adic Hodge theory controlling denominators.',
-          a7_tag: 'ACT 07 · LIVE 3D PROOF NEBULA',
-          a7_h1: 'Pull One Pillar.<br/>Watch GRH Collapse in 3D.',
-          a7_p: 'Every glowing star is a real Lean 4 file from <code>grh/src</code> orbiting in 3D by DAG layer. Click any bottleneck below to fire a live reverse-BFS shockwave straight into <code>Main.lean</code>.',
+          tC_sub: 'm² exchange squares decompose the determinant into Hecke L-values, with Galois reps, Selmer &amp; p-adic Hodge control.',
+          a8_tag: 'ACT 08 · 3D COLLAPSE &amp; 4.23× COMPRESSION',
+          a8_h1: 'Pull One Bottleneck.<br/>Watch Reverse-BFS Hit Main.lean.',
+          a8_p: 'Every star is a real Lean 4 file orbiting by DAG layer. Trigger live reverse-BFS shockwaves straight to <code>Main.lean</code>.',
           chip_rows: 'UpperBound.Rows', chip_star: 'star_inequality', chip_b: 'Theorem B', chip_c: 'Theorem C', chip_base: 'Lib.Base',
-          a7_cap_l: 'TRUE 3D PERSPECTIVE · 803 REAL MODULES · 1,733 EDGES', a7_cap_r: 'GOLD BOLT = SHORTEST FAILURE CHAIN TO MAIN.LEAN',
-          a8_tag: 'ACT 08 · AI PROOF EVOLUTION',
-          a8_h1: 'Same 5 Theorems.<br/>Compressed 4.23× Smaller.',
-          a8_p: 'The repository ships two complete Lean 4 proofs of the same five theorems: readable <code>grh/</code> (477,124 lines) and <code>grh-compact/</code> (112,827 lines) — saving <strong>364,297 lines</strong> with zero <code>sorry</code>.',
-          a8_plaque: '<code>grh/</code>: 803 files · <strong>477,124 LOC</strong><br/><code>grh-compact/</code>: 794 files · <strong style="color:var(--emerald)">112,827 LOC (4.23× compression)</strong>',
-          a8_cap_l: 'REAL-TIME PARTICLE COMPRESSION MORPH', a8_cap_r: '364,297 LINES ELIMINATED · 5 THEOREMS INVARIANT',
-          a9_tag: 'ACT 09 · THE HUMAN-REVIEW CHALLENGE',
-          a9_h1: "You Don't Need to Read 477k Lines to Audit It.",
-          a9_p: 'Lean checks internal logic; humans audit two boundaries: the <strong>38-line TCB</strong> and the <strong>literature citations</strong> (66 of 228 checked entries in <code>REFERENCES.md</code> have exact theorem/page pins, plus 122 unchecked files).',
-          a9_cap_l: 'REFERENCES.MD AUDIT RING (228 CHECKED + 122 UNCHECKED)', a9_cap_r: '66 EXACT-PLACE CONFIRMED · 162 OPEN',
-          a10_tag: 'ACT 10 · EXPLORE THE LIVING PROOF',
-          a10_h1: 'Step Inside the 803-File Observatory.',
-          a10_p: 'Search all 803 Lean modules & 23,132 declarations, fire custom collapse cascades, audit all 228 citations, or read the source-pinned blueprint.',
+          a8_compact_bonus: '<strong>Edition Compression:</strong> <code>grh/</code> (477,124 LOC) → <code>grh-compact/</code> (112,827 LOC, <strong>4.23× smaller</strong>, −364,297 LOC) with identical 5 theorems and 0 sorry.',
+          a8_cap_l: 'TRUE 3D PERSPECTIVE · 803 REAL MODULES · 1,733 EDGES', a8_cap_r: 'GOLD BOLT = SHORTEST FAILURE CHAIN TO MAIN.LEAN',
+          a9_tag: 'ACT 09 · THE MINIMAL HUMAN AUDIT SURFACE',
+          a9_h1: 'Kernel Verifies 477k LOC.<br/>Humans Audit Two Boundaries.',
+          a9_p: 'Human review reduces to (1) semantic alignment of the <strong>38-line TCB</strong> against Mathlib definitions and (2) <code>REFERENCES.md</code> attribution (66/228 exact theorem/page pins confirmed + 122 unchecked files).',
+          j_pass: '🏆 Accept: TCB aligns, machine proof stands',
+          j_wait: '🔍 Hold: Complete citation &amp; paper audit',
+          a9_cap_l: 'REFERENCES.MD AUDIT RING (228 CHECKED + 122 UNCHECKED)', a9_cap_r: '66 EXACT-PLACE CONFIRMED · 162 OPEN · 122 UNCHECKED',
+          a10_tag: 'ACT 10 · ARCHITECTURAL SYNTHESIS',
+          a10_h1: 'Three Core Formal Proof Takeaways.',
+          tk1_num: 'POINT 01 · REDUCTION',
+          tk1_title: 'One-Sided Bound + Quadratic Twist + Landau',
+          tk1_body: 'Eliminates all Re(s) > 1/2 zeros via a one-sided weighted prime remainder bound R_{q₀}(x) ≤ x^(-1/2 + 6ε).',
+          tk2_num: 'POINT 02 · ENGINE',
+          tk2_title: 'star_inequality + √x Theta Chain',
+          tk2_body: 'Squeezes twisted lattice covolume between Theorem C and Theorems A+B, cancels mainAmount, and divides by m ≈ √x.',
+          tk3_num: 'POINT 03 · MINIMAL TCB',
+          tk3_title: '38-Line TCB Anchors 477k LOC (12,556×)',
+          tk3_body: 'Only 3 standard Lean axioms; human verification collapses to Statements.lean, Main.lean, and 228 literature references.',
+          cta_copy: '📋 Copy Expert Summary',
+          cta_mode: '🎬 Switch to Documentary Story Mode',
           cta_replay: '▶ Replay 60s Cinema',
-          cta_mode: '🌱 Switch to Layperson Story Mode',
           cta_obs: 'Launch Deep Observatory →',
-          cta_dl_mp4: '⬇ Download 1080p MP4',
-          cta_dl_png: '⬇ Download 3D Poster PNG',
-          cta_star: '★ Star on GitHub',
-          sub0: 'Expert note: 803 Lean 4 modules, 53-layer acyclic DAG, 23,132 declarations, 0 sorry, 3 standard Lean axioms.',
-          sub1: 'Expert note: 38-line TCB (Statements.lean + Main.lean = 12,556× amplification), zero Lib → New reverse imports.',
-          sub2: 'Expert note: One-sided weighted prime bound R_{q₀}(x) ≤ x^(-1/2+ε) + quadratic twist d + Landau lemma clears Re(s) > 1/2.',
-          sub3: 'Expert note: star_inequality squeezes twisted lattice covolume between Theorem C and Theorems A+B, cancelling mainAmount identically.',
-          sub4: 'Expert note: Length m ≈ √x unitary theta-lift chain divides m·rem ≤ f·a·log⁵b by √x to yield critical exponent -1/2 + 6ε.',
-          sub5: 'Expert note: Theorem A (seesaw + p-adic gains), Theorem B (Petersson 2nd moment + Bessel), Theorem C (m² exchange + Galois/Selmer/p-adic Hodge).',
-          sub6: 'Expert note: Live reverse-BFS dependency collapse across all 803 modules with shortest failure path to Main.lean.',
-          sub7: 'Expert note: grh/ (477,124 LOC) vs grh-compact/ (112,827 LOC) achieves 4.23× compression (-364,297 LOC) with invariant top theorems.',
-          sub8: 'Expert note: Minimal human audit surface = 38-line TCB semantic check + 162 unpinned citations & 122 unchecked files in REFERENCES.md.',
-          sub9: 'Expert note: Launch Deep Observatory for full declaration search, source-pinned BLUEPRINT.md, and 228-citation ledger.'
+          cta_dl_mp4: '⬇ 1080p MP4',
+          cta_dl_png: '⬇ 3D Poster PNG',
+          cta_star: '★ GitHub',
+          sub0: 'Expert note: 803 Lean 4 modules, 53-layer acyclic DAG, 23,132 declarations, 0 sorry, 3 standard axioms →',
+          sub1: 'Expert note: live Sieve of Eratosthenes illustrates |π(x) − Li(x)| bounded at √x scale →',
+          sub2: 'Expert note: 38-line TCB anchors 477,124 LOC (12,556×) with zero Lib → New reverse imports →',
+          sub3: 'Expert note: R_{q₀}(x) ≤ x^(-1/2+ε) + quadratic twist d + Landau lemma clears Re(s) > 1/2 →',
+          sub4: 'Expert note: star_inequality squeezes twisted lattice covolume and cancels mainAmount identically →',
+          sub5: 'Expert note: length m ≈ √x unitary theta-lift chain divides m·rem by √x to hit exponent -1/2 + 6ε →',
+          sub6: 'Expert note: Theorem A (seesaw+p-adic), Theorem B (Petersson+Bessel), Theorem C (m² exchange+Galois/Selmer/p-adic Hodge) →',
+          sub7: 'Expert note: live 3D reverse-BFS collapse across 803 modules + 4.23× grh-compact compression invariant →',
+          sub8: 'Expert note: minimal human audit surface = 38-line TCB semantic check + 162 open citations &amp; 122 unchecked files →',
+          sub9: 'Launch Deep Observatory to search all 23,132 declarations, BLUEPRINT.md, and the 228-citation ledger.'
         }
       }
     };
@@ -1099,25 +1306,110 @@ def render_keynote_html() -> str:
     let lang = (paramLang === 'zh' || paramLang === 'en') ? paramLang : (browserZh ? 'zh' : 'en');
     let mode = (paramMode === 'expert' || paramMode === 'layperson') ? paramMode : 'layperson';
 
-    // Helper for mode + lang aware Canvas labels
     function T(layZh, layEn, expZh, expEn) {
       if (mode === 'layperson') return lang === 'zh' ? layZh : layEn;
       return lang === 'zh' ? expZh : expEn;
     }
 
-    // Slide Director State (declared early so applyCopy can refresh active subtitle & readouts)
+    // Slide Director State
     const slides = Array.from(document.querySelectorAll('.slide'));
     const ACT_COUNT = slides.length;
-    const ACT_DURATIONS = [6600, 6000, 6400, 7200, 6400, 6400, 7600, 5800, 5800, 5200];
+    const ACT_DURATIONS = [6600, 6600, 6200, 6200, 7200, 6600, 6200, 7400, 6200, 5600];
     let currentAct = 0;
     let actStartTime = performance.now();
     let cinemaPlaying = false;
     let soundOn = false, audioCtx = null;
 
+    // Interactive States
+    let primeStopIdx = 3; // x = 10,000
+    let squeezeCancelled = false;
+    let squeezeFlashAt = 0;
+    let sliderAlpha = 0.50;
+    let pickedJudge = null;
+
     function updateSubtitle() {
       const dict = COPY[mode][lang];
-      const text = dict['sub' + currentAct] || '';
-      document.getElementById('cinema-subtitle-text').textContent = text;
+      document.getElementById('cinema-subtitle-text').textContent = dict['sub' + currentAct] || '';
+    }
+
+    function updateHeroMetrics() {
+      const v1 = document.getElementById('hm-v1');
+      const v2 = document.getElementById('hm-decls');
+      const v3 = document.getElementById('hm-v3');
+      const v4 = document.getElementById('hm-v4');
+      if (mode === 'layperson') {
+        v1.textContent = '1859';
+        v2.textContent = lang === 'zh' ? '167 年' : '167 yrs';
+        v3.textContent = lang === 'zh' ? '100万$' : '$1M';
+        v4.textContent = lang === 'zh' ? '47.7万行' : '477k';
+      } else {
+        v1.textContent = String(meta.total_files);
+        v2.textContent = meta.total_declarations.toLocaleString();
+        v3.textContent = '0';
+        v4.textContent = String(meta.max_depth);
+      }
+    }
+
+    function updatePrimeLabUI() {
+      const x = PRIME_STOPS[primeStopIdx] || 10000;
+      const realPi = piTable[x];
+      const estLi = Math.round(liTable[x]);
+      const diff = Math.abs(realPi - estLi);
+      const sqrtX = Math.round(Math.sqrt(x));
+      document.getElementById('prime-x-val').textContent = `x = ${x.toLocaleString()}`;
+      document.getElementById('pm-v-real').textContent = realPi.toLocaleString();
+      document.getElementById('pm-v-err').textContent = `${diff} (${Math.max(1, Math.round(100 * diff / Math.max(1, sqrtX)))}%)`;
+      document.getElementById('pm-v-sqrt').textContent = `±${sqrtX.toLocaleString()}`;
+    }
+
+    function renderCancelUI() {
+      const box = document.getElementById('cancel-box');
+      const eq = document.getElementById('cancel-eq');
+      const res = document.getElementById('cancel-result');
+      const btn = document.getElementById('btn-cancel-squeeze');
+      box.classList.toggle('cancelled', squeezeCancelled);
+      btn.classList.toggle('active', squeezeCancelled);
+      if (mode === 'layperson' && lang === 'zh') {
+        eq.innerHTML = `<span class="cancel-term">10,000</span> − 12 &nbsp;≤&nbsp; 巨箱总重 &nbsp;≤&nbsp; <span class="cancel-term">10,000</span> − <strong style="color:var(--cyan)">蚂蚁误差</strong>`;
+        res.textContent = '⚡ 10,000 抵消蒸发！⇒ 蚂蚁误差 ≤ 12（微弱信号瞬间锁死！）';
+        btn.textContent = squeezeCancelled ? '↺ 还原 10,000 巨箱再看一次' : '⚡ 一键划掉两边的 10,000！';
+      } else if (mode === 'layperson' && lang === 'en') {
+        eq.innerHTML = `<span class="cancel-term">10,000</span> − 12 &nbsp;≤&nbsp; Total Box &nbsp;≤&nbsp; <span class="cancel-term">10,000</span> − <strong style="color:var(--cyan)">Ant Error</strong>`;
+        res.textContent = '⚡ 10,000 EVAPORATES! ⇒ Ant Error ≤ 12 (Invisible signal trapped!)';
+        btn.textContent = squeezeCancelled ? '↺ Reset 10,000 Container' : '⚡ Cancel 10,000 from Both Sides!';
+      } else if (lang === 'zh') {
+        eq.innerHTML = `<span class="cancel-term">mainAmount</span> − 3·loss &nbsp;≤&nbsp; (V+2δ)/d &nbsp;≤&nbsp; <span class="cancel-term">mainAmount</span> − <strong style="color:var(--cyan)">(n/d)·m·rem</strong>`;
+        res.textContent = '⚡ mainAmount 精确抵消！⇒ m · totalRemainder ≤ f · a · log⁵ b';
+        btn.textContent = squeezeCancelled ? '↺ 恢复未抵消形态' : '⚡ 抵消两边 mainAmount 主项';
+      } else {
+        eq.innerHTML = `<span class="cancel-term">mainAmount</span> − 3·loss &nbsp;≤&nbsp; (V+2δ)/d &nbsp;≤&nbsp; <span class="cancel-term">mainAmount</span> − <strong style="color:var(--cyan)">(n/d)·m·rem</strong>`;
+        res.textContent = '⚡ mainAmount CANCELS! ⇒ m · totalRemainder ≤ f · a · log⁵ b';
+        btn.textContent = squeezeCancelled ? '↺ Restore Uncancelled Inequality' : '⚡ Cancel Shared mainAmount';
+      }
+    }
+
+    function renderJudgeFeedback() {
+      const fb = document.getElementById('judge-feedback');
+      document.querySelectorAll('#judge-btns .judge-btn').forEach(b =>
+        b.classList.toggle('picked', b.dataset.judge === pickedJudge)
+      );
+      if (!pickedJudge) { fb.classList.remove('show'); return; }
+      fb.classList.add('show');
+      if (pickedJudge === 'pass') {
+        fb.textContent = T(
+          '你站在了形式化先锋派一边！确实，只要 38 行顶层定义与经典黎曼猜想严格等价，Lean 4 内核就能保证 47.7 万行推理滴水不漏——不过百万美元大奖规则仍要求经学术界公开同行评议并沉淀两年。',
+          'You side with formal-proof pioneers! Once the 38-line top contract matches the classical statement, Lean 4 guarantees the 477k steps below — though Millennium Prize rules still require formal peer review and a 2-year verification window.',
+          '形式化视角成立：在仅用 3 条标准公理且 Statements.lean 语义对齐的前提下，内核已给出机械完备性；但克雷千禧年大奖仍要求正式期刊发表与两年同行检验。',
+          'Formalist view holds: with 3 standard axioms and semantic alignment of Statements.lean, the kernel guarantees soundness — though Clay Millennium rules still require peer-reviewed publication and a 2-year window.'
+        );
+      } else {
+        fb.textContent = T(
+          '你的谨慎与全球顶尖数学界完全一致！虽然机器没报错，但把 162 条待定文献、122 个未查文件核实清楚，并整理出人类可读的数学思路论文，正是此刻学界正在推进的“最后一道门”。',
+          'Your caution matches top mathematicians! Even with zero kernel errors, pinning the remaining 162 open citations, checking 122 files, and distilling a human-readable paper is the exact final gate underway now.',
+          '审慎审计视角：除核对 38 行 TCB 外，补齐 REFERENCES.md 剩余 162 条精确位置与 122 个未查文件，并提炼可供社区复用的数学框架，是学界达成共识的必经之路。',
+          'Rigorous audit view: beyond auditing the 38-line TCB, pinning the 162 open references, checking 122 files, and extracting a human-readable exposition remain essential for community consensus.'
+        );
+      }
     }
 
     function applyCopy() {
@@ -1132,12 +1424,12 @@ def render_keynote_html() -> str:
       modeBtn.classList.toggle('expert', mode === 'expert');
       if (mode === 'layperson') {
         modeBtn.textContent = isCompactNav
-          ? (lang === 'zh' ? '🌱 小白·切专家' : '🌱 Layperson')
-          : (lang === 'zh' ? '🌱 小白直觉版 · 切专家' : '🌱 Layperson · Switch Expert');
+          ? (lang === 'zh' ? '🎬 故事·切专家' : '🎬 Story')
+          : (lang === 'zh' ? '🎬 纪录片故事版 · 切专家' : '🎬 Story Mode · Switch Expert');
       } else {
         modeBtn.textContent = isCompactNav
-          ? (lang === 'zh' ? '🎓 专家·切小白' : '🎓 Expert')
-          : (lang === 'zh' ? '🎓 数学专家版 · 切小白' : '🎓 Expert · Switch Layperson');
+          ? (lang === 'zh' ? '🎓 专家·切故事' : '🎓 Expert')
+          : (lang === 'zh' ? '🎓 数学专家版 · 切故事' : '🎓 Expert · Switch Story');
       }
       document.getElementById('btn-lang').textContent = isCompactNav
         ? (lang === 'en' ? '中文' : 'EN')
@@ -1150,7 +1442,6 @@ def render_keynote_html() -> str:
         ? (lang === 'zh' ? '❚❚ 暂停播放' : '❚❚ Pause Cinema')
         : (lang === 'zh' ? '▶ 自动播放 60 秒' : '▶ Play 60s Cinema');
 
-      // Sync MP4 download links to active language
       const mp4Href = lang === 'zh' ? 'media/grh-atlas-cinema-zh-1080p.mp4' : 'media/grh-atlas-cinema-1080p.mp4';
       const mp4Name = lang === 'zh' ? 'grh-atlas-cinema-zh-1080p.mp4' : 'grh-atlas-cinema-1080p.mp4';
       ['btn-top-mp4', 'btn-cta-mp4'].forEach(id => {
@@ -1158,6 +1449,10 @@ def render_keynote_html() -> str:
         if (a) { a.setAttribute('href', mp4Href); a.setAttribute('download', mp4Name); }
       });
 
+      updateHeroMetrics();
+      updatePrimeLabUI();
+      renderCancelUI();
+      renderJudgeFeedback();
       updateSubtitle();
       if (typeof updateAlphaUI === 'function') updateAlphaUI();
       if (typeof renderNebulaReadout === 'function') renderNebulaReadout();
@@ -1173,7 +1468,49 @@ def render_keynote_html() -> str:
       goTo(0);
     });
 
-    // Optional Ethereal Web Audio Harmonic Synth
+    // Act 2 Prime Slider
+    const primeSlider = document.getElementById('prime-coin-slider');
+    primeSlider.addEventListener('input', () => {
+      primeStopIdx = parseInt(primeSlider.value, 10) || 0;
+      updatePrimeLabUI();
+    });
+
+    // Act 5 Cancellation Button
+    function setCancelState(on) {
+      squeezeCancelled = Boolean(on);
+      if (squeezeCancelled) squeezeFlashAt = performance.now();
+      renderCancelUI();
+    }
+    document.getElementById('btn-cancel-squeeze').addEventListener('click', () => setCancelState(!squeezeCancelled));
+
+    // Act 9 Reviewer Buttons
+    document.querySelectorAll('#judge-btns .judge-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        pickedJudge = btn.dataset.judge;
+        renderJudgeFeedback();
+      });
+    });
+
+    // Act 10 Copy Takeaways Button
+    document.getElementById('btn-copy-takeaways').addEventListener('click', async () => {
+      const dict = COPY[mode][lang];
+      const text = [
+        `GRH Atlas (https://zhangcy122.github.io/grh-atlas/)`,
+        `1. ${dict.tk1_title} — ${dict.tk1_body}`,
+        `2. ${dict.tk2_title} — ${dict.tk2_body}`,
+        `3. ${dict.tk3_title} — ${dict.tk3_body}`
+      ].join('\\n');
+      const btn = document.getElementById('btn-copy-takeaways');
+      try {
+        await navigator.clipboard.writeText(text);
+        btn.textContent = lang === 'zh' ? '✅ 已复制到剪贴板！' : '✅ Copied to Clipboard!';
+      } catch (_) {
+        btn.textContent = lang === 'zh' ? '✅ 底牌已整理就绪' : '✅ Takeaways Ready';
+      }
+      setTimeout(() => { btn.textContent = COPY[mode][lang].cta_copy; }, 2200);
+    });
+
+    // Ethereal Web Audio Harmonic Synth
     const CHORDS = [
       [220, 277.18, 329.63], [246.94, 293.66, 369.99], [261.63, 329.63, 392.00],
       [293.66, 369.99, 440.00], [329.63, 415.30, 493.88], [349.23, 440.00, 523.25],
@@ -1255,7 +1592,7 @@ def render_keynote_html() -> str:
       });
       document.getElementById('act-counter').textContent = `${String(currentAct + 1).padStart(2, '0')} / ${ACT_COUNT}`;
       updateSubtitle();
-      if (currentAct === 6) triggerNebulaCollapse(activeNebulaMod);
+      if (currentAct === 7) triggerNebulaCollapse(activeNebulaMod);
       playChime(currentAct);
     }
 
@@ -1278,7 +1615,7 @@ def render_keynote_html() -> str:
       else if (e.key === ' ') { e.preventDefault(); setCinema(!cinemaPlaying); }
     });
 
-    // Mobile Horizontal Touch Swipe Navigation (ignores sliders, buttons, and scrollable code blocks)
+    // Mobile Horizontal Touch Swipe Navigation
     const deckEl = document.getElementById('deck');
     let touchStartX = 0, touchStartY = 0, touchIgnore = false;
     deckEl.addEventListener('touchstart', (e) => {
@@ -1298,8 +1635,7 @@ def render_keynote_html() -> str:
       }
     }, { passive: true });
 
-    // Act 5 Slider State
-    let sliderAlpha = 0.50;
+    // Act 6 Paper-Stacking / Theta-Lift Slider
     const alphaSlider = document.getElementById('k-alpha-slider');
     function updateAlphaUI() {
       sliderAlpha = parseFloat(alphaSlider.value);
@@ -1311,15 +1647,15 @@ def render_keynote_html() -> str:
       vEl.style.color = ok ? 'var(--emerald)' : 'var(--crimson)';
       if (ok) {
         vEl.textContent = T(
-          `✓ 高塔足够高！误差压进黄金生死线（指数 ${gamma.toFixed(3)}）→ 黎曼猜想守住`,
-          `✓ Tower tall enough! Error locked below golden line (exp ${gamma.toFixed(3)}) → RH HOLDS`,
+          `✓ 叠得够厚！除以高塔层数后误差压进抛硬币生死线（指数 ${gamma.toFixed(3)}）→ 黎曼猜想守住`,
+          `✓ Stack tall enough! Error locked below coin-flip line (exp ${gamma.toFixed(3)}) → RH HOLDS`,
           `✓ R_q0(x) ≤ C · x^(${gamma.toFixed(3)}) — 击穿 -1/2 临界屏障 → GRH 成立`,
           `✓ R_q0(x) ≤ C · x^(${gamma.toFixed(3)}) — PIERCES -1/2 BARRIER → GRH HOLDS`
         );
       } else {
         vEl.textContent = T(
-          `✗ 高塔太矮！误差超标（指数 ${gamma.toFixed(3)}）→ 防线瞬间碎裂`,
-          `✗ Tower too short! Error leaks past golden line (exp ${gamma.toFixed(3)}) → SHIELD BREAKS`,
+          `✗ 叠得太矮！误差冲破生死线（指数 ${gamma.toFixed(3)}）→ 防线当场碎裂`,
+          `✗ Stack too short! Error breaks past golden line (exp ${gamma.toFixed(3)}) → SHIELD BREAKS`,
           `✗ R_q0(x) ≤ C · x^(${gamma.toFixed(3)}) — 未达 -1/2 屏障（提升链过短）`,
           `✗ R_q0(x) ≤ C · x^(${gamma.toFixed(3)}) — FAILS -1/2 BARRIER (CHAIN TOO SHORT)`
         );
@@ -1327,7 +1663,7 @@ def render_keynote_html() -> str:
     }
     alphaSlider.addEventListener('input', updateAlphaUI);
 
-    // Act 7 3D Nebula Data & Collapse State
+    // Act 8 3D Nebula Data & Collapse State
     const maxLayer = Math.max(1, meta.max_depth);
     const nebulaPts = nodes.map((n, i) => {
       const yNorm = -0.82 + (n.layer / maxLayer) * 1.64;
@@ -1343,10 +1679,10 @@ def render_keynote_html() -> str:
       };
     });
     const MOD_FRIENDLY_ZH = {
-      'New.UpperBound.Objects.Rows': 'A队压顶枢纽',
-      'New.Reduction.MainInequality': '集装箱夹逼核心',
-      'New.Spanning.SecondMoment.SpanningTheorem': 'B队砖块补给',
-      'New.Determinant.Twist.LongForms': 'C队托底千斤顶',
+      'New.UpperBound.Objects.Rows': 'A军压顶枢纽',
+      'New.Reduction.MainInequality': '夹逼对消核心',
+      'New.Spanning.SecondMoment.SpanningTheorem': 'B军补漏引擎',
+      'New.Determinant.Twist.LongForms': 'C军托底引擎',
       'Lib.Base': '整栋大楼底层地基'
     };
     let activeNebulaMod = 'New.UpperBound.Objects.Rows';
@@ -1359,13 +1695,13 @@ def render_keynote_html() -> str:
       const zhName = MOD_FRIENDLY_ZH[activeNebulaMod] || activeNebulaMod;
       if (mode === 'layperson' && lang === 'zh') {
         document.getElementById('nebula-readout').innerHTML =
-          `<span style="color:var(--crimson)">⚠ 抽掉承重柱：${zhName}</span><br/>` +
-          `连带震塌：<strong>${nebulaCollapse.count} / ${nodes.length} 块积木（${nebulaCollapse.pct}%）</strong> · 传导层数：<strong>${nebulaCollapse.maxW} 层</strong><br/>` +
-          `<span style="color:var(--gold);font-size:11.5px;">⚡ 断裂链已直击楼顶最终结论！</span>`;
+          `<span style="color:var(--crimson)">⚠ 抽掉承重模块：${zhName}</span><br/>` +
+          `连带震塌：<strong>${nebulaCollapse.count} / ${nodes.length} 个文件（${nebulaCollapse.pct}%）</strong> · 震波传导：<strong>${nebulaCollapse.maxW} 层</strong><br/>` +
+          `<span style="color:var(--gold);font-size:11.5px;">⚡ 金色断裂链已直击楼顶最终结论！</span>`;
       } else if (mode === 'layperson' && lang === 'en') {
         document.getElementById('nebula-readout').innerHTML =
-          `<span style="color:var(--crimson)">⚠ PULLED PILLAR: ${activeNebulaMod.split('.').pop()}</span><br/>` +
-          `Blocks toppled: <strong>${nebulaCollapse.count} / ${nodes.length} (${nebulaCollapse.pct}%)</strong> · Domino hops: <strong>${nebulaCollapse.maxW}</strong><br/>` +
+          `<span style="color:var(--crimson)">⚠ PULLED MODULE: ${activeNebulaMod.split('.').pop()}</span><br/>` +
+          `Files toppled: <strong>${nebulaCollapse.count} / ${nodes.length} (${nebulaCollapse.pct}%)</strong> · Domino hops: <strong>${nebulaCollapse.maxW}</strong><br/>` +
           `<span style="color:var(--gold);font-size:11.5px;">⚡ Crack races straight to the roof theorem!</span>`;
       } else {
         document.getElementById('nebula-readout').innerHTML =
@@ -1418,7 +1754,7 @@ def render_keynote_html() -> str:
 
     const ZETA_ZEROS = [14.1347, 21.0220, 25.0109, 30.4249, 32.9351, 37.5862, 40.9187, 43.3271, 48.0052, 49.7738];
 
-    // Act 0: Critical Line + Animated Zeta Spiral & Zero Pulses
+    // Act 0: 1859 Critical Line + Zeta Spiral
     function drawAct0(t) {
       const p = prepCanvas('c-act0'); if (!p) return;
       const { ctx, W, H } = p;
@@ -1471,29 +1807,111 @@ def render_keynote_html() -> str:
         ctx.strokeStyle = `rgba(245,196,81,${0.45 * (1 - pulse)})`;
         ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.arc(cx, y, 6 + pulse * 22, 0, Math.PI * 2); ctx.stroke();
-        if (mode === 'expert' && idx % 2 === 0 && !compact) {
-          ctx.fillStyle = 'rgba(245,196,81,0.55)';
-          ctx.font = '11px ui-monospace, monospace';
-          fitText(ctx, `½ + ${z.toFixed(2)}i`, cx + 16, y + 4, W - cx - 24);
-        }
       });
 
-      if (mode === 'layperson') {
-        ctx.fillStyle = 'rgba(245,196,81,0.82)';
-        ctx.font = compact ? '700 10.5px sans-serif' : '700 12px sans-serif';
-        if (compact) {
-          ctx.textAlign = 'center';
-          fitText(ctx, T('◆ 黄金平衡轴（所有素数节奏精准对齐）', '◆ GOLDEN BALANCE LINE (PRIME AXIS)', '', ''), cx, 20, W - 24);
-          ctx.textAlign = 'left';
-        } else {
-          fitText(ctx, T('◀ 黄金平衡轴（所有素数节奏必须精准对齐）', '◀ GOLDEN BALANCE LINE (PRIME RHYTHM AXIS)', '', ''), cx + 16, 26, W - cx - 28);
-        }
+      ctx.fillStyle = 'rgba(245,196,81,0.82)';
+      ctx.font = compact ? '700 10.5px sans-serif' : '700 12px sans-serif';
+      if (compact) {
+        ctx.textAlign = 'center';
+        fitText(ctx, T('◆ 1859 黎曼黄金平衡轴', '◆ 1859 RIEMANN GOLDEN LINE', '◆ 临界线 Re(s) = 1/2', '◆ CRITICAL LINE Re(s) = 1/2'), cx, 20, W - 24);
+        ctx.textAlign = 'left';
+      } else {
+        fitText(ctx, T('◀ 1859 黎曼黄金平衡轴（所有素数节奏精准对齐）', '◀ 1859 RIEMANN GOLDEN LINE (PRIME RHYTHM AXIS)', '◀ 临界线 Re(s) = 1/2', '◀ CRITICAL LINE Re(s) = 1/2'), cx + 16, 26, W - cx - 28);
       }
     }
 
-    // Act 1: 12,556x Trust Pyramid Waterfall (all 803 real modules)
+    // Act 1: Real Prime Error Wave inside Golden Coin-Flip ±sqrt(x) Corridor
     function drawAct1(t) {
       const p = prepCanvas('c-act1'); if (!p) return;
+      const { ctx, W, H } = p;
+      ctx.clearRect(0, 0, W, H);
+      const compact = W < 480;
+      const maxN = PRIME_STOPS[primeStopIdx] || 10000;
+      const maxSqrt = Math.sqrt(maxN);
+      const padL = compact ? 18 : 34, padR = compact ? 16 : 28;
+      const padT = compact ? 34 : 44, padB = compact ? 52 : 52;
+      const plotW = Math.max(40, W - padL - padR);
+      const plotH = Math.max(60, H - padT - padB);
+      const midY = padT + plotH * 0.5;
+      const scaleY = (plotH * 0.44) / Math.max(1, maxSqrt);
+
+      // Center zero line
+      ctx.strokeStyle = 'rgba(148,163,184,0.25)';
+      ctx.setLineDash([4, 4]);
+      ctx.beginPath(); ctx.moveTo(padL, midY); ctx.lineTo(padL + plotW, midY); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Golden ±sqrt(x) coin-flip corridor fill
+      const samples = 140;
+      ctx.beginPath();
+      for (let i = 0; i <= samples; i++) {
+        const f = i / samples;
+        const n = Math.max(2, Math.round(2 + f * (maxN - 2)));
+        const x = padL + f * plotW;
+        const y = midY - Math.sqrt(n) * scaleY;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+      }
+      for (let i = samples; i >= 0; i--) {
+        const f = i / samples;
+        const n = Math.max(2, Math.round(2 + f * (maxN - 2)));
+        const x = padL + f * plotW;
+        const y = midY + Math.sqrt(n) * scaleY;
+        ctx.lineTo(x, y);
+      }
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(245,196,81,0.09)';
+      ctx.fill();
+
+      // Golden corridor borders
+      ctx.strokeStyle = '#f5c451';
+      ctx.lineWidth = 2.2;
+      [1, -1].forEach(sign => {
+        ctx.beginPath();
+        for (let i = 0; i <= samples; i++) {
+          const f = i / samples;
+          const n = Math.max(2, Math.round(2 + f * (maxN - 2)));
+          const x = padL + f * plotW;
+          const y = midY - sign * Math.sqrt(n) * scaleY;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+      });
+
+      // Real Prime Error Curve: pi(n) - Li(n)
+      ctx.beginPath();
+      let lastX = padL, lastY = midY;
+      for (let i = 0; i <= samples; i++) {
+        const f = i / samples;
+        const n = Math.max(2, Math.round(2 + f * (maxN - 2)));
+        const err = piTable[n] - liTable[n];
+        const x = padL + f * plotW;
+        const y = midY - err * scaleY;
+        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        lastX = x; lastY = y;
+      }
+      ctx.strokeStyle = '#38bdf8';
+      ctx.lineWidth = 2.4;
+      ctx.stroke();
+
+      // Glowing live head dot
+      const pulse = 4.5 + Math.sin(t * 4) * 1.8;
+      ctx.fillStyle = '#34d399';
+      ctx.beginPath(); ctx.arc(lastX, lastY, pulse, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(52,211,153,0.45)';
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.arc(lastX, lastY, pulse + 6, 0, Math.PI * 2); ctx.stroke();
+
+      // Labels
+      ctx.fillStyle = '#fde68a';
+      ctx.font = compact ? '700 10.5px sans-serif' : '700 12px sans-serif';
+      fitText(ctx, T(`+√x 公平硬币上限 (+${Math.round(maxSqrt)})`, `+√x Coin Corridor (+${Math.round(maxSqrt)})`, `+√x 临界上界 (+${Math.round(maxSqrt)})`, `+√x Upper Bound (+${Math.round(maxSqrt)})`), padL + 6, padT + 12, plotW - 12);
+      ctx.fillStyle = '#38bdf8';
+      fitText(ctx, T(`真实素数误差（x = ${maxN.toLocaleString()}）：牢牢锁在走廊内！`, `Real Prime Error (x = ${maxN.toLocaleString()}): Locked Inside!`, `真实 π(x) − Li(x)（x = ${maxN.toLocaleString()}）`, `Actual π(x) − Li(x) (x = ${maxN.toLocaleString()})`), padL + 6, midY + plotH * 0.44 - 4, plotW - 12);
+    }
+
+    // Act 2: 803-Module 53-Layer Proof Pyramid
+    function drawAct2(t) {
+      const p = prepCanvas('c-act2'); if (!p) return;
       const { ctx, W, H } = p;
       ctx.clearRect(0, 0, W, H);
       const compact = W < 480;
@@ -1534,15 +1952,15 @@ def render_keynote_html() -> str:
       ctx.textAlign = 'center';
       fitText(
         ctx,
-        T('顶层 38 行合同（人类只需核对这里）', 'TOP 38-LINE CONTRACT (HUMANS AUDIT HERE)', '38 行 TCB (Statements + Main)', '38-LINE TCB (Statements + Main)'),
+        T('2026：803 个文件、53 层无环大厦（顶层仅 38 行）', '2026: 803 FILES · 53 LAYERS (38-LINE APEX)', '38 行 TCB (Statements + Main)', '38-LINE TCB (Statements + Main)'),
         W * 0.5, padT - (compact ? 18 : 24), W - 20
       );
       ctx.textAlign = 'left';
     }
 
-    // Act 2: One-Sided Trap & Ghost Annihilation
-    function drawAct2(t) {
-      const p = prepCanvas('c-act2'); if (!p) return;
+    // Act 3: One-Sided Trap & Ghost Annihilation
+    function drawAct3(t) {
+      const p = prepCanvas('c-act3'); if (!p) return;
       const { ctx, W, H } = p;
       ctx.clearRect(0, 0, W, H);
       const compact = W < 480;
@@ -1596,7 +2014,7 @@ def render_keynote_html() -> str:
       ctx.beginPath(); ctx.moveTo(rxLine, topBox); ctx.lineTo(rxLine, botBox); ctx.stroke();
 
       ctx.fillStyle = '#34d399'; ctx.font = compact ? '700 10px sans-serif' : '700 11.5px sans-serif';
-      fitText(ctx, T('禁区：幽灵清零', 'GHOST-FREE ZONE', '零点清零 Re>1/2', 'ZERO-FREE Re>1/2'), rxLine + 8, topBox + 18, rightW - 12);
+      fitText(ctx, T('禁区：反例清零', 'GHOST-FREE ZONE', '零点清零 Re>1/2', 'ZERO-FREE Re>1/2'), rxLine + 8, topBox + 18, rightW - 12);
 
       for (let k = 0; k < 5; k++) {
         const cycle = (t * 0.55 + k * 0.21) % 1;
@@ -1616,18 +2034,22 @@ def render_keynote_html() -> str:
       }
     }
 
-    // Act 3: 10-Ton Shipping Container Squeeze / star_inequality
-    function drawAct3(t) {
-      const p = prepCanvas('c-act3'); if (!p) return;
+    // Act 4: Interactive 10,000 Sandwich Cancellation Squeeze
+    function drawAct4(t) {
+      const p = prepCanvas('c-act4'); if (!p) return;
       const { ctx, W, H } = p;
       ctx.clearRect(0, 0, W, H);
       const compact = W < 480;
       const cycle = (t * 0.34) % 1;
-      const squeeze = cycle < 0.55 ? (cycle / 0.55) : (cycle < 0.8 ? 1.0 : Math.max(0, 1 - (cycle - 0.8) / 0.2));
+      const autoSqueeze = cycle < 0.55 ? (cycle / 0.55) : (cycle < 0.8 ? 1.0 : Math.max(0, 1 - (cycle - 0.8) / 0.2));
+      const squeeze = squeezeCancelled ? 1.0 : autoSqueeze;
       const ease = squeeze * squeeze * (3 - 2 * squeeze);
-      const flash = (cycle >= 0.52 && cycle <= 0.72) ? Math.sin(((cycle - 0.52) / 0.20) * Math.PI) : 0;
+      const clickAge = (performance.now() - squeezeFlashAt) * 0.001;
+      const clickFlash = squeezeCancelled ? Math.max(0.45, Math.exp(-clickAge * 1.4)) : 0;
+      const autoFlash = (cycle >= 0.52 && cycle <= 0.72) ? Math.sin(((cycle - 0.52) / 0.20) * Math.PI) : 0;
+      const flash = Math.max(clickFlash, autoFlash);
 
-      const bx = compact ? 14 : W * 0.12, bw = compact ? W - 28 : W * 0.76;
+      const bx = compact ? 14 : W * 0.10, bw = compact ? W - 28 : W * 0.80;
       const topBase = compact ? 44 : 58;
       const botBase = H - (compact ? 64 : 72);
       const travel = compact ? H * 0.17 : H * 0.23;
@@ -1642,7 +2064,7 @@ def render_keynote_html() -> str:
       ctx.fillStyle = '#bae6fd'; ctx.font = compact ? '700 11px sans-serif' : '700 13px sans-serif';
       fitText(
         ctx,
-        T('▼ 压顶铁板 (A+B队)：10 吨集装箱 − 蚂蚁重量', '▼ TOP PRESS (A+B): 10-TON BOX − ANT WEIGHT', '▼ 定理 A + B（上界）：mainAmount − (n/d)·m·rem', '▼ THEOREM A + B (UPPER): mainAmount − (n/d)·m·rem'),
+        T('▼ 上界压顶：10,000 − 蚂蚁误差', '▼ UPPER PRESS: 10,000 − ANT ERROR', '▼ 定理 A + B（上界）：mainAmount − (n/d)·m·rem', '▼ THEOREM A + B (UPPER): mainAmount − (n/d)·m·rem'),
         bx + 8, topY - 10, bw - 16
       );
 
@@ -1654,25 +2076,19 @@ def render_keynote_html() -> str:
       ctx.fillStyle = '#fde68a'; ctx.font = compact ? '700 11px sans-serif' : '700 13px sans-serif';
       fitText(
         ctx,
-        T('▲ 托底千斤顶 (C队)：10 吨集装箱 − 少量损耗', '▲ BOTTOM JACK (C): 10-TON BOX − SMALL LOSS', '▲ 定理 C（下界）：mainAmount − 3·loss', '▲ THEOREM C (LOWER): mainAmount − 3·loss'),
+        T('▲ 下界托底：10,000 − 12', '▲ LOWER JACK: 10,000 − 12', '▲ 定理 C（下界）：mainAmount − 3·loss', '▲ THEOREM C (LOWER): mainAmount − 3·loss'),
         bx + 8, botY + (compact ? 18 : 24), bw - 16
       );
 
       // Center Box
       const midY = (topY + botY) * 0.5;
       const boxPad = compact ? 10 : 22;
-      const boxH = Math.max(compact ? 38 : 46, botY - topY - 14);
+      const boxH = Math.max(compact ? 40 : 48, botY - topY - 14);
       ctx.fillStyle = `rgba(129,140,248,${0.22 + flash * 0.35})`;
-      ctx.strokeStyle = flash > 0.2 ? '#ffffff' : '#818cf8';
-      ctx.lineWidth = 2;
+      ctx.strokeStyle = flash > 0.2 ? '#fef08a' : '#818cf8';
+      ctx.lineWidth = 2.2;
       ctx.fillRect(bx + boxPad, midY - boxH * 0.5, bw - boxPad * 2, boxH);
       ctx.strokeRect(bx + boxPad, midY - boxH * 0.5, bw - boxPad * 2, boxH);
-
-      ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 1;
-      for (let gx = 1; gx < 8; gx++) {
-        const lx = bx + boxPad + gx * ((bw - boxPad * 2) / 8);
-        ctx.beginPath(); ctx.moveTo(lx, midY - boxH * 0.5); ctx.lineTo(lx, midY + boxH * 0.5); ctx.stroke();
-      }
 
       ctx.textAlign = 'center';
       ctx.fillStyle = '#ffffff';
@@ -1682,25 +2098,25 @@ def render_keynote_html() -> str:
         ctx.fillStyle = '#fef08a';
         fitText(
           ctx,
-          T('⚡ 10 吨集装箱精准抵消！蚂蚁误差上限暴露', '⚡ 10-TON BOX CANCELS! ANT LIMIT EXPOSED', '⚡ mainAmount 抵消！ ⟹ m·rem ≤ f·a·log⁵b', '⚡ mainAmount CANCELS! ⟹ m·rem ≤ f·a·log⁵b'),
-          W * 0.5, midY + 4, innerMaxW
+          T('⚡ 10,000 抵消蒸发！⇒ 蚂蚁误差 ≤ 12', '⚡ 10,000 EVAPORATES! ⇒ ANT ERROR ≤ 12', '⚡ mainAmount 抵消！ ⟹ m·rem ≤ f·a·log⁵b', '⚡ mainAmount CANCELS! ⟹ m·rem ≤ f·a·log⁵b'),
+          W * 0.5, midY + 5, innerMaxW
         );
         ctx.strokeStyle = `rgba(245,196,81,${flash * 0.85})`;
         ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.arc(W * 0.5, midY, 18 + (1 - flash) * (compact ? 85 : 140), 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(W * 0.5, midY, 18 + (1 - flash) * (compact ? 80 : 130), 0, Math.PI * 2); ctx.stroke();
       } else {
         fitText(
           ctx,
-          T('📦 10 吨集装箱 + 藏在里面的“素数误差蚂蚁”', '📦 10-TON CONTAINER + HIDDEN PRIME-ERROR ANT', '扭曲格余体积：(Covolume + 2·Index) / dim', 'TwistedLattice: (Covolume + 2·Index) / dim'),
-          W * 0.5, midY + 4, innerMaxW
+          T('📦 10,000 吨巨箱 + 藏在里面的“素数误差蚂蚁”', '📦 10,000-TON BOX + HIDDEN PRIME-ERROR ANT', '扭曲格余体积：(Covolume + 2·Index) / dim', 'TwistedLattice: (Covolume + 2·Index) / dim'),
+          W * 0.5, midY + 5, innerMaxW
         );
       }
       ctx.textAlign = 'left';
     }
 
-    // Act 4: Stacked Tower Amplifier / Theta-Lift Chain
-    function drawAct4(t) {
-      const p = prepCanvas('c-act4'); if (!p) return;
+    // Act 5: Paper-Stacking / Theta-Lift Chain
+    function drawAct5(t) {
+      const p = prepCanvas('c-act5'); if (!p) return;
       const { ctx, W, H } = p;
       ctx.clearRect(0, 0, W, H);
       const compact = W < 480;
@@ -1712,7 +2128,7 @@ def render_keynote_html() -> str:
       ctx.font = compact ? '700 11px sans-serif' : '700 12px sans-serif';
       ctx.textAlign = 'center';
       ctx.fillStyle = '#38bdf8';
-      fitText(ctx, T('叠罗汉主塔（分摊误差）', 'Stacked Ant Tower', '不定链 U(Y_j)', 'Indefinite Chain U(Y_j)'), xY, compact ? 24 : 34, W * 0.44);
+      fitText(ctx, T('叠层主塔（分摊误差）', 'Stacked Signal Tower', '不定链 U(Y_j)', 'Indefinite Chain U(Y_j)'), xY, compact ? 24 : 34, W * 0.44);
       ctx.fillStyle = '#f5c451';
       fitText(ctx, T('配重辅助塔', 'Counterweight Tower', '定源 U(X_j)', 'Definite Source U(X_j)'), xX, compact ? 24 : 34, W * 0.42);
 
@@ -1743,16 +2159,16 @@ def render_keynote_html() -> str:
       fitText(
         ctx,
         ok
-          ? T(`高塔层数 x^${sliderAlpha.toFixed(2)} ⇒ 精度达标，守住生死线`, `Height x^${sliderAlpha.toFixed(2)} ⇒ GOLDEN LINE LOCKED`, `m = x^${sliderAlpha.toFixed(2)} ⇒ 临界线锁定`, `m = x^${sliderAlpha.toFixed(2)} ⇒ CRITICAL LINE LOCKED`)
-          : T(`高塔层数 x^${sliderAlpha.toFixed(2)} ⇒ 塔太矮，防线碎裂！`, `Height x^${sliderAlpha.toFixed(2)} ⇒ SHIELD SHATTERED!`, `m = x^${sliderAlpha.toFixed(2)} ⇒ 屏障失守`, `m = x^${sliderAlpha.toFixed(2)} ⇒ BARRIER SHATTERED`),
+          ? T(`叠层高度 x^${sliderAlpha.toFixed(2)} ⇒ 压进抛硬币生死线`, `Stack x^${sliderAlpha.toFixed(2)} ⇒ GOLDEN LINE LOCKED`, `m = x^${sliderAlpha.toFixed(2)} ⇒ 临界线锁定`, `m = x^${sliderAlpha.toFixed(2)} ⇒ CRITICAL LINE LOCKED`)
+          : T(`叠层高度 x^${sliderAlpha.toFixed(2)} ⇒ 叠得太矮，防线碎裂！`, `Stack x^${sliderAlpha.toFixed(2)} ⇒ SHIELD SHATTERED!`, `m = x^${sliderAlpha.toFixed(2)} ⇒ 屏障失守`, `m = x^${sliderAlpha.toFixed(2)} ⇒ BARRIER SHATTERED`),
         W * 0.5, H - (compact ? 42 : 22), W - 20
       );
       ctx.textAlign = 'left';
     }
 
-    // Act 5: Three Crews / Three Titans Mini Canvases
-    function drawAct5(t) {
-      const pA = prepCanvas('c-act5a');
+    // Act 6: Three Heavy Engines Mini Canvases
+    function drawAct6(t) {
+      const pA = prepCanvas('c-act6a');
       if (pA) {
         const { ctx, W, H } = pA; ctx.clearRect(0, 0, W, H);
         ctx.strokeStyle = 'rgba(245,196,81,0.75)'; ctx.lineWidth = 2;
@@ -1766,12 +2182,12 @@ def render_keynote_html() -> str:
         const primes = [2,3,5,7,11,13,17,19,23,29,31,37];
         primes.forEach((pr, idx) => {
           const x = 22 + (idx / (primes.length - 1)) * (W - 44);
-          const h = 28 + ((Math.sin(t * 2.5 + idx) + 1) * 0.5) * (H * 0.42);
+          const h = 26 + ((Math.sin(t * 2.5 + idx) + 1) * 0.5) * (H * 0.42);
           ctx.fillStyle = 'rgba(56,189,248,0.72)';
           ctx.fillRect(x - 4, H - 14 - h, 8, h);
         });
       }
-      const pB = prepCanvas('c-act5b');
+      const pB = prepCanvas('c-act6b');
       if (pB) {
         const { ctx, W, H } = pB; ctx.clearRect(0, 0, W, H);
         const cx = W * 0.5, cy = H * 0.5, maxR = Math.min(W, H) * 0.42;
@@ -1788,7 +2204,7 @@ def render_keynote_html() -> str:
         fitText(ctx, T('覆盖率 ≥ 99.9%（绝不漏风）', 'COVERAGE ≥ 99.9%', 'SPAN ≥ (1 − 4/b²)·dim', 'SPAN ≥ (1 − 4/b²)·dim'), cx, cy + 4, W - 20);
         ctx.textAlign = 'left';
       }
-      const pC = prepCanvas('c-act5c');
+      const pC = prepCanvas('c-act6c');
       if (pC) {
         const { ctx, W, H } = pC; ctx.clearRect(0, 0, W, H);
         const N = 5, pad = 20, cw = (W - pad * 2) / N, ch = (H - pad * 2) / N;
@@ -1807,9 +2223,9 @@ def render_keynote_html() -> str:
       }
     }
 
-    // Act 6: TRUE 3D Rotating 803-Node Proof Nebula + Live Crimson Shockwave Lightning
-    function drawAct6(t) {
-      const p = prepCanvas('c-act6'); if (!p) return;
+    // Act 7: TRUE 3D Rotating 803-Node Proof Nebula + Live Crimson Shockwave Lightning
+    function drawAct7(t) {
+      const p = prepCanvas('c-act7'); if (!p) return;
       const { ctx, W, H } = p;
       ctx.clearRect(0, 0, W, H);
       const rot = t * 0.28;
@@ -1886,57 +2302,6 @@ def render_keynote_html() -> str:
         ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI * 2); ctx.fill();
       }
       ctx.globalAlpha = 1;
-    }
-
-    // Act 7: 4.23x Compression Morph
-    function drawAct7(t) {
-      const p = prepCanvas('c-act7'); if (!p) return;
-      const { ctx, W, H } = p;
-      ctx.clearRect(0, 0, W, H);
-      const compact = W < 480;
-      const morph = (Math.sin(t * 1.15 - 1.2) + 1) * 0.5;
-      const ease = morph * morph * (3 - 2 * morph);
-      const curLines = Math.round(editions.grh.total_lines - ease * editions.lines_saved);
-      const x0 = compact ? 16 : W * 0.12;
-      const barMaxW = W - x0 * 2;
-      const barH = compact ? 34 : 48;
-
-      ctx.fillStyle = 'rgba(56,189,248,0.14)';
-      ctx.strokeStyle = 'rgba(56,189,248,0.4)';
-      ctx.fillRect(x0, H * 0.28, barMaxW, barH);
-      ctx.strokeRect(x0, H * 0.28, barMaxW, barH);
-      ctx.fillStyle = '#bae6fd'; ctx.font = compact ? '700 11px sans-serif' : '700 13px sans-serif';
-      fitText(
-        ctx,
-        T(`详细原版（长篇小说）：${editions.grh.total_lines.toLocaleString()} 行`, `Readable Edition: ${editions.grh.total_lines.toLocaleString()} lines`, `grh/ (可读版): ${editions.grh.total_lines.toLocaleString()} LOC`, `grh/ (Readable): ${editions.grh.total_lines.toLocaleString()} LOC`),
-        x0 + 4, H * 0.28 - 8, barMaxW - 8
-      );
-
-      const curW = barMaxW * (1 - ease * (1 - 1 / editions.compression_ratio));
-      const g = ctx.createLinearGradient(x0, 0, x0 + curW, 0);
-      g.addColorStop(0, '#38bdf8'); g.addColorStop(1, '#f5c451');
-      ctx.fillStyle = g;
-      ctx.fillRect(x0, H * 0.54, curW, barH);
-
-      ctx.fillStyle = '#fef08a'; ctx.font = compact ? '800 12px sans-serif' : '800 14.5px sans-serif';
-      fitText(
-        ctx,
-        T(`正在瘦身：${curLines.toLocaleString()} 行（压缩 ${(editions.grh.total_lines / curLines).toFixed(2)} 倍）`, `Shrinking: ${curLines.toLocaleString()} lines (${(editions.grh.total_lines / curLines).toFixed(2)}×)`, `当前版本: ${curLines.toLocaleString()} LOC (${(editions.grh.total_lines / curLines).toFixed(2)}×)`, `Active Edition: ${curLines.toLocaleString()} LOC (${(editions.grh.total_lines / curLines).toFixed(2)}×)`),
-        x0, H * 0.54 - 9, barMaxW
-      );
-
-      for (let k = 0; k < 5; k++) {
-        const sx = W * (0.30 + k * 0.10), sy = H * 0.12;
-        ctx.fillStyle = '#f5c451';
-        ctx.beginPath(); ctx.arc(sx, sy, (compact ? 4 : 5.5) + Math.sin(t * 3 + k) * 1.2, 0, Math.PI * 2); ctx.fill();
-      }
-      ctx.textAlign = 'center'; ctx.fillStyle = '#34d399'; ctx.font = compact ? '700 11px sans-serif' : '700 12.5px sans-serif';
-      fitText(
-        ctx,
-        T('5 大核心结论完全不变 · 0 处逻辑漏洞', '5 HEADLINE THEOREMS UNCHANGED · 0 LOGIC GAPS', '5 大顶层定理不变 · 0 SORRY · 相同 3 公理', '5 INVARIANT THEOREMS · 0 SORRY · SAME 3 AXIOMS'),
-        W * 0.5, compact ? H - 44 : H * 0.82, W - 24
-      );
-      ctx.textAlign = 'left';
     }
 
     // Act 8: Citations Radial Audit Ring
@@ -2030,12 +2395,18 @@ def render_keynote_html() -> str:
       requestAnimationFrame(tick);
     }
 
-    // Expose deterministic control API for keyboard, embeds, and 1080p MP4 video renderer
+    // Deterministic Control API for keyboard, embeds, tests, and 1080p MP4 video renderer
     window.GRH_KEYNOTE = {
       count: ACT_COUNT,
       goTo,
       setLang: applyLang,
       setMode: applyMode,
+      setPrimeRange: (idx) => {
+        primeStopIdx = Math.max(0, Math.min(PRIME_STOPS.length - 1, Number(idx) || 0));
+        primeSlider.value = String(primeStopIdx);
+        updatePrimeLabUI();
+      },
+      setCancelState,
       triggerCollapse: triggerNebulaCollapse,
       setCinema,
       getAct: () => currentAct,
