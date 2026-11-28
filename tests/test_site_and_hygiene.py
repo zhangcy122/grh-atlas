@@ -55,7 +55,16 @@ def test_compile_static_site_and_cli(tmp_path: Path):
     assert 'style="grid-template-columns: 0.88fr 1.32fr;"' not in keynote_html
     assert "touchstart" in keynote_html and "touchend" in keynote_html
 
-    # Verify Layperson Chinese copy stays completely free of unexplained PhD jargon
+    # Verify documentary narrative arc, interactive intuition labs & takeaway cards
+    assert 'id="prime-coin-slider"' in keynote_html
+    assert 'id="btn-cancel-squeeze"' in keynote_html
+    assert 'id="judge-btns"' in keynote_html
+    assert 'id="btn-copy-takeaways"' in keynote_html
+    assert keynote_html.count('class="takeaway-card"') == 3
+    assert "setPrimeRange:" in keynote_html
+    assert "setCancelState," in keynote_html
+
+    # Verify Layperson Chinese copy stays completely free of unexplained PhD jargon & hollow clichés
     lay_zh_match = re.search(r"layperson:\s*\{\s*zh:\s*\{(.*?)\n\s*\},\s*en:", keynote_html, re.S)
     assert lay_zh_match is not None, "Expected layperson.zh dictionary in Keynote HTML"
     lay_zh_block = lay_zh_match.group(1)
@@ -67,6 +76,18 @@ def test_compile_static_site_and_cli(tmp_path: Path):
     ]
     leaked_jargon = [t for t in forbidden_layperson_jargon if t in lay_zh_block]
     assert leaked_jargon == [], f"Layperson Chinese mode must avoid unexplained jargon: {leaked_jargon}"
+
+    # Verify real historical/2026 drama anchors & forward cliffhanger subtitles (no copy-paste clichés)
+    for anchor in ("1859", "Levent Alpöge", "Claude", "Anthropic", "抛硬币"):
+        assert anchor in lay_zh_block, f"Missing documentary anchor '{anchor}' in layperson.zh"
+    for cliche in ("一句话秒懂：", "比 99% 的人更懂", "恭喜！你已经看懂了全貌", "有人写出了"):
+        assert cliche not in lay_zh_block, f"Forbidden hollow cliché '{cliche}' leaked into layperson.zh"
+    subs = [
+        m.group(1)
+        for m in re.finditer(r"sub[0-8]:\s*'((?:\\'|[^'])*)'", lay_zh_block)
+    ]
+    assert len(subs) == 9
+    assert sum(1 for s in subs if "→" in s) >= 8, "Transition subtitles must pull the narrative forward"
 
     obs_html = (out_dir / "observatory.html").read_text(encoding="utf-8")
     assert "idToIdx.get('New.UpperBound.Objects.Rows')" in obs_html

@@ -108,10 +108,18 @@ async def _capture_frames_async(
 
         for act in range(act_count):
             await page.evaluate(f"window.GRH_KEYNOTE.goTo({act})")
+            if act == 1:
+                await page.evaluate("window.GRH_KEYNOTE.setPrimeRange && window.GRH_KEYNOTE.setPrimeRange(1)")
+            elif act == 4:
+                await page.evaluate("window.GRH_KEYNOTE.setCancelState && window.GRH_KEYNOTE.setCancelState(false)")
             await page.wait_for_timeout(280)
             for f in range(frames_per_act):
-                # Mid-act interactive highlights
-                if act == 6 and f == frames_per_act // 2:
+                # Mid-act interactive highlights across the documentary arc
+                if act == 1 and f == frames_per_act // 2:
+                    await page.evaluate("window.GRH_KEYNOTE.setPrimeRange && window.GRH_KEYNOTE.setPrimeRange(5)")
+                elif act == 4 and f == frames_per_act // 2:
+                    await page.evaluate("window.GRH_KEYNOTE.setCancelState && window.GRH_KEYNOTE.setCancelState(true)")
+                elif act == 7 and f == frames_per_act // 2:
                     await page.evaluate("window.GRH_KEYNOTE.triggerCollapse('New.Spanning.SecondMoment.SpanningTheorem')")
                 out_f = frames_dir / f"frame_{frame_idx:05d}.jpg"
                 await page.screenshot(path=str(out_f), type="jpeg", quality=92, full_page=False)
@@ -135,6 +143,7 @@ def render_keynote_video(
     sec_per_act: float = 4.5,
     lang: str = "en",
     mode: str = "layperson",
+    cdp_url: str | None = "http://127.0.0.1:9222",
 ) -> dict[str, Any]:
     """Render all 10 Acts of `docs/index.html` into a 1080p H.264 MP4 with ambient audio."""
     ffmpeg = shutil.which("ffmpeg")
@@ -163,6 +172,7 @@ def render_keynote_video(
                 sec_per_act=sec_per_act,
                 lang=lang,
                 mode=mode,
+                cdp_url=cdp_url,
             )
         )
         duration = total_frames / float(fps)

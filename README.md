@@ -41,9 +41,9 @@ Reading **477,124 lines** across **803 Lean files** and **23,009 formal declarat
 
 ## Key Features
 
-1. **10-Act Dual-Track Interactive Visual Story (`docs/index.html`)**
-   - **🌱 Layperson Intuitive Mode (default)** explains primes, the $1M Riemann Hypothesis, and the proof's core ideas using everyday physical metaphors (*Lock One Ceiling*, *Weighing an Invisible Ant Inside a 10-Ton Shipping Container*, *Stacked √x Amplifier Tower*, *3D Skyscraper Jenga*, *Robot Referee + 38-Line Contract*) plus a 1-sentence bottom cinema subtitle bar.
-   - **🎓 Expert Math Mode (one-click toggle)** switches seamlessly to full analytic number theory terminology (`star_inequality`, `mainAmount`, `Petersson`, `Selmer`, `p-adic Hodge`) with **EN / 中文 bilingual toggle**, **▶ Play 60s Cinema**, and optional Web Audio harmonic synth.
+1. **10-Act Interactive Documentary Story (`docs/index.html`)**
+   - **🎬 Documentary Story Mode (default)** follows the real 167-year investigative arc — from Bernhard Riemann's 1859 8-page paper in Berlin to Levent Alpöge & Anthropic/Claude's 2026 477,124-line machine-checked proof — paired with forward-pulling cliffhanger subtitles and hands-on intuition labs: a live in-browser Sieve of Eratosthenes (*Prime Fair Coin-Flip ±√x Corridor*), an interactive *Cancel 10,000 from Both Sides* squeeze button, a *√x Paper-Stacking* slider, a 3D rotating 803-file collapse tower, an interactive *Why No $1M Prize Yet?* reviewer check, and 3 dinner-table takeaway cards.
+   - **🎓 Expert Math Mode (one-click toggle)** switches seamlessly to full analytic number theory terminology (`star_inequality`, `mainAmount`, `Petersson`, `Selmer`, `p-adic Hodge`) with **EN / 中文 bilingual toggle**, **▶ Play 60s Cinema**, mobile touch-swipe responsiveness, and optional Web Audio harmonic synth.
 2. **Deep Observatory Console (`docs/observatory.html`)**
    - Full 803-module search, domain filtering, 53-layer dependency collapse simulator, verbatim 38-line TCB viewer, Top 20 load-bearing hubs, and filterable 228-citation ledger (`REFERENCES.md`).
 3. **1080p MP4 Cinema Video Renderer (`python3 -m grh_atlas render-video`)**
