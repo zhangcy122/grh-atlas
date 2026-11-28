@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>GRH Atlas — 10-Act Visual Story for the 477k-Line Lean 4 Proof of GRH</title>
   <meta name="description" content="A 10-act cinematic visual story & 3D proof observatory explaining the 477,124-line Lean 4 proof of the Generalized Riemann Hypothesis — in both plain-language Layperson Mode and full Expert Mode." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2303050c'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2338bdf8' stroke-width='2.5' opacity='0.55'/%3E%3Cpath d='M32 10l4.5 17.5L54 32l-17.5 4.5L32 54l-4.5-17.5L10 32l17.5-4.5z' fill='%23f5c451'/%3E%3C/svg%3E" />
@@ -56,19 +56,23 @@
     .brand {
       display: inline-flex; align-items: center; gap: 10px;
       font-family: var(--mono); font-size: 12px; letter-spacing: 0.16em; font-weight: 700;
-      color: var(--gold); text-transform: uppercase;
+      color: var(--gold); text-transform: uppercase; white-space: nowrap; flex-shrink: 0;
     }
+    .brand-short { display: none; }
     .brand-orb {
-      width: 10px; height: 10px; border-radius: 50%; background: var(--gold);
+      width: 10px; height: 10px; border-radius: 50%; background: var(--gold); flex-shrink: 0;
       box-shadow: 0 0 14px var(--gold), 0 0 28px rgba(245,196,81,0.5);
     }
-    .top-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .top-controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; justify-content: flex-end; }
+    .primary-controls, .secondary-controls { display: contents; }
+    .pill.mobile-more-btn { display: none; }
+    .bottom-chrome { display: contents; }
     .pill {
       display: inline-flex; align-items: center; gap: 6px; padding: 7px 13px;
       border-radius: 999px; font-size: 12px; font-weight: 600; cursor: pointer;
       background: rgba(15, 23, 42, 0.76); border: 1px solid var(--border);
       color: var(--text-1); backdrop-filter: blur(12px); text-decoration: none;
-      transition: all 0.18s ease;
+      transition: all 0.18s ease; white-space: nowrap;
     }
     .pill:hover { border-color: rgba(56,189,248,0.55); color: #fff; background: rgba(30,41,59,0.88); }
     .pill-mode {
@@ -88,7 +92,7 @@
     }
 
     /* Slide Stage */
-    .deck { position: relative; width: 100vw; height: 100vh; z-index: 10; }
+    .deck { position: relative; width: 100vw; height: 100vh; height: 100dvh; z-index: 10; }
     .slide {
       position: absolute; inset: 0;
       display: flex; align-items: center; justify-content: center;
@@ -104,16 +108,18 @@
       width: 100%; max-width: 1380px; height: 100%; max-height: 700px;
       display: grid; grid-template-columns: 1.02fr 1.18fr; gap: 38px; align-items: center;
     }
+    .stage-grid > * { min-width: 0; }
+    .stage-grid-nebula { grid-template-columns: 0.88fr 1.32fr; }
     .stage-center {
-      width: 100%; max-width: 1320px; height: 100%; max-height: 700px;
+      width: 100%; max-width: 1320px; height: 100%; max-height: 700px; min-width: 0;
       display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
       position: relative;
     }
     @media (max-width: 960px) {
-      .stage-grid { grid-template-columns: 1fr; gap: 18px; overflow-y: auto; }
+      .stage-grid, .stage-grid-nebula { grid-template-columns: 1fr; gap: 18px; overflow-y: auto; }
       .slide { padding: 68px 20px 128px; }
     }
-    @media (max-height: 740px) {
+    @media (max-height: 740px) and (min-width: 769px) {
       .topbar { padding: 10px 22px; }
       .slide { padding: 58px 4vw 104px; }
       .stage-grid { gap: 24px; max-height: 490px; }
@@ -299,20 +305,181 @@
     .act-counter {
       font-family: var(--mono); font-size: 12px; color: var(--text-2); min-width: 58px; text-align: right;
     }
+
+    /* Mobile Responsive Shell (placed last so media rules override desktop chrome cleanly) */
+    @media (max-width: 768px) {
+      html, body { height: 100dvh; overflow: hidden; }
+      body { display: flex; flex-direction: column; }
+      .topbar {
+        position: relative; flex-shrink: 0; z-index: 50;
+        padding: calc(8px + env(safe-area-inset-top)) 12px 8px;
+        gap: 8px; flex-wrap: nowrap;
+        background: rgba(3, 5, 12, 0.92);
+        border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+        backdrop-filter: blur(14px);
+      }
+      .brand { font-size: 11px; letter-spacing: 0.1em; gap: 7px; }
+      .brand-full { display: none; }
+      .brand-short { display: inline; }
+      .top-controls { flex-wrap: nowrap; gap: 6px; }
+      .primary-controls { display: inline-flex; align-items: center; gap: 6px; }
+      .pill { padding: 6px 10px; font-size: 11.5px; gap: 4px; }
+      .pill.mobile-more-btn {
+        display: inline-flex; align-items: center; justify-content: center;
+        min-width: 34px; padding: 6px 9px; font-size: 15px; line-height: 1;
+      }
+      .secondary-controls {
+        display: none;
+        position: fixed;
+        top: calc(52px + env(safe-area-inset-top));
+        right: 12px;
+        width: min(260px, calc(100vw - 24px));
+        padding: 10px;
+        border-radius: 14px;
+        background: rgba(6, 11, 24, 0.96);
+        border: 1px solid rgba(245, 196, 81, 0.34);
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.72);
+        backdrop-filter: blur(16px);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+        z-index: 60;
+      }
+      .secondary-controls.open { display: flex; }
+      .secondary-controls .pill {
+        width: 100%; justify-content: flex-start; padding: 9px 12px; font-size: 12.5px;
+      }
+
+      .deck {
+        flex: 1; min-height: 0; width: 100%; height: auto;
+        position: relative; z-index: 10;
+      }
+      .slide {
+        position: absolute; inset: 0;
+        display: block;
+        overflow-y: auto; overflow-x: hidden;
+        -webkit-overflow-scrolling: touch;
+        padding: 12px 14px 18px;
+        transform: translateY(14px);
+      }
+      .slide.active { transform: translateY(0); }
+      .stage-grid, .stage-grid-nebula, .stage-center {
+        height: auto; max-height: none; width: 100%; max-width: 100%;
+        overflow: visible; align-items: stretch;
+      }
+      .stage-grid, .stage-grid-nebula {
+        grid-template-columns: 1fr; gap: 14px;
+      }
+      .stage-center {
+        justify-content: flex-start;
+      }
+      .act-tag { font-size: 10.5px; letter-spacing: 0.12em; margin-bottom: 8px; }
+      .act-tag::before { width: 14px; }
+      .headline { font-size: clamp(24px, 6.8vw, 34px); line-height: 1.18; }
+      .headline-sm { font-size: clamp(21px, 6vw, 29px); line-height: 1.22; }
+      .lead { font-size: 13.8px; line-height: 1.62; margin-top: 10px; max-width: 100%; }
+      .math-plaque {
+        margin-top: 12px; padding: 10px 12px; font-size: 12px; line-height: 1.55;
+        overflow-wrap: anywhere;
+      }
+      .cite-pin { margin-top: 8px; font-size: 11px; overflow-wrap: anywhere; }
+
+      .hero-canvas-bg { border-radius: 16px; }
+      .hero-foreground {
+        margin-top: 26px; padding: 18px 14px 16px; border-radius: 16px; width: 100%;
+      }
+      .hero-metrics {
+        display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px;
+        margin-top: 16px; width: 100%;
+      }
+      .hm-item {
+        background: rgba(8, 14, 30, 0.72);
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        border-radius: 12px; padding: 10px 8px;
+      }
+      .hm-item .v { font-size: 22px; }
+      .hm-item .k { font-size: 10.5px; letter-spacing: 0.05em; }
+
+      .viz-frame {
+        min-height: 240px; height: 260px; max-height: 300px; border-radius: 14px;
+      }
+      .viz-frame-nebula { min-height: 280px; height: 310px; max-height: 340px; }
+      .viz-caption {
+        bottom: 8px; left: 8px; right: 8px;
+        flex-direction: column; align-items: flex-start; gap: 2px;
+        font-size: 10px; line-height: 1.35;
+        background: rgba(3, 5, 12, 0.72); padding: 5px 8px; border-radius: 8px;
+      }
+
+      .slider-panel { margin-top: 12px; padding: 11px 12px; }
+      .slider-row { font-size: 11.5px; gap: 8px; flex-wrap: wrap; }
+      .preset-row { margin-top: 10px; gap: 6px; }
+      .p-chip { font-size: 11px; padding: 6px 10px; }
+      .tcb-pre { max-height: 180px; font-size: 11px; padding: 10px; max-width: 100%; }
+
+      .triptych { gap: 12px; margin-top: 12px; }
+      .titan-card { padding: 12px; border-radius: 14px; }
+      .titan-viz { height: 155px; }
+      .titan-title { font-size: 14.5px; }
+      .titan-sub { font-size: 12.5px; }
+
+      .cta-row {
+        display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px;
+        margin-top: 16px; width: 100%;
+      }
+      .cta-btn {
+        justify-content: center; text-align: center; padding: 10px 10px;
+        font-size: 12.5px; border-radius: 10px; width: 100%;
+      }
+      .cta-primary, .cta-cyan { grid-column: 1 / -1; }
+
+      .bottom-chrome {
+        display: flex; flex-direction: column; gap: 7px;
+        position: relative; flex-shrink: 0; z-index: 40;
+        padding: 7px 12px calc(10px + env(safe-area-inset-bottom));
+        background: linear-gradient(180deg, rgba(3, 5, 12, 0.86) 0%, rgba(3, 5, 12, 0.98) 32%);
+        border-top: 1px solid rgba(148, 163, 184, 0.14);
+        backdrop-filter: blur(14px);
+      }
+      .cinema-subtitle {
+        position: static; transform: none; width: 100%;
+        padding: 7px 10px; border-radius: 10px; gap: 8px;
+        font-size: 11.8px; line-height: 1.4;
+        text-align: left; justify-content: flex-start;
+        box-shadow: none;
+      }
+      .sub-dot { width: 6px; height: 6px; }
+      .director-bar {
+        position: static; padding: 0; background: none; gap: 10px;
+      }
+      .nav-btn { width: 32px; height: 32px; font-size: 14px; }
+      .segments { gap: 4px; }
+      .seg { height: 4px; }
+      .act-counter { font-size: 11px; min-width: 44px; }
+    }
   </style>
 </head>
 <body>
   <canvas id="bg-stars"></canvas>
 
   <header class="topbar">
-    <div class="brand"><span class="brand-orb"></span> <span data-i18n="brand">GRH ATLAS · VISUAL STORY</span></div>
+    <div class="brand">
+      <span class="brand-orb"></span>
+      <span class="brand-full" data-i18n="brand">GRH ATLAS · VISUAL STORY</span>
+      <span class="brand-short">GRH ATLAS</span>
+    </div>
     <div class="top-controls">
-      <button class="pill pill-mode" id="btn-mode">🌱 Layperson Mode</button>
-      <button class="pill" id="btn-lang">切换中文</button>
-      <button class="pill" id="btn-sound">🔇 Sound Off</button>
-      <button class="pill pill-gold" id="btn-cinema">▶ Play 60s Cinema</button>
-      <a class="pill" id="btn-top-mp4" href="media/grh-atlas-cinema-1080p.mp4" download="grh-atlas-cinema-1080p.mp4" data-i18n="btn_dl_mp4">⬇ 1080p MP4</a>
-      <a class="pill" href="observatory.html" data-i18n="btn_obs">Deep Observatory ↗</a>
+      <div class="primary-controls">
+        <button class="pill pill-mode" id="btn-mode">🌱 Layperson Mode</button>
+        <button class="pill" id="btn-lang">切换中文</button>
+        <button class="pill mobile-more-btn" id="btn-more-mobile" aria-expanded="false" aria-controls="top-more-drawer" aria-label="More options">⋯</button>
+      </div>
+      <div class="secondary-controls" id="top-more-drawer">
+        <button class="pill" id="btn-sound">🔇 Sound Off</button>
+        <button class="pill pill-gold" id="btn-cinema">▶ Play 60s Cinema</button>
+        <a class="pill" id="btn-top-mp4" href="media/grh-atlas-cinema-1080p.mp4" download="grh-atlas-cinema-1080p.mp4" data-i18n="btn_dl_mp4">⬇ 1080p MP4</a>
+        <a class="pill" href="observatory.html" data-i18n="btn_obs">Deep Observatory ↗</a>
+      </div>
     </div>
   </header>
 
@@ -460,7 +627,7 @@
 
     <!-- ACT 7: 3D SKYSCRAPER JENGA TEST -->
     <section class="slide" data-act="6">
-      <div class="stage-grid" style="grid-template-columns: 0.88fr 1.32fr;">
+      <div class="stage-grid stage-grid-nebula">
         <div>
           <div class="act-tag" data-i18n="a7_tag">ACT 07 · 3D SKYSCRAPER JENGA</div>
           <h2 class="headline-sm" data-i18n="a7_h1">Pull One Pillar.<br/>Watch the 3D Tower Collapse.</h2>
@@ -478,7 +645,7 @@
             Loading 3D collapse telemetry...
           </div>
         </div>
-        <div class="viz-frame" style="max-height:580px;">
+        <div class="viz-frame viz-frame-nebula" style="max-height:580px;">
           <canvas id="c-act6"></canvas>
           <div class="viz-caption"><span data-i18n="a7_cap_l">3D ROTATING TOWER · 803 REAL FILES · 1,733 LINKS</span><span data-i18n="a7_cap_r">GOLD BOLT = FASTEST CRACK TO THE ROOF</span></div>
         </div>
@@ -547,17 +714,19 @@
     </section>
   </main>
 
-  <div class="cinema-subtitle" id="cinema-subtitle" aria-live="polite">
-    <span class="sub-dot"></span>
-    <span id="cinema-subtitle-text"></span>
-  </div>
+  <div class="bottom-chrome">
+    <div class="cinema-subtitle" id="cinema-subtitle" aria-live="polite">
+      <span class="sub-dot"></span>
+      <span id="cinema-subtitle-text"></span>
+    </div>
 
-  <footer class="director-bar">
-    <button class="nav-btn" id="btn-prev" aria-label="Previous Act">←</button>
-    <div class="segments" id="segments"></div>
-    <div class="act-counter" id="act-counter">01 / 10</div>
-    <button class="nav-btn" id="btn-next" aria-label="Next Act">→</button>
-  </footer>
+    <footer class="director-bar">
+      <button class="nav-btn" id="btn-prev" aria-label="Previous Act">←</button>
+      <div class="segments" id="segments"></div>
+      <div class="act-counter" id="act-counter">01 / 10</div>
+      <button class="nav-btn" id="btn-next" aria-label="Next Act">→</button>
+    </footer>
+  </div>
 
   <script src="data/atlas.js"></script>
   <script>
@@ -943,14 +1112,21 @@
         const k = el.dataset.i18n;
         if (dict[k]) el.innerHTML = dict[k];
       });
+      const isCompactNav = window.innerWidth <= 768;
       const modeBtn = document.getElementById('btn-mode');
       modeBtn.classList.toggle('expert', mode === 'expert');
       if (mode === 'layperson') {
-        modeBtn.textContent = lang === 'zh' ? '🌱 小白直觉版 · 切专家' : '🌱 Layperson · Switch Expert';
+        modeBtn.textContent = isCompactNav
+          ? (lang === 'zh' ? '🌱 小白·切专家' : '🌱 Layperson')
+          : (lang === 'zh' ? '🌱 小白直觉版 · 切专家' : '🌱 Layperson · Switch Expert');
       } else {
-        modeBtn.textContent = lang === 'zh' ? '🎓 数学专家版 · 切小白' : '🎓 Expert · Switch Layperson';
+        modeBtn.textContent = isCompactNav
+          ? (lang === 'zh' ? '🎓 专家·切小白' : '🎓 Expert')
+          : (lang === 'zh' ? '🎓 数学专家版 · 切小白' : '🎓 Expert · Switch Layperson');
       }
-      document.getElementById('btn-lang').textContent = lang === 'en' ? '切换中文' : 'Switch EN';
+      document.getElementById('btn-lang').textContent = isCompactNav
+        ? (lang === 'en' ? '中文' : 'EN')
+        : (lang === 'en' ? '切换中文' : 'Switch EN');
       document.getElementById('btn-sound').textContent = soundOn
         ? (lang === 'zh' ? '🔊 音效已开' : '🔊 Sound On')
         : (lang === 'zh' ? '🔇 音效已关' : '🔇 Sound Off');
@@ -1021,10 +1197,41 @@
     const segEls = Array.from(segWrap.querySelectorAll('.seg'));
     segEls.forEach(s => s.addEventListener('click', () => goTo(Number(s.dataset.seg))));
 
+    const moreBtn = document.getElementById('btn-more-mobile');
+    const moreDrawer = document.getElementById('top-more-drawer');
+    function setMoreDrawer(open) {
+      if (!moreBtn || !moreDrawer) return;
+      moreDrawer.classList.toggle('open', open);
+      moreBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+    if (moreBtn && moreDrawer) {
+      moreBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        setMoreDrawer(!moreDrawer.classList.contains('open'));
+      });
+      moreDrawer.addEventListener('click', (e) => {
+        if (e.target.closest('button, a')) setMoreDrawer(false);
+      });
+      document.addEventListener('click', (e) => {
+        if (moreDrawer.classList.contains('open') && !moreDrawer.contains(e.target) && e.target !== moreBtn) {
+          setMoreDrawer(false);
+        }
+      });
+    }
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 768) setMoreDrawer(false);
+      applyCopy();
+    });
+
     function goTo(idx) {
       currentAct = (idx + ACT_COUNT) % ACT_COUNT;
       actStartTime = performance.now();
-      slides.forEach((s, i) => s.classList.toggle('active', i === currentAct));
+      setMoreDrawer(false);
+      slides.forEach((s, i) => {
+        const active = i === currentAct;
+        s.classList.toggle('active', active);
+        if (active) s.scrollTop = 0;
+      });
       segEls.forEach((s, i) => {
         s.classList.toggle('done', i < currentAct);
         const fill = s.querySelector('.seg-fill');
@@ -1055,6 +1262,26 @@
       else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { setCinema(false); goTo(currentAct - 1); }
       else if (e.key === ' ') { e.preventDefault(); setCinema(!cinemaPlaying); }
     });
+
+    // Mobile Horizontal Touch Swipe Navigation (ignores sliders, buttons, and scrollable code blocks)
+    const deckEl = document.getElementById('deck');
+    let touchStartX = 0, touchStartY = 0, touchIgnore = false;
+    deckEl.addEventListener('touchstart', (e) => {
+      if (!e.touches || e.touches.length !== 1) { touchIgnore = true; return; }
+      const target = e.target;
+      touchIgnore = Boolean(target && target.closest('input, button, a, pre, .secondary-controls'));
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+    deckEl.addEventListener('touchend', (e) => {
+      if (touchIgnore || !e.changedTouches || e.changedTouches.length !== 1) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      if (Math.abs(dx) >= 48 && Math.abs(dx) > Math.abs(dy) * 1.35) {
+        setCinema(false);
+        goTo(dx < 0 ? currentAct + 1 : currentAct - 1);
+      }
+    }, { passive: true });
 
     // Act 5 Slider State
     let sliderAlpha = 0.50;
@@ -1169,6 +1396,11 @@
       return { ctx, W: rect.width, H: rect.height };
     }
 
+    function fitText(ctx, text, x, y, maxW) {
+      if (maxW && maxW > 24) ctx.fillText(text, x, y, maxW);
+      else ctx.fillText(text, x, y);
+    }
+
     const ZETA_ZEROS = [14.1347, 21.0220, 25.0109, 30.4249, 32.9351, 37.5862, 40.9187, 43.3271, 48.0052, 49.7738];
 
     // Act 0: Critical Line + Animated Zeta Spiral & Zero Pulses
@@ -1177,6 +1409,7 @@
       const { ctx, W, H } = p;
       ctx.clearRect(0, 0, W, H);
       const cx = W * 0.5, cy = H * 0.52;
+      const compact = W < 520;
 
       ctx.strokeStyle = 'rgba(56,189,248,0.06)';
       ctx.lineWidth = 1;
@@ -1223,17 +1456,23 @@
         ctx.strokeStyle = `rgba(245,196,81,${0.45 * (1 - pulse)})`;
         ctx.lineWidth = 1.5;
         ctx.beginPath(); ctx.arc(cx, y, 6 + pulse * 22, 0, Math.PI * 2); ctx.stroke();
-        if (mode === 'expert' && idx % 2 === 0) {
+        if (mode === 'expert' && idx % 2 === 0 && !compact) {
           ctx.fillStyle = 'rgba(245,196,81,0.55)';
           ctx.font = '11px ui-monospace, monospace';
-          ctx.fillText(`½ + ${z.toFixed(2)}i`, cx + 16, y + 4);
+          fitText(ctx, `½ + ${z.toFixed(2)}i`, cx + 16, y + 4, W - cx - 24);
         }
       });
 
       if (mode === 'layperson') {
-        ctx.fillStyle = 'rgba(245,196,81,0.75)';
-        ctx.font = '700 12px sans-serif';
-        ctx.fillText(T('◀ 黄金平衡轴（所有素数节奏必须精准对齐）', '◀ GOLDEN BALANCE LINE (PRIME RHYTHM AXIS)', '', ''), cx + 16, 26);
+        ctx.fillStyle = 'rgba(245,196,81,0.82)';
+        ctx.font = compact ? '700 10.5px sans-serif' : '700 12px sans-serif';
+        if (compact) {
+          ctx.textAlign = 'center';
+          fitText(ctx, T('◆ 黄金平衡轴（所有素数节奏精准对齐）', '◆ GOLDEN BALANCE LINE (PRIME AXIS)', '', ''), cx, 20, W - 24);
+          ctx.textAlign = 'left';
+        } else {
+          fitText(ctx, T('◀ 黄金平衡轴（所有素数节奏必须精准对齐）', '◀ GOLDEN BALANCE LINE (PRIME RHYTHM AXIS)', '', ''), cx + 16, 26, W - cx - 28);
+        }
       }
     }
 
@@ -1242,7 +1481,8 @@
       const p = prepCanvas('c-act1'); if (!p) return;
       const { ctx, W, H } = p;
       ctx.clearRect(0, 0, W, H);
-      const padT = 54, padB = 46;
+      const compact = W < 480;
+      const padT = compact ? 42 : 54, padB = compact ? 42 : 46;
 
       const triGrad = ctx.createLinearGradient(W/2, padT, W/2, H - padB);
       triGrad.addColorStop(0, 'rgba(245,196,81,0.22)');
@@ -1270,16 +1510,17 @@
         ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
       }
 
-      const glowR = 16 + Math.sin(t * 3) * 4;
+      const glowR = (compact ? 12 : 16) + Math.sin(t * 3) * 3.5;
       ctx.strokeStyle = 'rgba(245,196,81,0.85)';
       ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(W * 0.5, padT, glowR, 0, Math.PI * 2); ctx.stroke();
       ctx.fillStyle = '#fef08a';
-      ctx.font = '700 12.5px sans-serif';
+      ctx.font = compact ? '700 11px sans-serif' : '700 12.5px sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(
+      fitText(
+        ctx,
         T('顶层 38 行合同（人类只需核对这里）', 'TOP 38-LINE CONTRACT (HUMANS AUDIT HERE)', '38 行 TCB (Statements + Main)', '38-LINE TCB (Statements + Main)'),
-        W * 0.5, padT - 24
+        W * 0.5, padT - (compact ? 18 : 24), W - 20
       );
       ctx.textAlign = 'left';
     }
@@ -1289,9 +1530,11 @@
       const p = prepCanvas('c-act2'); if (!p) return;
       const { ctx, W, H } = p;
       ctx.clearRect(0, 0, W, H);
-      const midX = W * 0.56;
+      const compact = W < 480;
+      const midX = W * (compact ? 0.54 : 0.56);
 
-      const lx0 = 28, lx1 = midX - 20, lyMid = H * 0.54;
+      const lx0 = compact ? 14 : 28, lx1 = midX - (compact ? 10 : 20), lyMid = H * 0.52;
+      const envScale = Math.min(122, H * 0.34);
       ctx.strokeStyle = 'rgba(148,163,184,0.22)';
       ctx.beginPath(); ctx.moveTo(lx0, lyMid); ctx.lineTo(lx1, lyMid); ctx.stroke();
 
@@ -1299,56 +1542,62 @@
       for (let i = 0; i <= 120; i++) {
         const f = i / 120;
         const x = lx0 + f * (lx1 - lx0);
-        const env = 122 / Math.pow(1 + f * 6.5, 0.52);
+        const env = envScale / Math.pow(1 + f * 6.5, 0.52);
         const y = lyMid - env;
         if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
       ctx.strokeStyle = '#f5c451';
-      ctx.lineWidth = 2.6;
+      ctx.lineWidth = 2.4;
       ctx.stroke();
 
       ctx.beginPath();
       for (let i = 0; i <= 160; i++) {
         const f = i / 160;
         const x = lx0 + f * (lx1 - lx0);
-        const env = 112 / Math.pow(1 + f * 6.5, 0.52);
+        const env = (envScale * 0.92) / Math.pow(1 + f * 6.5, 0.52);
         const osc = Math.sin(f * 24 - t * 2.5) * 0.45 + Math.cos(f * 53 + t * 1.4) * 0.35 - 0.15;
         const val = Math.min(env * 0.88, osc * env);
         const y = lyMid - val;
         if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
       }
       ctx.strokeStyle = '#38bdf8';
-      ctx.lineWidth = 2;
+      ctx.lineWidth = 1.9;
       ctx.stroke();
 
-      ctx.fillStyle = '#f5c451'; ctx.font = '700 12px sans-serif';
-      ctx.fillText(T('金色天花板铁笼（绝不超标）', 'Golden Upper Ceiling', '单侧上界: x^(-1/2 + ε)', 'Upper Bound: x^(-1/2 + ε)'), lx0 + 8, lyMid - 128);
+      const leftMaxW = Math.max(80, lx1 - lx0 - 6);
+      ctx.fillStyle = '#f5c451'; ctx.font = compact ? '700 10.5px sans-serif' : '700 12px sans-serif';
+      fitText(ctx, T('金色天花板（绝不超标）', 'Golden Upper Ceiling', '单侧上界: x^(-1/2 + ε)', 'Upper Bound: x^(-1/2 + ε)'), lx0 + 4, Math.max(22, lyMid - envScale - 8), leftMaxW);
       ctx.fillStyle = '#38bdf8';
-      ctx.fillText(T('素数波动曲线', 'Prime Wobble Curve', '素数余项 R_q0(x)', 'Prime Remainder R_q0(x)'), lx0 + 8, lyMid + 105);
+      fitText(ctx, T('素数波动曲线', 'Prime Wobble Curve', '素数余项 R_q0(x)', 'Prime Remainder R_q0(x)'), lx0 + 4, Math.min(H - 54, lyMid + envScale * 0.72), leftMaxW);
 
-      const rxLine = midX + (W - midX) * 0.34;
+      const rxLine = midX + (W - midX) * (compact ? 0.16 : 0.34);
+      const rightPad = compact ? 12 : 22;
+      const rightW = Math.max(40, W - rxLine - rightPad);
+      const topBox = compact ? 24 : 36;
+      const botBox = compact ? H - 54 : H - 48;
       ctx.fillStyle = 'rgba(52,211,153,0.06)';
-      ctx.fillRect(rxLine, 36, W - rxLine - 22, H - 84);
+      ctx.fillRect(rxLine, topBox, rightW, botBox - topBox);
       ctx.strokeStyle = '#f5c451'; ctx.lineWidth = 2;
-      ctx.beginPath(); ctx.moveTo(rxLine, 36); ctx.lineTo(rxLine, H - 48); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(rxLine, topBox); ctx.lineTo(rxLine, botBox); ctx.stroke();
 
-      ctx.fillStyle = '#34d399'; ctx.font = '700 11.5px sans-serif';
-      ctx.fillText(T('禁区：反例幽灵清零', 'GHOST-FREE ZONE', '零点清零: Re(s) > 1/2', 'ZERO-FREE: Re(s) > 1/2'), rxLine + 12, 58);
+      ctx.fillStyle = '#34d399'; ctx.font = compact ? '700 10px sans-serif' : '700 11.5px sans-serif';
+      fitText(ctx, T('禁区：幽灵清零', 'GHOST-FREE ZONE', '零点清零 Re>1/2', 'ZERO-FREE Re>1/2'), rxLine + 8, topBox + 18, rightW - 12);
 
       for (let k = 0; k < 5; k++) {
         const cycle = (t * 0.55 + k * 0.21) % 1;
-        const zx = rxLine + 32 + k * 22 + cycle * 38;
-        const zy = 95 + k * ((H - 175) / 4);
+        const spanX = Math.max(20, rightW - 24);
+        const zx = rxLine + 14 + ((k * 0.16 + cycle * 0.35) % 0.88) * spanX;
+        const zy = topBox + 36 + k * ((botBox - topBox - 52) / 4);
         const alpha = Math.max(0, 1 - cycle * 1.45);
         if (alpha > 0.02) {
           ctx.strokeStyle = `rgba(244,63,94,${alpha})`;
-          ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.arc(zx, zy, 5 + cycle * 22, 0, Math.PI * 2); ctx.stroke();
+          ctx.lineWidth = 1.8;
+          ctx.beginPath(); ctx.arc(zx, zy, 4 + cycle * (compact ? 14 : 22), 0, Math.PI * 2); ctx.stroke();
           ctx.fillStyle = `rgba(244,63,94,${alpha})`;
-          ctx.beginPath(); ctx.arc(zx, zy, 4 * alpha, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(zx, zy, 3.6 * alpha, 0, Math.PI * 2); ctx.fill();
         }
         ctx.fillStyle = '#f5c451';
-        ctx.beginPath(); ctx.arc(rxLine, zy, 4.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(rxLine, zy, 4, 0, Math.PI * 2); ctx.fill();
       }
     }
 
@@ -1357,68 +1606,78 @@
       const p = prepCanvas('c-act3'); if (!p) return;
       const { ctx, W, H } = p;
       ctx.clearRect(0, 0, W, H);
+      const compact = W < 480;
       const cycle = (t * 0.34) % 1;
       const squeeze = cycle < 0.55 ? (cycle / 0.55) : (cycle < 0.8 ? 1.0 : Math.max(0, 1 - (cycle - 0.8) / 0.2));
       const ease = squeeze * squeeze * (3 - 2 * squeeze);
       const flash = (cycle >= 0.52 && cycle <= 0.72) ? Math.sin(((cycle - 0.52) / 0.20) * Math.PI) : 0;
 
-      const bx = W * 0.12, bw = W * 0.76;
-      const topY = 58 + ease * (H * 0.23);
-      const botY = H - 72 - ease * (H * 0.23);
+      const bx = compact ? 14 : W * 0.12, bw = compact ? W - 28 : W * 0.76;
+      const topBase = compact ? 44 : 58;
+      const botBase = H - (compact ? 64 : 72);
+      const travel = compact ? H * 0.17 : H * 0.23;
+      const topY = topBase + ease * travel;
+      const botY = botBase - ease * travel;
 
       // Upper Piston
       ctx.fillStyle = 'rgba(56,189,248,0.18)';
-      ctx.fillRect(bx, 22, bw, topY - 22);
+      ctx.fillRect(bx, 16, bw, Math.max(12, topY - 16));
       ctx.strokeStyle = '#38bdf8'; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(bx, topY); ctx.lineTo(bx + bw, topY); ctx.stroke();
-      ctx.fillStyle = '#bae6fd'; ctx.font = '700 13px sans-serif';
-      ctx.fillText(
-        T('▼ 压顶铁板 (A+B队)：10 吨集装箱 − 蚂蚁重量', '▼ TOP PRESS (CREWS A+B): 10-TON BOX − ANT WEIGHT', '▼ 定理 A + B（上界）：mainAmount − (n/d)·m·rem', '▼ THEOREM A + B (UPPER): mainAmount − (n/d)·m·rem'),
-        bx + 12, topY - 12
+      ctx.fillStyle = '#bae6fd'; ctx.font = compact ? '700 11px sans-serif' : '700 13px sans-serif';
+      fitText(
+        ctx,
+        T('▼ 压顶铁板 (A+B队)：10 吨集装箱 − 蚂蚁重量', '▼ TOP PRESS (A+B): 10-TON BOX − ANT WEIGHT', '▼ 定理 A + B（上界）：mainAmount − (n/d)·m·rem', '▼ THEOREM A + B (UPPER): mainAmount − (n/d)·m·rem'),
+        bx + 8, topY - 10, bw - 16
       );
 
       // Lower Piston
       ctx.fillStyle = 'rgba(245,196,81,0.16)';
-      ctx.fillRect(bx, botY, bw, H - 36 - botY);
+      ctx.fillRect(bx, botY, bw, Math.max(12, H - (compact ? 42 : 36) - botY));
       ctx.strokeStyle = '#f5c451'; ctx.lineWidth = 3;
       ctx.beginPath(); ctx.moveTo(bx, botY); ctx.lineTo(bx + bw, botY); ctx.stroke();
-      ctx.fillStyle = '#fde68a'; ctx.font = '700 13px sans-serif';
-      ctx.fillText(
-        T('▲ 托底千斤顶 (C队)：10 吨集装箱 − 少量损耗', '▲ BOTTOM JACK (CREW C): 10-TON BOX − SMALL LOSS', '▲ 定理 C（下界）：mainAmount − 3·loss', '▲ THEOREM C (LOWER): mainAmount − 3·loss'),
-        bx + 12, botY + 24
+      ctx.fillStyle = '#fde68a'; ctx.font = compact ? '700 11px sans-serif' : '700 13px sans-serif';
+      fitText(
+        ctx,
+        T('▲ 托底千斤顶 (C队)：10 吨集装箱 − 少量损耗', '▲ BOTTOM JACK (C): 10-TON BOX − SMALL LOSS', '▲ 定理 C（下界）：mainAmount − 3·loss', '▲ THEOREM C (LOWER): mainAmount − 3·loss'),
+        bx + 8, botY + (compact ? 18 : 24), bw - 16
       );
 
       // Center Box
       const midY = (topY + botY) * 0.5;
-      const boxH = Math.max(46, botY - topY - 18);
+      const boxPad = compact ? 10 : 22;
+      const boxH = Math.max(compact ? 38 : 46, botY - topY - 14);
       ctx.fillStyle = `rgba(129,140,248,${0.22 + flash * 0.35})`;
       ctx.strokeStyle = flash > 0.2 ? '#ffffff' : '#818cf8';
       ctx.lineWidth = 2;
-      ctx.fillRect(bx + 22, midY - boxH * 0.5, bw - 44, boxH);
-      ctx.strokeRect(bx + 22, midY - boxH * 0.5, bw - 44, boxH);
+      ctx.fillRect(bx + boxPad, midY - boxH * 0.5, bw - boxPad * 2, boxH);
+      ctx.strokeRect(bx + boxPad, midY - boxH * 0.5, bw - boxPad * 2, boxH);
 
       ctx.strokeStyle = 'rgba(255,255,255,0.14)'; ctx.lineWidth = 1;
       for (let gx = 1; gx < 8; gx++) {
-        const lx = bx + 22 + gx * ((bw - 44) / 8);
+        const lx = bx + boxPad + gx * ((bw - boxPad * 2) / 8);
         ctx.beginPath(); ctx.moveTo(lx, midY - boxH * 0.5); ctx.lineTo(lx, midY + boxH * 0.5); ctx.stroke();
       }
 
       ctx.textAlign = 'center';
       ctx.fillStyle = '#ffffff';
-      ctx.font = '800 15px sans-serif';
+      ctx.font = compact ? '800 12px sans-serif' : '800 15px sans-serif';
+      const innerMaxW = bw - boxPad * 2 - 12;
       if (flash > 0.25) {
         ctx.fillStyle = '#fef08a';
-        ctx.fillText(
-          T('⚡ 10 吨集装箱两边精准抵消！蚂蚁误差上限直接暴露', '⚡ 10-TON CONTAINER CANCELS! ANT LIMIT EXPOSED', '⚡ mainAmount 精确抵消！ ⟹ m · rem ≤ f · a · log⁵ b', '⚡ mainAmount CANCELS!  ⟹  m · rem ≤ f · a · log⁵ b'),
-          W * 0.5, midY + 6
+        fitText(
+          ctx,
+          T('⚡ 10 吨集装箱精准抵消！蚂蚁误差上限暴露', '⚡ 10-TON BOX CANCELS! ANT LIMIT EXPOSED', '⚡ mainAmount 抵消！ ⟹ m·rem ≤ f·a·log⁵b', '⚡ mainAmount CANCELS! ⟹ m·rem ≤ f·a·log⁵b'),
+          W * 0.5, midY + 4, innerMaxW
         );
         ctx.strokeStyle = `rgba(245,196,81,${flash * 0.85})`;
         ctx.lineWidth = 3;
-        ctx.beginPath(); ctx.arc(W * 0.5, midY, 20 + (1 - flash) * 140, 0, Math.PI * 2); ctx.stroke();
+        ctx.beginPath(); ctx.arc(W * 0.5, midY, 18 + (1 - flash) * (compact ? 85 : 140), 0, Math.PI * 2); ctx.stroke();
       } else {
-        ctx.fillText(
+        fitText(
+          ctx,
           T('📦 10 吨集装箱 + 藏在里面的“素数误差蚂蚁”', '📦 10-TON CONTAINER + HIDDEN PRIME-ERROR ANT', '扭曲格余体积：(Covolume + 2·Index) / dim', 'TwistedLattice: (Covolume + 2·Index) / dim'),
-          W * 0.5, midY + 6
+          W * 0.5, midY + 4, innerMaxW
         );
       }
       ctx.textAlign = 'left';
@@ -1429,17 +1688,18 @@
       const p = prepCanvas('c-act4'); if (!p) return;
       const { ctx, W, H } = p;
       ctx.clearRect(0, 0, W, H);
+      const compact = W < 480;
       const steps = Math.max(2, Math.round(2 + sliderAlpha * 14));
       const ok = sliderAlpha >= 0.49;
       const xY = W * 0.30, xX = W * 0.72;
-      const topY = 58, botY = H - 64;
+      const topY = compact ? 44 : 58, botY = H - (compact ? 62 : 64);
 
-      ctx.font = '700 12px sans-serif';
+      ctx.font = compact ? '700 11px sans-serif' : '700 12px sans-serif';
       ctx.textAlign = 'center';
       ctx.fillStyle = '#38bdf8';
-      ctx.fillText(T('叠罗汉主塔（分摊误差）', 'Stacked Ant Tower', '不定链 U(Y_j)', 'Indefinite Chain U(Y_j)'), xY, 34);
+      fitText(ctx, T('叠罗汉主塔（分摊误差）', 'Stacked Ant Tower', '不定链 U(Y_j)', 'Indefinite Chain U(Y_j)'), xY, compact ? 24 : 34, W * 0.44);
       ctx.fillStyle = '#f5c451';
-      ctx.fillText(T('配重辅助塔', 'Counterweight Tower', '定源 U(X_j)', 'Definite Source U(X_j)'), xX, 34);
+      fitText(ctx, T('配重辅助塔', 'Counterweight Tower', '定源 U(X_j)', 'Definite Source U(X_j)'), xX, compact ? 24 : 34, W * 0.42);
 
       for (let i = 0; i < steps; i++) {
         const f = steps === 1 ? 0.5 : i / (steps - 1);
@@ -1459,17 +1719,18 @@
         ctx.setLineDash([]);
 
         ctx.fillStyle = ok ? '#38bdf8' : '#f43f5e';
-        ctx.beginPath(); ctx.arc(xY, y, 6 + pulse * 3, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(xY, y, (compact ? 4.5 : 6) + pulse * 2.5, 0, Math.PI * 2); ctx.fill();
         ctx.fillStyle = '#f5c451';
-        ctx.beginPath(); ctx.arc(xX, y, 5 + pulse * 2.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(xX, y, (compact ? 4 : 5) + pulse * 2, 0, Math.PI * 2); ctx.fill();
       }
       ctx.fillStyle = ok ? '#34d399' : '#f43f5e';
-      ctx.font = '800 13px sans-serif';
-      ctx.fillText(
+      ctx.font = compact ? '800 11.5px sans-serif' : '800 13px sans-serif';
+      fitText(
+        ctx,
         ok
           ? T(`高塔层数 x^${sliderAlpha.toFixed(2)} ⇒ 精度达标，守住生死线`, `Height x^${sliderAlpha.toFixed(2)} ⇒ GOLDEN LINE LOCKED`, `m = x^${sliderAlpha.toFixed(2)} ⇒ 临界线锁定`, `m = x^${sliderAlpha.toFixed(2)} ⇒ CRITICAL LINE LOCKED`)
           : T(`高塔层数 x^${sliderAlpha.toFixed(2)} ⇒ 塔太矮，防线碎裂！`, `Height x^${sliderAlpha.toFixed(2)} ⇒ SHIELD SHATTERED!`, `m = x^${sliderAlpha.toFixed(2)} ⇒ 屏障失守`, `m = x^${sliderAlpha.toFixed(2)} ⇒ BARRIER SHATTERED`),
-        W * 0.5, H - 22
+        W * 0.5, H - (compact ? 42 : 22), W - 20
       );
       ctx.textAlign = 'left';
     }
@@ -1490,9 +1751,9 @@
         const primes = [2,3,5,7,11,13,17,19,23,29,31,37];
         primes.forEach((pr, idx) => {
           const x = 22 + (idx / (primes.length - 1)) * (W - 44);
-          const h = 35 + ((Math.sin(t * 2.5 + idx) + 1) * 0.5) * (H * 0.45);
+          const h = 28 + ((Math.sin(t * 2.5 + idx) + 1) * 0.5) * (H * 0.42);
           ctx.fillStyle = 'rgba(56,189,248,0.72)';
-          ctx.fillRect(x - 4, H - 18 - h, 8, h);
+          ctx.fillRect(x - 4, H - 14 - h, 8, h);
         });
       }
       const pB = prepCanvas('c-act5b');
@@ -1508,14 +1769,14 @@
           ctx.lineWidth = 2;
           ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
         }
-        ctx.fillStyle = '#6ee7b7'; ctx.font = '700 12px sans-serif'; ctx.textAlign = 'center';
-        ctx.fillText(T('覆盖率 ≥ 99.9%（绝不漏风）', 'COVERAGE ≥ 99.9%', 'SPAN ≥ (1 − 4/b²)·dim', 'SPAN ≥ (1 − 4/b²)·dim'), cx, cy + 4);
+        ctx.fillStyle = '#6ee7b7'; ctx.font = W < 360 ? '700 11px sans-serif' : '700 12px sans-serif'; ctx.textAlign = 'center';
+        fitText(ctx, T('覆盖率 ≥ 99.9%（绝不漏风）', 'COVERAGE ≥ 99.9%', 'SPAN ≥ (1 − 4/b²)·dim', 'SPAN ≥ (1 − 4/b²)·dim'), cx, cy + 4, W - 20);
         ctx.textAlign = 'left';
       }
       const pC = prepCanvas('c-act5c');
       if (pC) {
         const { ctx, W, H } = pC; ctx.clearRect(0, 0, W, H);
-        const N = 5, pad = 24, cw = (W - pad * 2) / N, ch = (H - pad * 2) / N;
+        const N = 5, pad = 20, cw = (W - pad * 2) / N, ch = (H - pad * 2) / N;
         const activeCell = Math.floor(t * 4) % (N * N);
         for (let r = 0; r < N; r++) {
           for (let c = 0; c < N; c++) {
@@ -1617,42 +1878,48 @@
       const p = prepCanvas('c-act7'); if (!p) return;
       const { ctx, W, H } = p;
       ctx.clearRect(0, 0, W, H);
+      const compact = W < 480;
       const morph = (Math.sin(t * 1.15 - 1.2) + 1) * 0.5;
       const ease = morph * morph * (3 - 2 * morph);
       const curLines = Math.round(editions.grh.total_lines - ease * editions.lines_saved);
-      const barMaxW = W * 0.76, x0 = W * 0.12;
+      const x0 = compact ? 16 : W * 0.12;
+      const barMaxW = W - x0 * 2;
+      const barH = compact ? 34 : 48;
 
       ctx.fillStyle = 'rgba(56,189,248,0.14)';
       ctx.strokeStyle = 'rgba(56,189,248,0.4)';
-      ctx.fillRect(x0, H * 0.30, barMaxW, 48);
-      ctx.strokeRect(x0, H * 0.30, barMaxW, 48);
-      ctx.fillStyle = '#bae6fd'; ctx.font = '700 13px sans-serif';
-      ctx.fillText(
+      ctx.fillRect(x0, H * 0.28, barMaxW, barH);
+      ctx.strokeRect(x0, H * 0.28, barMaxW, barH);
+      ctx.fillStyle = '#bae6fd'; ctx.font = compact ? '700 11px sans-serif' : '700 13px sans-serif';
+      fitText(
+        ctx,
         T(`详细原版（长篇小说）：${editions.grh.total_lines.toLocaleString()} 行`, `Readable Edition: ${editions.grh.total_lines.toLocaleString()} lines`, `grh/ (可读版): ${editions.grh.total_lines.toLocaleString()} LOC`, `grh/ (Readable): ${editions.grh.total_lines.toLocaleString()} LOC`),
-        x0 + 8, H * 0.30 - 10
+        x0 + 4, H * 0.28 - 8, barMaxW - 8
       );
 
       const curW = barMaxW * (1 - ease * (1 - 1 / editions.compression_ratio));
       const g = ctx.createLinearGradient(x0, 0, x0 + curW, 0);
       g.addColorStop(0, '#38bdf8'); g.addColorStop(1, '#f5c451');
       ctx.fillStyle = g;
-      ctx.fillRect(x0, H * 0.54, curW, 48);
+      ctx.fillRect(x0, H * 0.54, curW, barH);
 
-      ctx.fillStyle = '#fef08a'; ctx.font = '800 14.5px sans-serif';
-      ctx.fillText(
+      ctx.fillStyle = '#fef08a'; ctx.font = compact ? '800 12px sans-serif' : '800 14.5px sans-serif';
+      fitText(
+        ctx,
         T(`正在瘦身：${curLines.toLocaleString()} 行（压缩 ${(editions.grh.total_lines / curLines).toFixed(2)} 倍）`, `Shrinking: ${curLines.toLocaleString()} lines (${(editions.grh.total_lines / curLines).toFixed(2)}×)`, `当前版本: ${curLines.toLocaleString()} LOC (${(editions.grh.total_lines / curLines).toFixed(2)}×)`, `Active Edition: ${curLines.toLocaleString()} LOC (${(editions.grh.total_lines / curLines).toFixed(2)}×)`),
-        x0, H * 0.54 - 12
+        x0, H * 0.54 - 9, barMaxW
       );
 
       for (let k = 0; k < 5; k++) {
-        const sx = W * (0.30 + k * 0.10), sy = H * 0.14;
+        const sx = W * (0.30 + k * 0.10), sy = H * 0.12;
         ctx.fillStyle = '#f5c451';
-        ctx.beginPath(); ctx.arc(sx, sy, 5.5 + Math.sin(t * 3 + k) * 1.5, 0, Math.PI * 2); ctx.fill();
+        ctx.beginPath(); ctx.arc(sx, sy, (compact ? 4 : 5.5) + Math.sin(t * 3 + k) * 1.2, 0, Math.PI * 2); ctx.fill();
       }
-      ctx.textAlign = 'center'; ctx.fillStyle = '#34d399'; ctx.font = '700 12.5px sans-serif';
-      ctx.fillText(
+      ctx.textAlign = 'center'; ctx.fillStyle = '#34d399'; ctx.font = compact ? '700 11px sans-serif' : '700 12.5px sans-serif';
+      fitText(
+        ctx,
         T('5 大核心结论完全不变 · 0 处逻辑漏洞', '5 HEADLINE THEOREMS UNCHANGED · 0 LOGIC GAPS', '5 大顶层定理不变 · 0 SORRY · 相同 3 公理', '5 INVARIANT THEOREMS · 0 SORRY · SAME 3 AXIOMS'),
-        W * 0.5, H * 0.82
+        W * 0.5, compact ? H - 44 : H * 0.82, W - 24
       );
       ctx.textAlign = 'left';
     }
@@ -1662,7 +1929,9 @@
       const p = prepCanvas('c-act8'); if (!p) return;
       const { ctx, W, H } = p;
       ctx.clearRect(0, 0, W, H);
-      const cx = W * 0.5, cy = H * 0.48, R = Math.min(W, H) * 0.31;
+      const compact = W < 480 || H < 290;
+      const cx = W * 0.5, cy = H * (compact ? 0.42 : 0.48);
+      const R = Math.min(W, H) * (compact ? 0.28 : 0.31);
       const total = Math.max(1, audit.total_checked);
       const segs = [
         { val: audit.confirmed_count, col: '#34d399' },
@@ -1671,7 +1940,7 @@
         { val: audit.state_counts['not compared, no place given'] || 0, col: '#f43f5e' }
       ];
       let ang = -Math.PI / 2 + Math.sin(t * 0.6) * 0.08;
-      ctx.lineWidth = 28;
+      ctx.lineWidth = compact ? 18 : 28;
       segs.forEach(s => {
         const span = (s.val / total) * Math.PI * 2;
         ctx.strokeStyle = s.col;
@@ -1679,12 +1948,13 @@
         ang += span;
       });
       ctx.textAlign = 'center';
-      ctx.fillStyle = '#fff'; ctx.font = '800 32px ui-monospace, monospace';
-      ctx.fillText(`${audit.confirmed_count}/${audit.total_checked}`, cx, cy + 4);
-      ctx.fillStyle = '#94a3b8'; ctx.font = '12.5px sans-serif';
-      ctx.fillText(
-        T(`另有 ${audit.unchecked_files_count} 个文件尚未核对`, `+ ${audit.unchecked_files_count} FILES UNCHECKED`, `+ ${audit.unchecked_files_count} 个未查文件`, `+ ${audit.unchecked_files_count} UNCHECKED FILES`),
-        cx, cy + 28
+      ctx.fillStyle = '#fff'; ctx.font = compact ? '800 22px ui-monospace, monospace' : '800 32px ui-monospace, monospace';
+      fitText(ctx, `${audit.confirmed_count}/${audit.total_checked}`, cx, cy + (compact ? 3 : 4), R * 1.55);
+      ctx.fillStyle = '#94a3b8'; ctx.font = compact ? '10.5px sans-serif' : '12.5px sans-serif';
+      fitText(
+        ctx,
+        T(`另有 ${audit.unchecked_files_count} 个文件未核对`, `+ ${audit.unchecked_files_count} FILES UNCHECKED`, `+ ${audit.unchecked_files_count} 个未查文件`, `+ ${audit.unchecked_files_count} UNCHECKED FILES`),
+        cx, cy + (compact ? 20 : 28), R * 1.75
       );
       ctx.textAlign = 'left';
     }

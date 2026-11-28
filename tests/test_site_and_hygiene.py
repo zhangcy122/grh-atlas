@@ -46,6 +46,15 @@ def test_compile_static_site_and_cli(tmp_path: Path):
     assert 'href="media/grh-atlas-cinema-1080p.mp4"' in keynote_html
     assert 'href="og-preview.png"' in keynote_html
 
+    # Verify mobile responsive shell contracts in Keynote HTML
+    assert "viewport-fit=cover" in keynote_html
+    assert "100dvh" in keynote_html
+    assert "safe-area-inset" in keynote_html
+    assert 'id="btn-more-mobile"' in keynote_html
+    assert "stage-grid-nebula" in keynote_html
+    assert 'style="grid-template-columns: 0.88fr 1.32fr;"' not in keynote_html
+    assert "touchstart" in keynote_html and "touchend" in keynote_html
+
     # Verify Layperson Chinese copy stays completely free of unexplained PhD jargon
     lay_zh_match = re.search(r"layperson:\s*\{\s*zh:\s*\{(.*?)\n\s*\},\s*en:", keynote_html, re.S)
     assert lay_zh_match is not None, "Expected layperson.zh dictionary in Keynote HTML"
@@ -61,6 +70,8 @@ def test_compile_static_site_and_cli(tmp_path: Path):
 
     obs_html = (out_dir / "observatory.html").read_text(encoding="utf-8")
     assert "idToIdx.get('New.UpperBound.Objects.Rows')" in obs_html
+    assert "minmax(min(100%, 280px), 1fr)" in obs_html
+    assert "@media (max-width: 640px)" in obs_html
 
 
 def test_ambient_wav_synthesis(tmp_path: Path):

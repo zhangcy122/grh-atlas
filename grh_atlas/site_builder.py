@@ -119,7 +119,7 @@ def render_observatory_html() -> str:
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>GRH Atlas — Interactive 53-Layer Observatory for the 477k-Line Lean 4 GRH Proof</title>
   <meta name="description" content="Explore all 803 modules, 23,009 formal declarations, and 53 dependency layers of the Lean 4 proof of the Generalized Riemann Hypothesis, with live dependency collapse simulation and source-pinned audit blueprint." />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050811'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2338bdf8' stroke-width='2.5' opacity='0.5'/%3E%3Cpath d='M32 10l4.5 17.5L54 32l-17.5 4.5L32 54l-4.5-17.5L10 32l17.5-4.5z' fill='%23f5c451'/%3E%3C/svg%3E" />
@@ -244,12 +244,13 @@ def render_observatory_html() -> str:
       display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 16px;
       align-items: start;
     }
+    .constellation-layout > *, .two-col > * { min-width: 0; }
     @media (max-width: 1080px) {
       .constellation-layout { grid-template-columns: 1fr; }
     }
     .card {
       background: rgba(11, 16, 32, 0.86); border: 1px solid var(--border);
-      border-radius: 14px; padding: 16px; backdrop-filter: blur(12px);
+      border-radius: 14px; padding: 16px; backdrop-filter: blur(12px); min-width: 0;
     }
     .toolbar {
       display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 12px;
@@ -330,11 +331,14 @@ def render_observatory_html() -> str:
     .decl-line { color: var(--text-2); flex-shrink: 0; }
 
     /* Spine & Scale Lab */
-    .spine-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 14px; }
+    .spine-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; }
     .spine-card {
       background: rgba(11,16,32,0.88); border: 1px solid var(--border); border-radius: 13px;
       padding: 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      min-width: 0; overflow-wrap: anywhere; word-break: break-word;
     }
+    .spine-card > div { min-width: 0; max-width: 100%; }
+    .spine-card span, .spine-card code { overflow-wrap: anywhere; word-break: break-word; }
     .formula-box {
       font-family: var(--mono); font-size: 12px; color: #bae6fd; background: #050914;
       border: 1px solid rgba(56,189,248,0.22); border-radius: 8px; padding: 9px 11px;
@@ -344,7 +348,7 @@ def render_observatory_html() -> str:
       margin-top: 20px; background: linear-gradient(145deg, rgba(15,23,46,0.92), rgba(9,13,26,0.95));
       border: 1px solid var(--border-hi); border-radius: 14px; padding: 20px;
     }
-    .sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; margin: 14px 0; }
+    .sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 16px; margin: 14px 0; }
     .slider-box label { display: flex; justify-content: space-between; font-size: 12.5px; font-family: var(--mono); margin-bottom: 6px; color: var(--text-1); }
     input[type="range"] { width: 100%; accent-color: var(--cyan); cursor: pointer; }
     .verdict-banner {
@@ -380,6 +384,31 @@ def render_observatory_html() -> str:
       margin-top: 40px; padding-top: 18px; border-top: 1px solid var(--border);
       display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px;
       font-size: 12px; color: var(--text-2); font-family: var(--mono);
+    }
+    @media (max-width: 640px) {
+      html, body { overflow-x: hidden; }
+      .container { padding: 14px 14px calc(48px + env(safe-area-inset-bottom)); overflow-x: hidden; }
+      .hero { padding: 10px 0 16px; gap: 12px; }
+      .subtitle { font-size: 13.5px; }
+      .hero-actions { width: 100%; gap: 8px; }
+      .hero-actions .btn { flex: 1 1 auto; justify-content: center; padding: 8px 10px; font-size: 12px; }
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 14px 0 16px; }
+      .kpi { padding: 10px 12px; }
+      .kpi-val { font-size: 20px; }
+      .kpi-sub { font-size: 11px; }
+      .tabs { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; gap: 6px; padding-bottom: 8px; }
+      .tab-btn { flex-shrink: 0; padding: 8px 12px; font-size: 12.5px; }
+      .card { padding: 12px; }
+      .toolbar { flex-direction: column; align-items: stretch; }
+      .input, .select { width: 100%; min-width: 0; }
+      .canvas-wrap { height: 380px; }
+      .canvas-legend { font-size: 10px; padding: 5px 8px; gap: 6px; }
+      .stat-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+      .mini-stat { padding: 7px 6px; }
+      .mini-stat .v { font-size: 14px; }
+      .scale-lab { padding: 14px; }
+      .verdict-banner { font-size: 12px; padding: 10px 12px; }
+      th, td { padding: 7px 8px; font-size: 11.5px; }
     }
   </style>
 </head>
