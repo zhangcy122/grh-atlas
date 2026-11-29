@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://zhangcy122.github.io/grh-atlas/sitemap.xml

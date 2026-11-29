@@ -3,20 +3,40 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>GRH Atlas — The 167-Year Prime Mystery &amp; the 477k-Line AI-Era Proof</title>
-  <meta name="description" content="A 10-act interactive documentary &amp; 3D proof observatory: from Riemann's 1859 8-page paper to the 2026 477,124-line machine-checked Lean 4 proof no human has read yet." />
+  <title>GRH Atlas — Interactive Visual Story &amp; 3D Map of the Lean 4 Riemann Hypothesis Proof (lsernau/grh-lean)</title>
+  <meta name="description" content="A 10-act interactive documentary &amp; 3D proof map for the 477,124-line Lean 4 proof of the Riemann Hypothesis &amp; Generalized Riemann Hypothesis (Levent Alpöge / lsernau/grh-lean)." />
+  <link rel="canonical" href="https://zhangcy122.github.io/grh-atlas/" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2303050c'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2338bdf8' stroke-width='2.5' opacity='0.55'/%3E%3Cpath d='M32 10l4.5 17.5L54 32l-17.5 4.5L32 54l-4.5-17.5L10 32l17.5-4.5z' fill='%23f5c451'/%3E%3C/svg%3E" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://zhangcy122.github.io/grh-atlas/" />
-  <meta property="og:title" content="GRH Atlas — The 167-Year Prime Mystery &amp; the 477k-Line Lean 4 Proof" />
+  <meta property="og:title" content="GRH Atlas — Interactive Visual Story &amp; 3D Map of the Lean 4 Riemann Hypothesis Proof (lsernau/grh-lean)" />
   <meta property="og:description" content="Play with real primes inside the fair coin-flip sqrt(x) corridor, cancel a 10,000-ton sandwich squeeze live, collapse an 803-file 3D proof galaxy, and walk away with 3 lasting insights." />
   <meta property="og:image" content="https://zhangcy122.github.io/grh-atlas/og-preview.png" />
   <meta property="og:image:width" content="1280" />
   <meta property="og:image:height" content="640" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="GRH Atlas — 10-Act Interactive Documentary for the 477k-Line GRH Proof" />
-  <meta name="twitter:description" content="1859 Riemann's 8-page mystery meets a 2026 477,124-line machine-checked proof no human has read yet. Interactive prime sieve, live cancellation, and 3D collapse." />
+  <meta name="twitter:title" content="GRH Atlas — Interactive Visual Story &amp; 3D Map of the Lean 4 Riemann Hypothesis Proof" />
+  <meta name="twitter:description" content="1859 Riemann's 8-page mystery meets Levent Alpöge &amp; lsernau/grh-lean's 477,124-line Lean 4 proof. Interactive prime sieve, live cancellation, and 3D collapse." />
   <meta name="twitter:image" content="https://zhangcy122.github.io/grh-atlas/og-preview.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "GRH Atlas",
+    "url": "https://zhangcy122.github.io/grh-atlas/",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "description": "10-act interactive documentary story, 3D 803-module dependency collapse nebula, and source-pinned audit map for the 477k-line Lean 4 proof of the Riemann Hypothesis and Generalized Riemann Hypothesis (lsernau/grh-lean).",
+    "codeRepository": "https://github.com/zhangcy122/grh-atlas",
+    "isBasedOn": "https://github.com/lsernau/grh-lean",
+    "about": [
+      "Riemann Hypothesis",
+      "Generalized Riemann Hypothesis",
+      "Lean 4",
+      "Formal Verification"
+    ]
+  }
+  </script>
   <style>
     :root {
       --bg: #03050c;
@@ -577,6 +597,7 @@
         <button class="pill pill-gold" id="btn-cinema">▶ Play 60s Cinema</button>
         <a class="pill" id="btn-top-mp4" href="media/grh-atlas-cinema-1080p.mp4" download="grh-atlas-cinema-1080p.mp4" data-i18n="btn_dl_mp4">⬇ 1080p MP4</a>
         <a class="pill" href="observatory.html" data-i18n="btn_obs">Deep Observatory ↗</a>
+        <a class="pill" id="btn-top-github" href="https://github.com/zhangcy122/grh-atlas" target="_blank" rel="noopener" data-i18n="btn_github">★ Star</a>
       </div>
     </div>
   </header>
@@ -928,6 +949,7 @@
           brand: 'GRH ATLAS · 世纪悬案纪录片',
           btn_dl_mp4: '⬇ 下载中文 1080p 视频',
           btn_obs: '深度观测站 ↗',
+          btn_github: '★ Star',
           a1_tag: '第一幕 · 1859 年的 8 页手稿',
           a1_h1: '一篇 1859 年的 8 页论文，<br/>困住了全人类 167 年。',
           a1_p: '1859 年，33 岁的德国数学家黎曼在柏林交出一篇仅 <strong>8 页</strong> 的手稿，顺手留下一句“暂时搁置”的猜想。你每次手机支付、刷银行卡，背后都靠素数（2、3、5、7、11……）当锁芯——可素数表面上像乱码一样毫无规律。破解它的秘密，悬赏 <strong>100 万美元</strong>。',
@@ -1016,6 +1038,7 @@
           brand: 'GRH ATLAS · DOCUMENTARY STORY',
           btn_dl_mp4: '⬇ 1080p MP4',
           btn_obs: 'Deep Observatory ↗',
+          btn_github: '★ Star',
           a1_tag: 'ACT 01 · 1859 BERLIN · AN 8-PAGE MYSTERY',
           a1_h1: 'An 8-Page Paper from 1859<br/>Stumped Humanity for 167 Years.',
           a1_p: 'In 1859, 33-year-old Bernhard Riemann submitted an 8-page paper in Berlin and left one conjecture “set aside for now.” Every card payment you make leans on prime numbers (2, 3, 5, 7, 11…) — yet primes look as chaotic as static. Cracking their rhythm carries a <strong>$1,000,000</strong> prize.',
@@ -1106,6 +1129,7 @@
           brand: 'GRH ATLAS · 数学专家版',
           btn_dl_mp4: '⬇ 下载中文 1080p 视频',
           btn_obs: '深度审计台 ↗',
+          btn_github: '★ Star',
           a1_tag: '第一幕 · 1859 临界线与形式化里程碑',
           a1_h1: '从 1859 年黎曼 8 页论文<br/>到 47.7 万行 Lean 4 证明。',
           a1_p: '一份基于 Levent Alpöge 与 Claude 路线、由 Anthropic 协同完成的广义黎曼猜想 Lean 4 形式化证明：横跨 803 文件、53 层无环 DAG、23,132 条形式化声明，仅依赖 3 条标准公理（propext / Classical.choice / Quot.sound）。',
@@ -1194,6 +1218,7 @@
           brand: 'GRH ATLAS · EXPERT KEYNOTE',
           btn_dl_mp4: '⬇ 1080p MP4',
           btn_obs: 'Deep Observatory ↗',
+          btn_github: '★ Star',
           a1_tag: 'ACT 01 · FROM 1859 TO FORMAL VERIFICATION',
           a1_h1: 'From Riemann’s 1859 Paper<br/>to a 477k-Line Lean 4 Proof.',
           a1_p: 'A machine-checked Lean 4 proof of GRH for Dirichlet L-functions (based on Levent Alpöge’s approach with Claude &amp; Anthropic): 803 files, 53-layer DAG, 23,132 declarations, and only 3 standard axioms.',

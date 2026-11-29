@@ -87,8 +87,40 @@ def build_atlas_payload(grh_lean_root: Path) -> tuple[dict[str, Any], str]:
     return payload, blueprint_md
 
 
+def render_robots_txt(base_url: str = "https://zhangcy122.github.io/grh-atlas") -> str:
+    """Return a deterministic robots.txt pointing crawlers to sitemap.xml."""
+    clean_base = base_url.rstrip("/")
+    return (
+        "User-agent: *\n"
+        "Allow: /\n"
+        f"Sitemap: {clean_base}/sitemap.xml\n"
+    )
+
+
+def render_sitemap_xml(base_url: str = "https://zhangcy122.github.io/grh-atlas") -> str:
+    """Return a standard XML sitemap indexing the Keynote, Observatory, and Blueprint."""
+    clean_base = base_url.rstrip("/")
+    return (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        "  <url>\n"
+        f"    <loc>{clean_base}/</loc>\n"
+        "    <priority>1.0</priority>\n"
+        "  </url>\n"
+        "  <url>\n"
+        f"    <loc>{clean_base}/observatory.html</loc>\n"
+        "    <priority>0.9</priority>\n"
+        "  </url>\n"
+        "  <url>\n"
+        f"    <loc>{clean_base}/BLUEPRINT.md</loc>\n"
+        "    <priority>0.7</priority>\n"
+        "  </url>\n"
+        "</urlset>\n"
+    )
+
+
 def compile_static_site(grh_lean_root: Path, out_dir: Path) -> dict[str, Any]:
-    """Write `docs/index.html` (10-Act Keynote), `docs/observatory.html` (Deep Observatory), `atlas.json`, `atlas.js`, and `BLUEPRINT.md`."""
+    """Write `docs/index.html`, `docs/observatory.html`, `robots.txt`, `sitemap.xml`, `atlas.json`, `atlas.js`, and `BLUEPRINT.md`."""
     out_dir = Path(out_dir).resolve()
     data_dir = out_dir / "data"
     data_dir.mkdir(parents=True, exist_ok=True)
@@ -101,6 +133,8 @@ def compile_static_site(grh_lean_root: Path, out_dir: Path) -> dict[str, Any]:
     (out_dir / "BLUEPRINT.md").write_text(blueprint_md, encoding="utf-8")
     (out_dir / "index.html").write_text(render_keynote_html(), encoding="utf-8")
     (out_dir / "observatory.html").write_text(render_observatory_html(), encoding="utf-8")
+    (out_dir / "robots.txt").write_text(render_robots_txt(), encoding="utf-8")
+    (out_dir / "sitemap.xml").write_text(render_sitemap_xml(), encoding="utf-8")
 
     return {
         "out_dir": str(out_dir),
@@ -110,30 +144,52 @@ def compile_static_site(grh_lean_root: Path, out_dir: Path) -> dict[str, Any]:
         "blueprint_bytes": (out_dir / "BLUEPRINT.md").stat().st_size,
         "index_html_bytes": (out_dir / "index.html").stat().st_size,
         "observatory_html_bytes": (out_dir / "observatory.html").stat().st_size,
+        "robots_txt_bytes": (out_dir / "robots.txt").stat().st_size,
+        "sitemap_xml_bytes": (out_dir / "sitemap.xml").stat().st_size,
     }
 
 
 def render_observatory_html() -> str:
-    """Return the self-contained, responsive interactive observatory HTML (`docs/index.html`)."""
+    """Return the self-contained, responsive interactive observatory HTML (`docs/observatory.html`)."""
     return """<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>GRH Atlas — Interactive 53-Layer Observatory for the 477k-Line Lean 4 GRH Proof</title>
-  <meta name="description" content="Explore all 803 modules, 23,009 formal declarations, and 53 dependency layers of the Lean 4 proof of the Generalized Riemann Hypothesis, with live dependency collapse simulation and source-pinned audit blueprint." />
+  <title>GRH Atlas Observatory — 53-Layer Lean 4 Riemann Hypothesis Proof Explorer (lsernau/grh-lean)</title>
+  <meta name="description" content="Explore all 803 Lean 4 modules, 23,009+ formal declarations, and 53 dependency layers of the Riemann Hypothesis &amp; Generalized Riemann Hypothesis proof (lsernau/grh-lean), with live collapse simulation and audit blueprint." />
+  <link rel="canonical" href="https://zhangcy122.github.io/grh-atlas/observatory.html" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050811'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2338bdf8' stroke-width='2.5' opacity='0.5'/%3E%3Cpath d='M32 10l4.5 17.5L54 32l-17.5 4.5L32 54l-4.5-17.5L10 32l17.5-4.5z' fill='%23f5c451'/%3E%3C/svg%3E" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://zhangcy122.github.io/grh-atlas/" />
-  <meta property="og:title" content="GRH Atlas — Interactive 53-Layer Observatory for the 477k-Line Lean 4 GRH Proof" />
-  <meta property="og:description" content="Click any module across 803 Lean 4 files and 23,009 declarations to simulate live domino collapse up to Main.lean, inspect the 38-line TCB, and audit 228 literature citations." />
+  <meta property="og:url" content="https://zhangcy122.github.io/grh-atlas/observatory.html" />
+  <meta property="og:title" content="GRH Atlas Observatory — 53-Layer Lean 4 Riemann Hypothesis Proof Explorer (lsernau/grh-lean)" />
+  <meta property="og:description" content="Click any module across 803 Lean 4 files and 23,009+ declarations to simulate live domino collapse up to Main.lean, inspect the 38-line TCB, and audit 228 literature citations." />
   <meta property="og:image" content="https://zhangcy122.github.io/grh-atlas/og-preview.png" />
   <meta property="og:image:width" content="1280" />
   <meta property="og:image:height" content="640" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="GRH Atlas — 53-Layer Lean 4 GRH Proof Observatory" />
-  <meta name="twitter:description" content="Interactive dependency constellation, live domino collapse simulator, and source-pinned audit blueprint for the 477k-line Lean 4 proof of GRH." />
+  <meta name="twitter:title" content="GRH Atlas Observatory — Lean 4 Riemann Hypothesis Proof Explorer (lsernau/grh-lean)" />
+  <meta name="twitter:description" content="Interactive 803-module dependency constellation, live domino collapse simulator, and source-pinned audit blueprint for the 477k-line Lean 4 proof of GRH." />
   <meta name="twitter:image" content="https://zhangcy122.github.io/grh-atlas/og-preview.png" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "GRH Atlas Deep Observatory",
+    "url": "https://zhangcy122.github.io/grh-atlas/observatory.html",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any",
+    "description": "Interactive 53-layer Lean 4 dependency constellation, live reverse-BFS collapse simulator, 38-line TCB viewer, and 228-citation ledger for the 477k-line Riemann Hypothesis & GRH proof (lsernau/grh-lean).",
+    "codeRepository": "https://github.com/zhangcy122/grh-atlas",
+    "isBasedOn": "https://github.com/lsernau/grh-lean",
+    "about": [
+      "Riemann Hypothesis",
+      "Generalized Riemann Hypothesis",
+      "Lean 4",
+      "Formal Verification"
+    ]
+  }
+  </script>
   <style>
     :root {
       --bg-0: #050811;
@@ -420,7 +476,8 @@ def render_observatory_html() -> str:
         <h1>GRH Atlas</h1>
         <p class="subtitle">
           Interactive 53-layer dependency observatory, live collapse simulator, and source-pinned human-review surface
-          for the 477,124-line Lean 4 proof of the Generalized Riemann Hypothesis (<code>grh-lean</code>).
+          for the 477,124-line Lean 4 proof of the Riemann Hypothesis &amp; Generalized Riemann Hypothesis
+          (<a href="https://github.com/lsernau/grh-lean" target="_blank" rel="noopener"><code>lsernau/grh-lean</code></a>).
         </p>
       </div>
       <div class="hero-actions">
