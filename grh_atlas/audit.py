@@ -111,16 +111,16 @@ def build_proof_spine(src_dir: Path, indexed: dict[str, Any], impacts: dict[str,
             "formula": "R_{q₀}(x) ≤ x^(β-1) (∀ d ≡ d₀ mod q₀) ⟹ L(ρ, ψ) ≠ 0 (Re ρ > β)",
         },
         {
-            "stage": "Layer 2 · The Heart (Main Inequality)",
+            "stage": "Layer 2 · Main Inequality",
             "module": "New.Reduction.MainInequality",
             "file": "New/Reduction/MainInequality.lean",
             "needle": "theorem star_inequality",
             "symbol": "star_inequality",
-            "role": "Squeezes the covolume + 2·index of a twisted lattice of target forms from below (Theorem C) and above (Theorems A+B). `mainAmount` cancels identically!",
+            "role": "Squeezes the covolume + 2·index of a twisted lattice of target forms from below (Theorem C) and above (Theorems A+B); `mainAmount` cancels identically.",
             "formula": "mainAmount - 3·loss ≤ (V + 2δ)/d ≤ mainAmount - (n/d)·m·rem + err  ⟹  m·rem ≤ f·a·log⁵ b",
         },
         {
-            "stage": "Layer 3 · Pillar A & B (Short & Enough Forms)",
+            "stage": "Layer 3 · Theorems A & B (Short & Enough Forms)",
             "module": "New.Reduction.ShortAndEnough",
             "file": "New/Reduction/ShortAndEnough.lean",
             "needle": "def invGainFactor",
@@ -129,7 +129,7 @@ def build_proof_spine(src_dir: Path, indexed: dict[str, Any], impacts: dict[str,
             "formula": "n ≥ (1 - 4/b²)·dim(targetForms) ∧ ‖Θ₁(g·𝔭 φ)‖² ≤ exp(mainAmount - m·rem + loss)",
         },
         {
-            "stage": "Layer 3 · Pillar C (Integral Forms Are Long)",
+            "stage": "Layer 3 · Theorem C (Integral Forms Are Long)",
             "module": "New.Determinant.Twist.LongForms",
             "file": "New/Determinant/Twist/LongForms.lean",
             "needle": "theorem exists_span_isAuxiliaryForm_eq_top",
@@ -174,9 +174,9 @@ def generate_blueprint_markdown(
     """Generate a source-pinned human-readable audit blueprint (`docs/BLUEPRINT.md`)."""
     meta = indexed["meta"]
     lines: list[str] = [
-        "# GRH Atlas — Source-Pinned Proof Blueprint & Human-Review Surface",
+        "# GRH Atlas: Source-Pinned Proof Blueprint & Human-Review Surface",
         "",
-        "This blueprint maps the 477,124-line Lean 4 proof of the Riemann Hypothesis and Generalized Riemann Hypothesis (`grh-lean`) into a navigable, source-anchored guide for human mathematicians and formal verification auditors.",
+        "This blueprint maps the 477,124-line Lean 4 proof of the Riemann Hypothesis and Generalized Riemann Hypothesis (`grh-lean`) into a source-anchored guide for mathematicians and formal verification reviewers.",
         "",
         "## 1. Verified Quantitative Snapshot",
         "",
@@ -200,7 +200,7 @@ def generate_blueprint_markdown(
     for idx, item in enumerate(spine, 1):
         lines.extend(
             [
-                f"### 2.{idx} {item['stage']} — `{item['module']}`",
+                f"### 2.{idx} {item['stage']}: `{item['module']}`",
                 f"- **Source Anchor**: `grh/src/{item['file']}#L{item['line']}` ({item['lines']} lines, DAG layer `{item['layer']}`)",
                 f"- **Key Symbol**: `{item['symbol']}`",
                 f"- **Core Relation**: `{item['formula']}`",
@@ -218,7 +218,7 @@ def generate_blueprint_markdown(
             "",
             "1. **38-Line TCB Audit**: Verify that `grh/src/Statements.lean` (imports only `Mathlib`) and `grh/src/Main.lean` match the mathematical definitions of $\\zeta(s)$ and $L(s, \\chi)$.",
             f"2. **Citation Audit Index (`REFERENCES.md`)**: Out of **{refs['total_checked']}** checked literature entries, **{refs['confirmed_count']}** are confirmed to exact theorem/page locations, **{refs['needs_review_count']}** lack exact location confirmation, and **{refs['unchecked_files_count']}** additional files were not included in the citation pass.",
-            "3. **Top Load-Bearing Hubs in `New/*`** (highest downstream collapse & fan-in):",
+            "3. **Highest-Impact Modules in `New/*`** (highest downstream collapse & fan-in):",
             "",
             "| Rank | Module | Domain | Layer | In-Degree | Collapse Impact |",
             "| :---: | :--- | :--- | :---: | :---: | :---: |",

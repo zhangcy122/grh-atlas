@@ -197,15 +197,36 @@ def test_reviewer_terminology_and_readme_deep_links():
     assert "observatory.html?module=Lib.Adelic.Reduction.FiniteVolume" in readme
 
     checked_files = [
+        REPO_ROOT / "grh_atlas" / "keynote_builder.py",
         REPO_ROOT / "grh_atlas" / "site_builder.py",
         REPO_ROOT / "grh_atlas" / "audit.py",
         REPO_ROOT / "README.md",
+        REPO_ROOT / "docs" / "index.html",
         REPO_ROOT / "docs" / "observatory.html",
         REPO_ROOT / "docs" / "BLUEPRINT.md",
     ]
     for fp in checked_files:
         text = fp.read_text(encoding="utf-8")
         assert re.search(r"\bledger\b", text, re.I) is None, f"Residual 'ledger' term found in {fp.relative_to(REPO_ROOT)}"
+        assert "23,009" not in text, f"Stale declaration count 23,009 found in {fp.relative_to(REPO_ROOT)}"
+
+    banned_ai_terms = [
+        r"\bseamlessly\b",
+        r"\bparadigm\b",
+        r"\bbroadcast-ready\b",
+        r"\bdinner[- ]table\b",
+        r"\bstumped humanity\b",
+        r"\bchilling historic\b",
+        r"范式",
+        r"里程碑",
+        r"掀翻棋盘",
+        r"今晚餐桌上",
+        r"认知底牌",
+    ]
+    for fp in (REPO_ROOT / "README.md", REPO_ROOT / "docs" / "index.html", REPO_ROOT / "docs" / "observatory.html", REPO_ROOT / "docs" / "BLUEPRINT.md"):
+        text = fp.read_text(encoding="utf-8")
+        for pat in banned_ai_terms:
+            assert re.search(pat, text, re.I) is None, f"AI-ism pattern {pat} found in {fp.relative_to(REPO_ROOT)}"
 
 
 def test_readme_upstream_anchor_and_architecture_sync():

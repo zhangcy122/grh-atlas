@@ -3,30 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>GRH Atlas Observatory — 53-Layer Lean 4 Riemann Hypothesis Proof Explorer (lsernau/grh-lean)</title>
-  <meta name="description" content="Explore all 803 Lean 4 modules, 23,009+ formal declarations, and 53 dependency layers of the Riemann Hypothesis &amp; Generalized Riemann Hypothesis proof (lsernau/grh-lean), with live collapse simulation and audit blueprint." />
+  <title>GRH Atlas Observatory: 53-Layer Lean 4 Riemann Hypothesis Proof Explorer (lsernau/grh-lean)</title>
+  <meta name="description" content="Explore all 803 Lean 4 modules, 23,132 formal declarations, and 53 dependency layers of the Riemann Hypothesis &amp; Generalized Riemann Hypothesis proof (lsernau/grh-lean), with reverse-BFS collapse simulation and audit blueprint." />
   <link rel="canonical" href="https://zhangcy122.github.io/grh-atlas/observatory.html" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050811'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%2338bdf8' stroke-width='2.5' opacity='0.5'/%3E%3Cpath d='M32 10l4.5 17.5L54 32l-17.5 4.5L32 54l-4.5-17.5L10 32l17.5-4.5z' fill='%23f5c451'/%3E%3C/svg%3E" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://zhangcy122.github.io/grh-atlas/observatory.html" />
-  <meta property="og:title" content="GRH Atlas Observatory — 53-Layer Lean 4 Riemann Hypothesis Proof Explorer (lsernau/grh-lean)" />
-  <meta property="og:description" content="Click any module across 803 Lean 4 files and 23,009+ declarations to simulate live domino collapse up to Main.lean, inspect the 38-line TCB, and audit 228 literature citations." />
+  <meta property="og:title" content="GRH Atlas Observatory: 53-Layer Lean 4 Riemann Hypothesis Proof Explorer (lsernau/grh-lean)" />
+  <meta property="og:description" content="Click any module across 803 Lean 4 files and 23,132 declarations to trace reverse-BFS collapse up to Main.lean, inspect the 38-line TCB, and check 228 literature citations." />
   <meta property="og:image" content="https://zhangcy122.github.io/grh-atlas/og-preview.png" />
   <meta property="og:image:width" content="1280" />
   <meta property="og:image:height" content="640" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="GRH Atlas Observatory — Lean 4 Riemann Hypothesis Proof Explorer (lsernau/grh-lean)" />
-  <meta name="twitter:description" content="Interactive 803-module dependency constellation, live domino collapse simulator, and source-pinned audit blueprint for the 477k-line Lean 4 proof of GRH." />
+  <meta name="twitter:title" content="GRH Atlas Observatory: Lean 4 Riemann Hypothesis Proof Explorer (lsernau/grh-lean)" />
+  <meta name="twitter:description" content="Static 803-module dependency viewer, reverse-BFS collapse simulator, and source-pinned audit blueprint for the 477k-line Lean 4 proof of GRH." />
   <meta name="twitter:image" content="https://zhangcy122.github.io/grh-atlas/og-preview.png" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    "name": "GRH Atlas Deep Observatory",
+    "name": "GRH Atlas Observatory",
     "url": "https://zhangcy122.github.io/grh-atlas/observatory.html",
     "applicationCategory": "EducationalApplication",
     "operatingSystem": "Any",
-    "description": "Interactive 53-layer Lean 4 dependency constellation, live reverse-BFS collapse simulator, 38-line TCB viewer, and 228-citation audit index for the 477k-line Riemann Hypothesis & GRH proof (lsernau/grh-lean).",
+    "description": "Static 53-layer Lean 4 dependency viewer, reverse-BFS collapse simulator, 38-line TCB viewer, and 228-citation audit index for the 477k-line Riemann Hypothesis & GRH proof (lsernau/grh-lean).",
     "codeRepository": "https://github.com/zhangcy122/grh-atlas",
     "isBasedOn": "https://github.com/lsernau/grh-lean",
     "about": [
@@ -346,7 +346,7 @@
         </p>
       </div>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="index.html">← Watch 10-Act Cinema Keynote</a>
+        <a class="btn btn-primary" href="index.html">← Visual Walkthrough</a>
         <a class="btn" href="BLUEPRINT.md" target="_blank" rel="noopener">Read Source-Pinned Blueprint</a>
         <a class="btn" href="https://github.com/zhangcy122/grh-atlas" target="_blank" rel="noopener">GitHub Repository</a>
       </div>
@@ -355,10 +355,10 @@
     <section class="kpi-grid" id="kpi-grid"></section>
 
     <nav class="tabs" role="tablist">
-      <button class="tab-btn active" data-tab="constellation">1. Constellation &amp; Collapse Simulator</button>
+      <button class="tab-btn active" data-tab="constellation">1. Dependency Graph &amp; Collapse Simulator</button>
       <button class="tab-btn" data-tab="spine">2. 4-Layer Proof Spine &amp; Scale Lab</button>
       <button class="tab-btn" data-tab="audit">3. Human-Review Surface (TCB &amp; 228 Citations)</button>
-      <button class="tab-btn" data-tab="editions">4. Edition Anatomy (4.23× Compression)</button>
+      <button class="tab-btn" data-tab="editions">4. Edition Comparison (4.23× Compression)</button>
     </nav>
 
     <!-- TAB 1: CONSTELLATION -->
@@ -373,7 +373,7 @@
             <button id="btn-clear-collapse" class="btn">Reset View</button>
           </div>
           <div class="preset-bar">
-            <span class="preset-label">SHOCKWAVE PRESETS:</span>
+            <span class="preset-label">COLLAPSE PRESETS:</span>
             <button class="chip" data-preset="New.Reduction.MainInequality">star_inequality</button>
             <button class="chip" data-preset="New.UpperBound.Objects.Rows">UpperBound.Rows</button>
             <button class="chip" data-preset="New.Spanning.SecondMoment.SpanningTheorem">Theorem B (Spanning)</button>
@@ -477,14 +477,14 @@
       <div class="two-col" style="margin-bottom:18px;">
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;">
-            <h3 style="font-size:15px;">Trusted Computing Base — <a href="https://github.com/lsernau/grh-lean/blob/main/grh/src/Statements.lean" target="_blank" rel="noopener"><code>Statements.lean</code> ↗</a> (16 lines)</h3>
+            <h3 style="font-size:15px;">Trusted Computing Base: <a href="https://github.com/lsernau/grh-lean/blob/main/grh/src/Statements.lean" target="_blank" rel="noopener"><code>Statements.lean</code> ↗</a> (16 lines)</h3>
             <span class="badge badge-green">Imports ONLY Mathlib</span>
           </div>
           <pre class="code-block" id="tcb-statements"></pre>
         </div>
         <div class="card">
           <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;">
-            <h3 style="font-size:15px;">Top-Level Exports — <a href="https://github.com/lsernau/grh-lean/blob/main/grh/src/Main.lean" target="_blank" rel="noopener"><code>Main.lean</code> ↗</a> (22 lines)</h3>
+            <h3 style="font-size:15px;">Top-Level Exports: <a href="https://github.com/lsernau/grh-lean/blob/main/grh/src/Main.lean" target="_blank" rel="noopener"><code>Main.lean</code> ↗</a> (22 lines)</h3>
             <span class="badge badge-gold">3 Standard Axioms Only</span>
           </div>
           <pre class="code-block" id="tcb-main"></pre>
@@ -492,7 +492,7 @@
       </div>
 
       <div class="card" style="margin-bottom:18px;">
-        <h3 style="font-size:15px;margin-bottom:10px;">Top 20 Load-Bearing Hubs in <code>New/*</code> (Priority Human-Audit Targets)</h3>
+        <h3 style="font-size:15px;margin-bottom:10px;">Top 20 Highest-Impact Modules in <code>New/*</code> (Priority Human-Audit Targets)</h3>
         <div class="table-wrap">
           <table>
             <thead>
