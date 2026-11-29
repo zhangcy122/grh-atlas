@@ -1,4 +1,4 @@
-"""Human-review surface compiler: citation verification ledger and source-pinned blueprint."""
+"""Human-review surface compiler: citation audit index and source-pinned blueprint."""
 
 from __future__ import annotations
 
@@ -217,7 +217,7 @@ def generate_blueprint_markdown(
             "A human referee does not need to read 477,124 lines linearly to audit the mathematical trust boundary:",
             "",
             "1. **38-Line TCB Audit**: Verify that `grh/src/Statements.lean` (imports only `Mathlib`) and `grh/src/Main.lean` match the mathematical definitions of $\\zeta(s)$ and $L(s, \\chi)$.",
-            f"2. **Citation Verification Ledger (`REFERENCES.md`)**: Out of **{refs['total_checked']}** checked literature entries, **{refs['confirmed_count']}** are confirmed to exact theorem/page locations, **{refs['needs_review_count']}** lack exact location confirmation, and **{refs['unchecked_files_count']}** additional files were not included in the citation pass.",
+            f"2. **Citation Audit Index (`REFERENCES.md`)**: Out of **{refs['total_checked']}** checked literature entries, **{refs['confirmed_count']}** are confirmed to exact theorem/page locations, **{refs['needs_review_count']}** lack exact location confirmation, and **{refs['unchecked_files_count']}** additional files were not included in the citation pass.",
             "3. **Top Load-Bearing Hubs in `New/*`** (highest downstream collapse & fan-in):",
             "",
             "| Rank | Module | Domain | Layer | In-Degree | Collapse Impact |",

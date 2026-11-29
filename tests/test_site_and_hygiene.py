@@ -148,6 +148,65 @@ def test_compile_static_site_and_cli(tmp_path: Path):
     assert obs_ld["@type"] == "WebApplication"
     assert obs_ld["url"] == "https://zhangcy122.github.io/grh-atlas/observatory.html"
 
+    # Verify URL deep-linking, upstream source anchors, and bidirectional citation-to-DAG bridge
+    for marker in (
+        "URLSearchParams(window.location.search)",
+        "history.replaceState",
+        "stateAliasMap",
+        "not_compared",
+        'id="btn-copy-permalink"',
+        'id="btn-copy-audit-permalink"',
+        "https://github.com/lsernau/grh-lean/blob/main/grh/src/",
+        'id="insp-source-link"',
+        "#L${d.l}",
+        'id="insp-imports"',
+        'id="insp-dependents"',
+        'id="insp-citations"',
+        'id="cit-quick-filters"',
+        'id="cit-sort"',
+        "refFileToModId",
+        "modToCitations",
+        "data-cit-jump",
+    ):
+        assert marker in obs_html, f"Missing Observatory reviewer contract marker: {marker}"
+
+    # Verify suffix-safe REFERENCES.md -> 803-module exact resolution (253 / 253)
+    node_map = {n["id"]: n for n in payload["nodes"]}
+    normalized_refs = [
+        (raw_file, (raw_file.strip()[:-5] if raw_file.strip().lower().endswith(".lean") else raw_file.strip()).replace("/", "."))
+        for entry in payload["audit"]["entries"]
+        for raw_file in entry["files"]
+    ]
+    unresolved_refs = [raw_file for raw_file, mod_id in normalized_refs if mod_id not in node_map]
+    resolved_mods = [mod_id for _, mod_id in normalized_refs if mod_id in node_map]
+    assert unresolved_refs == [], f"Unresolved REFERENCES.md file paths: {unresolved_refs}"
+    assert len(resolved_mods) == 253
+    assert node_map["Lib.Adelic.Reduction.FiniteVolume"]["collapse"] == 320
+    assert node_map["Lib.DiscreteSeries.Holomorphic.HighestVectorExtension"]["collapse"] == 282
+
+    # Verify zero residual 'ledger' wording in freshly compiled observatory & blueprint
+    blueprint_text = (out_dir / "BLUEPRINT.md").read_text(encoding="utf-8")
+    assert "ledger" not in obs_html.lower()
+    assert "ledger" not in blueprint_text.lower()
+
+
+def test_reviewer_terminology_and_readme_deep_links():
+    """Verify zero 'ledger' residual across reviewer source/docs and presence of README deep links."""
+    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    assert "observatory.html?tab=audit&state=not_compared" in readme
+    assert "observatory.html?module=Lib.Adelic.Reduction.FiniteVolume" in readme
+
+    checked_files = [
+        REPO_ROOT / "grh_atlas" / "site_builder.py",
+        REPO_ROOT / "grh_atlas" / "audit.py",
+        REPO_ROOT / "README.md",
+        REPO_ROOT / "docs" / "observatory.html",
+        REPO_ROOT / "docs" / "BLUEPRINT.md",
+    ]
+    for fp in checked_files:
+        text = fp.read_text(encoding="utf-8")
+        assert re.search(r"\bledger\b", text, re.I) is None, f"Residual 'ledger' term found in {fp.relative_to(REPO_ROOT)}"
+
 
 def test_readme_upstream_anchor_and_architecture_sync():
     readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
