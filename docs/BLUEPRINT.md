@@ -73,7 +73,7 @@ Rather than bounding zero densities directly, the proof reduces GRH to a one-sid
 A human referee does not need to read 477,124 lines linearly to audit the mathematical trust boundary:
 
 1. **38-Line TCB Audit**: Verify that `grh/src/Statements.lean` (imports only `Mathlib`) and `grh/src/Main.lean` match the mathematical definitions of $\zeta(s)$ and $L(s, \chi)$.
-2. **Citation Verification Ledger (`REFERENCES.md`)**: Out of **228** checked literature entries, **66** are confirmed to exact theorem/page locations, **162** lack exact location confirmation, and **122** additional files were not included in the citation pass.
+2. **Citation Audit Index (`REFERENCES.md`)**: Out of **228** checked literature entries, **66** are confirmed to exact theorem/page locations, **162** lack exact location confirmation, and **122** additional files were not included in the citation pass.
 3. **Top Load-Bearing Hubs in `New/*`** (highest downstream collapse & fan-in):
 
 | Rank | Module | Domain | Layer | In-Degree | Collapse Impact |

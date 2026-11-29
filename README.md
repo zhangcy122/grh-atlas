@@ -45,11 +45,25 @@ Reading **477,124 lines** across **803 Lean files** and **23,009 formal declarat
    - **🎬 Documentary Story Mode (default)** follows the real 167-year investigative arc — from Bernhard Riemann's 1859 8-page paper in Berlin to Levent Alpöge & Anthropic/Claude's 2026 477,124-line machine-checked proof — paired with forward-pulling cliffhanger subtitles and hands-on intuition labs: a live in-browser Sieve of Eratosthenes (*Prime Fair Coin-Flip ±√x Corridor*), an interactive *Cancel 10,000 from Both Sides* squeeze button, a *√x Paper-Stacking* slider, a 3D rotating 803-file collapse tower, an interactive *Why No $1M Prize Yet?* reviewer check, and 3 dinner-table takeaway cards.
    - **🎓 Expert Math Mode (one-click toggle)** switches seamlessly to full analytic number theory terminology (`star_inequality`, `mainAmount`, `Petersson`, `Selmer`, `p-adic Hodge`) with **EN / 中文 bilingual toggle**, **▶ Play 60s Cinema**, mobile touch-swipe responsiveness, and optional Web Audio harmonic synth.
 2. **Deep Observatory Console (`docs/observatory.html`)**
-   - Full 803-module search, domain filtering, 53-layer dependency collapse simulator, verbatim 38-line TCB viewer, Top 20 load-bearing hubs, and filterable 228-citation ledger (`REFERENCES.md`).
+   - Full 803-module search, domain filtering, 53-layer dependency collapse simulator with shareable URL deep links, verbatim 38-line TCB viewer, Top 20 load-bearing hubs, upstream `grh-lean` source anchors, and a bidirectional 228-citation audit index (`REFERENCES.md`).
 3. **1080p MP4 Cinema Video Renderer (`python3 -m grh_atlas render-video`)**
    - Captures all 10 Acts at `1920×1080` and muxes a synthesized ambient stereo soundtrack into a broadcast-ready H.264 MP4 via `ffmpeg`.
 4. **Source-Pinned Blueprint (`docs/BLUEPRINT.md`)**
    - Deterministically generated Markdown guide with every architectural claim anchored to exact `grh/src/...#L...` line numbers.
+
+---
+
+## For Mathematicians & Lean Reviewers
+
+Jump straight into source-pinned inspection views (all shareable via `?tab=`, `?module=`, `?state=`, and `?cit=`):
+
+| Audit Entrypoint | Direct Observatory Deep Link | What It Shows |
+| :--- | :--- | :--- |
+| **8 Uncompared Citations** | [`observatory.html?tab=audit&state=not_compared`](https://zhangcy122.github.io/grh-atlas/observatory.html?tab=audit&state=not_compared) | All 8 `not compared, no place given` entries in `REFERENCES.md`, sorted by downstream collapse blast radius with one-click DAG jumps & upstream GitHub links |
+| **Highest-Impact Uncompared File** | [`observatory.html?module=Lib.Adelic.Reduction.FiniteVolume`](https://zhangcy122.github.io/grh-atlas/observatory.html?module=Lib.Adelic.Reduction.FiniteVolume) | Mahler–Godement compactness criterion (`Layer 31`, **320 / 803 modules = 39.85%** downstream collapse) with source `#L...` links, imports/dependents, and reverse-indexed citations |
+| **A. Knapp (1986) Unpinned Ref** | [`observatory.html?module=Lib.DiscreteSeries.Holomorphic.HighestVectorExtension`](https://zhangcy122.github.io/grh-atlas/observatory.html?module=Lib.DiscreteSeries.Holomorphic.HighestVectorExtension) | Unpinned `A. Knapp (1986)` citation (`Layer 34`, **282 / 803 modules = 35.12%** collapse) directly anchored to upstream `grh-lean` |
+| **38-Line TCB & Full Citation Index** | [`observatory.html?tab=audit`](https://zhangcy122.github.io/grh-atlas/observatory.html?tab=audit) | Verbatim `Statements.lean` + `Main.lean`, Top 20 `New/*` load-bearing hubs, and all 228 `REFERENCES.md` entries |
+| **Heart of the Proof (`star_inequality`)** | [`observatory.html?module=New.Reduction.MainInequality`](https://zhangcy122.github.io/grh-atlas/observatory.html?module=New.Reduction.MainInequality) | Live reverse-BFS collapse trace up to `Main.lean` with line-anchored declarations |
 
 ---
 
