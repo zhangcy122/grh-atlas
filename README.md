@@ -1,6 +1,6 @@
 # GRH Atlas
 
-**10-Act 3Blue1Brown × Apple Keynote interactive visual guide, live 3D 803-module collapse nebula, 1080p cinema video renderer, and source-pinned audit blueprint for the 477k-line Lean 4 proof of the Generalized Riemann Hypothesis (`grh-lean`).**
+**10-Act interactive visual documentary, live 3D 803-module collapse nebula, 1080p cinema video renderer, and source-pinned audit blueprint for the 477k-line Lean 4 proof of the Riemann Hypothesis & Generalized Riemann Hypothesis (GRH) by Levent Alpöge / Anthropic ([`lsernau/grh-lean`](https://github.com/lsernau/grh-lean)).**
 
 [![Watch 10-Act Keynote](https://img.shields.io/badge/Live%2010--Act%20Story-GitHub%20Pages-f5c451?style=for-the-badge)](https://zhangcy122.github.io/grh-atlas/)
 [![Deep Observatory](https://img.shields.io/badge/Deep%20Observatory-803%20Modules-38bdf8?style=for-the-badge)](https://zhangcy122.github.io/grh-atlas/observatory.html)
@@ -15,7 +15,7 @@
 
 ## Why GRH Atlas?
 
-The `grh-lean` repository contains a machine-checked Lean 4 proof of the Riemann Hypothesis and the Generalized Riemann Hypothesis for all Dirichlet $L$-functions (`grh/` and `grh-compact/`), using only the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Yet its own README notes a central challenge:
+The [`lsernau/grh-lean`](https://github.com/lsernau/grh-lean) repository (by Levent Alpöge & Anthropic/Claude) contains a machine-checked Lean 4 proof of the Riemann Hypothesis and the Generalized Riemann Hypothesis for all Dirichlet $L$-functions (`grh/` and `grh-compact/`), using only the three standard Lean axioms (`propext`, `Classical.choice`, `Quot.sound`). Yet its own README notes a central challenge:
 
 > *"The proof has passed machine checks only... No mathematician has read it through, and no paper comes with it."*
 
@@ -78,12 +78,14 @@ python3 -m grh_atlas audit --source ../grh-lean
 
 ```text
 grh_atlas/
-├── indexer.py       # Pure-stdlib Lean 4 module, DAG depth, declaration & TCB parser
-├── collapse.py      # Exact reverse-BFS collapse cascades & load-bearing bottleneck ranker
-├── audit.py         # REFERENCES.md parser & source-pinned BLUEPRINT.md generator
-├── edition_diff.py  # Quantitative grh vs grh-compact comparison
-├── site_builder.py  # Compiles docs/index.html, docs/data/atlas.json & docs/data/atlas.js
-└── cli.py           # CLI entry point (`python3 -m grh_atlas`)
+├── indexer.py         # Pure-stdlib Lean 4 module, DAG depth, declaration & TCB parser
+├── collapse.py        # Exact reverse-BFS collapse cascades & load-bearing bottleneck ranker
+├── audit.py           # REFERENCES.md parser & source-pinned BLUEPRINT.md generator
+├── edition_diff.py    # Quantitative grh vs grh-compact comparison
+├── keynote_builder.py # 10-Act bilingual interactive documentary & 3D collapse nebula HTML builder
+├── site_builder.py    # Compiles docs/index.html, observatory.html, robots.txt, sitemap.xml & atlas.json/js
+├── video_renderer.py  # 1920x1080 MP4 cinema renderer & ambient harmonic audio synthesizer
+└── cli.py             # CLI entry point (`python3 -m grh_atlas`)
 ```
 
 ---

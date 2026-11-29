@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import re
+import xml.etree.ElementTree as ET
 from pathlib import Path
 import pytest
 
@@ -23,8 +24,25 @@ def test_compile_static_site_and_cli(tmp_path: Path):
     assert (out_dir / "index.html").is_file()
     assert (out_dir / "observatory.html").is_file()
     assert (out_dir / "BLUEPRINT.md").is_file()
+    assert (out_dir / "robots.txt").is_file()
+    assert (out_dir / "sitemap.xml").is_file()
     assert (out_dir / "data" / "atlas.json").is_file()
     assert (out_dir / "data" / "atlas.js").is_file()
+    assert receipt["robots_txt_bytes"] > 0
+    assert receipt["sitemap_xml_bytes"] > 0
+
+    robots_txt = (out_dir / "robots.txt").read_text(encoding="utf-8")
+    assert "User-agent: *" in robots_txt
+    assert "Allow: /" in robots_txt
+    assert "Sitemap: https://zhangcy122.github.io/grh-atlas/sitemap.xml" in robots_txt
+
+    sitemap_xml = (out_dir / "sitemap.xml").read_text(encoding="utf-8")
+    sitemap_root = ET.fromstring(sitemap_xml)
+    ns = {"sm": "http://www.sitemaps.org/schemas/sitemap/0.9"}
+    sitemap_locs = {el.text for el in sitemap_root.findall("sm:url/sm:loc", ns)}
+    assert "https://zhangcy122.github.io/grh-atlas/" in sitemap_locs
+    assert "https://zhangcy122.github.io/grh-atlas/observatory.html" in sitemap_locs
+    assert "https://zhangcy122.github.io/grh-atlas/BLUEPRINT.md" in sitemap_locs
 
     payload = json.loads((out_dir / "data" / "atlas.json").read_text(encoding="utf-8"))
     assert payload["meta"]["total_files"] == 803
@@ -94,6 +112,55 @@ def test_compile_static_site_and_cli(tmp_path: Path):
     assert "minmax(min(100%, 280px), 1fr)" in obs_html
     assert "@media (max-width: 640px)" in obs_html
 
+    # Verify SEO canonical, JSON-LD, high-intent title keywords, and topbar Star CTA
+    keynote_title = re.search(r"<title>(.*?)</title>", keynote_html, re.S)
+    assert keynote_title is not None
+    assert "Riemann Hypothesis" in keynote_title.group(1)
+    assert "lsernau/grh-lean" in keynote_title.group(1)
+    assert '<link rel="canonical" href="https://zhangcy122.github.io/grh-atlas/" />' in keynote_html
+
+    topbar_match = re.search(r'<header class="topbar">(.*?)</header>', keynote_html, re.S)
+    assert topbar_match is not None
+    assert 'id="btn-top-github"' in topbar_match.group(1)
+    assert 'href="https://github.com/zhangcy122/grh-atlas"' in topbar_match.group(1)
+
+    keynote_ld_match = re.search(
+        r'<script type="application/ld\+json">(.*?)</script>', keynote_html, re.S
+    )
+    assert keynote_ld_match is not None
+    keynote_ld = json.loads(keynote_ld_match.group(1))
+    assert keynote_ld["@type"] == "WebApplication"
+    assert keynote_ld["url"] == "https://zhangcy122.github.io/grh-atlas/"
+    assert keynote_ld["codeRepository"] == "https://github.com/zhangcy122/grh-atlas"
+    assert "Riemann Hypothesis" in keynote_ld["about"]
+
+    obs_title = re.search(r"<title>(.*?)</title>", obs_html, re.S)
+    assert obs_title is not None
+    assert "Riemann Hypothesis" in obs_title.group(1)
+    assert "lsernau/grh-lean" in obs_title.group(1)
+    assert '<link rel="canonical" href="https://zhangcy122.github.io/grh-atlas/observatory.html" />' in obs_html
+    assert 'property="og:url" content="https://zhangcy122.github.io/grh-atlas/observatory.html"' in obs_html
+    obs_ld_match = re.search(
+        r'<script type="application/ld\+json">(.*?)</script>', obs_html, re.S
+    )
+    assert obs_ld_match is not None
+    obs_ld = json.loads(obs_ld_match.group(1))
+    assert obs_ld["@type"] == "WebApplication"
+    assert obs_ld["url"] == "https://zhangcy122.github.io/grh-atlas/observatory.html"
+
+
+def test_readme_upstream_anchor_and_architecture_sync():
+    readme = (REPO_ROOT / "README.md").read_text(encoding="utf-8")
+    assert "https://github.com/lsernau/grh-lean" in readme
+    assert "Riemann Hypothesis" in readme
+    assert "Levent Alpöge" in readme
+    pkg_modules = sorted(
+        p.name for p in (REPO_ROOT / "grh_atlas").glob("*.py") if not p.name.startswith("__")
+    )
+    assert len(pkg_modules) >= 8
+    for mod in pkg_modules:
+        assert mod in readme, f"README.md Architecture tree is missing module {mod}"
+
 
 def test_ambient_wav_synthesis(tmp_path: Path):
     from grh_atlas.video_renderer import synthesize_ambient_wav
@@ -142,7 +209,7 @@ def test_public_repository_hygiene():
         d = REPO_ROOT / folder
         if d.is_dir():
             for fp in d.rglob("*"):
-                if fp.is_file() and fp.suffix in (".py", ".html", ".md", ".yml", ".yaml", ".json", ".js"):
+                if fp.is_file() and fp.suffix in (".py", ".html", ".md", ".yml", ".yaml", ".json", ".js", ".txt", ".xml"):
                     scan_paths.append(fp)
 
     hits: list[str] = []
